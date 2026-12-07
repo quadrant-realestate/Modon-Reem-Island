@@ -18,7 +18,7 @@ const SITE_NAME = "MODON | REEM ISLAND";
 const SITE_URL = "https://modon.quadrant.ae";
 
 const GOLD = "#c9b48a";
-const GOLD_DEEP = "#a8915f";
+const GOLD_DEEP = "#8a7140";
 const BLACK = "#0d0d0f";
 const SAND = "#f4efe6";
 const LINE = "#e6dcc8";
