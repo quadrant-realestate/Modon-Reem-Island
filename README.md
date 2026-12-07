@@ -40,6 +40,16 @@ in development enquiries are logged to the console. Local testing: copy `.env.ex
 
 Spam protection: honeypot field, minimum-fill-time check, per-IP rate limit, server-side validation, optional Turnstile.
 
+## Google Search Console (after the site is live)
+The site already serves `https://modon.quadrant.ae/sitemap.xml` (6 pages) and `robots.txt` (blocks only `/api/` and `/thank-you`).
+1. Go to https://search.google.com/search-console and sign in with the Google account that should own the site.
+2. If `quadrant.ae` is already a verified **Domain** property, `modon.quadrant.ae` is covered automatically: skip to step 5.
+3. Otherwise click **Add property**. Easiest: choose **URL prefix**, enter `https://modon.quadrant.ae`, then pick **HTML tag**.
+4. Copy only the code inside `content="..."`, add it as `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` in Vercel, redeploy, then click **Verify**.
+   (Alternative: **Domain** property with a DNS TXT record at the quadrant.ae DNS provider.)
+5. **Sitemaps** (left menu) > enter `sitemap.xml` > **Submit**.
+6. **URL Inspection** > paste `https://modon.quadrant.ae/` > **Request indexing**. Repeat for `/about`, `/location`, `/register`, `/gallery`, `/contact`.
+
 ## Deploy to modon.quadrant.ae (separate Vercel project - does not touch the parent site)
 1. Create a **new** Vercel project from this folder (`vercel` / import the repo). Do not reuse the quadrant.ae project.
 2. Add the environment variables above (Production).
