@@ -7,6 +7,7 @@ import { PageHero, CtaBand, Words } from "@/components/PageParts";
 import { Section, Faq } from "@/components/Sections";
 import { enquiryTypes } from "@/content/pages";
 import { site } from "@/content/site";
+import { blurFor } from "@/content/blur";
 
 export const metadata: Metadata = {
   title: "Contact | Modon Reem Island, Abu Dhabi",
@@ -50,7 +51,7 @@ export default function Contact() {
         <div className="container">
           <Reveal className="formcard">
             <div className="formcard__img">
-              <Image src={images.contactForm.src} alt={images.contactForm.alt} fill sizes="(min-width: 900px) 1100px, 100vw" className="pl" />
+              <Image src={images.contactForm.src} alt={images.contactForm.alt} fill placeholder="blur" blurDataURL={blurFor(images.contactForm.src)} quality={70} sizes="(min-width: 900px) 1100px, 100vw" className="pl" />
               <div className="formcard__cap">
                 <p className="kicker">Pre-Launch Enquiries</p>
                 <h2><Words text="Send Us an Enquiry" /></h2>

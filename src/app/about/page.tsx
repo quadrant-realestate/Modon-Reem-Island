@@ -4,6 +4,7 @@ import Reveal from "@/components/Reveal";
 import { PageHero, CtaBand } from "@/components/PageParts";
 import { Section, Benefits, Process, Audiences, Principles, Faq } from "@/components/Sections";
 import { site } from "@/content/site";
+import { blurFor } from "@/content/blur";
 
 export const metadata: Metadata = {
   title: "The Opportunity | Modon Reem Island, Abu Dhabi",
@@ -22,7 +23,7 @@ export default function About() {
         <div className="container intro">
           <Reveal className="wipe">
             <figure className="photo photo--tall">
-              <Image src={images.intro.src} alt={images.intro.alt} fill sizes="(min-width: 900px) 40vw, 100vw" className="pl" />
+              <Image src={images.intro.src} alt={images.intro.alt} fill placeholder="blur" blurDataURL={blurFor(images.intro.src)} quality={70} sizes="(min-width: 900px) 40vw, 100vw" className="pl" />
             </figure>
           </Reveal>
           <Reveal className="intro__body">

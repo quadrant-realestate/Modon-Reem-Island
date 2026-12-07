@@ -3,6 +3,7 @@ import Image from "next/image";
 import Reveal from "@/components/Reveal";
 import { PageHero, CtaBand, Words } from "@/components/PageParts";
 import { site } from "@/content/site";
+import { blurFor } from "@/content/blur";
 import { galleryGroups } from "@/content/pages";
 
 export const metadata: Metadata = {
@@ -34,7 +35,7 @@ export default function Gallery() {
                 {images.gallery.slice(g.from, g.to).map((it, i) => (
                   <Reveal key={it.src + (it.caption ?? "")} className={`wipe gallery__item ${it.wide ? "gallery__item--wide" : ""}`} delay={it.wide ? 0 : (i % 3) * 0.12}>
                     <figure className={it.tall ? "is-tall" : ""}>
-                      <Image src={it.src} alt={it.alt} fill sizes="(min-width: 900px) 70vw, 100vw" className="pl" />
+                      <Image src={it.src} alt={it.alt} fill placeholder="blur" blurDataURL={blurFor(it.src)} quality={70} sizes="(min-width: 900px) 70vw, 100vw" className="pl" />
                       {it.caption && <figcaption>{it.caption}</figcaption>}
                     </figure>
                   </Reveal>

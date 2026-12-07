@@ -164,7 +164,7 @@ h2 { font-size: clamp(2.1rem, 4.6vw, 3.6rem); margin-bottom: 28px; }
 .up { animation: rise 1.2s var(--ease) both; animation-delay: var(--d, 0s); }
 .header { animation: fadein 1.4s ease backwards 0.2s; }
 @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
-.hero__line { width: 120px; height: 1px; background: var(--gold); margin: 26px 0 0; transform-origin: left; animation: grow 1.4s var(--ease) both 0.9s; }
+.hero__line { width: 120px; height: 1px; background: var(--gold); margin: 26px 0 0; transform-origin: left; animation: grow 1s var(--ease) both 0.3s; }
 @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .ticker { background: var(--black); border-block: 1px solid rgba(201, 180, 138, 0.25); overflow: hidden; padding: 20px 0; color: var(--gold); }
 .ticker__track { display: flex; width: max-content; animation: tick 34s linear infinite; }

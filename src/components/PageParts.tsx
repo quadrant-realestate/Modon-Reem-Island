@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Reveal from "./Reveal";
+import { blurFor } from "@/content/blur";
 
 /** Splits a heading into words that slide up from behind a mask. */
 export function Words({ text }: { text: string }) {
@@ -31,14 +32,14 @@ export function PageHero({
     <section className={`pagehero ${image ? "pagehero--img" : ""}`}>
       {image && (
         <div className="pagehero__media">
-          <Image src={image.src} alt={image.alt} fill priority sizes="100vw" className="kb" />
+          <Image src={image.src} alt={image.alt} fill priority fetchPriority="high" quality={70} placeholder="blur" blurDataURL={blurFor(image.src)} sizes="100vw" className="kb" />
         </div>
       )}
       <div className="container">
-        <p className="kicker up" style={{ "--d": ".1s" } as React.CSSProperties}>{kicker}</p>
-        <h1 className="load" style={{ "--d": ".25s" } as React.CSSProperties}><Words text={title} /></h1>
+        <p className="kicker up" style={{ "--d": ".05s" } as React.CSSProperties}>{kicker}</p>
+        <h1 className="load" style={{ "--d": ".12s" } as React.CSSProperties}><Words text={title} /></h1>
         <div className="hero__line" />
-        {lead && <p className="pagehero__lead up" style={{ "--d": ".7s" } as React.CSSProperties}>{lead}</p>}
+        {lead && <p className="pagehero__lead up" style={{ "--d": ".35s" } as React.CSSProperties}>{lead}</p>}
       </div>
     </section>
   );

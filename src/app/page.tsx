@@ -4,6 +4,7 @@ import Reveal from "@/components/Reveal";
 import { CtaBand, Words } from "@/components/PageParts";
 import { Section, Benefits, Process, Faq } from "@/components/Sections";
 import { site } from "@/content/site";
+import { blurFor } from "@/content/blur";
 
 const delay = (s: string) => ({ "--d": s }) as React.CSSProperties;
 const ticker = ["PRE-LAUNCH", "REEM ISLAND", "ABU DHABI", "REGISTER YOUR INTEREST", "COMING SOON"];
@@ -21,16 +22,16 @@ export default function Home() {
     <>
       <section className="hero" id="top">
         <div className="hero__media">
-          <Image src={images.hero.src} alt={images.hero.alt} fill priority sizes="100vw" className="hero__img" />
+          <Image src={images.hero.src} alt={images.hero.alt} fill priority fetchPriority="high" quality={70} placeholder="blur" blurDataURL={blurFor(images.hero.src)} sizes="100vw" className="hero__img" />
         </div>
         <div className="hero__shade" />
         <div className="container hero__content">
-          <p className="eyebrow up" style={delay(".3s")}><span className="dot" />{hero.eyebrow}</p>
-          <h1 className="load" style={delay(".5s")}><Words text={hero.title} /></h1>
+          <p className="eyebrow up" style={delay(".1s")}><span className="dot" />{hero.eyebrow}</p>
+          <h1 className="load" style={delay(".15s")}><Words text={hero.title} /></h1>
           <div className="hero__line" />
-          <p className="hero__sub up" style={delay("1s")}>{hero.subtitle}</p>
-          <p className="hero__desc up" style={delay("1.2s")}>{hero.description}</p>
-          <div className="hero__cta up" style={delay("1.4s")}>
+          <p className="hero__sub up" style={delay(".45s")}>{hero.subtitle}</p>
+          <p className="hero__desc up" style={delay(".55s")}>{hero.description}</p>
+          <div className="hero__cta up" style={delay(".65s")}>
             <Link href="/register" className="btn btn--gold">{hero.primaryCta}</Link>
             <Link href="/location" className="btn btn--outline">{hero.secondaryCta}</Link>
           </div>
@@ -75,7 +76,7 @@ export default function Home() {
         <div className="container vision__grid">
           <Reveal className="wipe vision__media">
             <figure className="vision__frame">
-              <Image src={images.vision.src} alt={images.vision.alt} width={338} height={601} sizes="(min-width: 900px) 338px, 80vw" />
+              <Image src={images.vision.src} alt={images.vision.alt} width={338} height={601} placeholder="blur" blurDataURL={blurFor(images.vision.src)} sizes="(min-width: 900px) 338px, 80vw" />
               <figcaption>{images.vision.caption}</figcaption>
             </figure>
           </Reveal>
@@ -97,7 +98,7 @@ export default function Home() {
       </Section>
 
       <section className="band">
-        <Image src={images.band.src} alt={images.band.alt} fill sizes="100vw" className="band__img" />
+        <Image src={images.band.src} alt={images.band.alt} fill quality={70} placeholder="blur" blurDataURL={blurFor(images.band.src)} sizes="100vw" className="band__img" />
         <div className="band__shade" />
         <Reveal className="container band__inner">
           <p className="kicker">Island Living</p>
