@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Script from "next/script";
+import { useRouter } from "next/navigation";
 import { COUNTRIES, PROFILES, validate, type EnquiryInput, type FieldErrors } from "@/lib/enquiry";
 
 const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
@@ -11,6 +12,7 @@ const empty: EnquiryInput = { name: "", email: "", phone: "", country: "", profi
 type Status = "idle" | "loading" | "success" | "error";
 
 export default function EnquiryForm() {
+  const router = useRouter();
   const [values, setValues] = useState<EnquiryInput>(empty);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<Status>("idle");
@@ -53,6 +55,7 @@ export default function EnquiryForm() {
       if (res.ok && data.ok) {
         setStatus("success");
         setValues(empty);
+        router.push("/thank-you");
         return;
       }
       if (data.errors) setErrors(data.errors);
