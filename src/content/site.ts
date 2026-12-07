@@ -39,6 +39,9 @@ export const site = {
     aboutHero: { src: "/images/louvre-hero.jpg", alt: "Louvre Abu Dhabi dome above still water" },
     locationHero: { src: "/images/marina-wide.jpg", alt: "Marina with yachts surrounded by waterfront towers" },
     band: { src: "/images/rooftop-terrace.jpg", alt: "Illustrative landscaped rooftop terrace at dusk" },
+    contactHero: { src: "/images/contact-hero.jpg", alt: "Abu Dhabi skyline across calm water in soft morning light" },
+    registerHero: { src: "/images/register-hero.jpg", alt: "Sunset over the Abu Dhabi waterfront" },
+    contactForm: { src: "/images/reception.jpg", alt: "Illustrative grand lobby with a marble reception desk" },
     // Every image must be unique. Use `wide` for landscape shots, `tall` for portrait shots.
     gallery: [
       { src: "/images/dubai-skyline.jpg", alt: "Dubai skyline with the Burj Khalifa at dusk", wide: true },
