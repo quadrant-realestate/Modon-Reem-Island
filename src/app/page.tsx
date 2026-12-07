@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
-import { CtaBand } from "@/components/PageParts";
+import { CtaBand, Words } from "@/components/PageParts";
 import { site } from "@/content/site";
 
 const delay = (s: string) => ({ "--d": s }) as React.CSSProperties;
@@ -19,15 +19,17 @@ export default function Home() {
   return (
     <>
       <section className="hero" id="top">
-        <Image src={images.hero.src} alt={images.hero.alt} fill priority sizes="100vw" className="hero__img" />
+        <div className="hero__media">
+          <Image src={images.hero.src} alt={images.hero.alt} fill priority sizes="100vw" className="hero__img" />
+        </div>
         <div className="hero__shade" />
         <div className="container hero__content">
           <p className="eyebrow up" style={delay(".3s")}><span className="dot" />{hero.eyebrow}</p>
-          <h1 className="up" style={delay(".5s")}>{hero.title}</h1>
+          <h1 className="load" style={delay(".5s")}><Words text={hero.title} /></h1>
           <div className="hero__line" />
-          <p className="hero__sub up" style={delay(".8s")}>{hero.subtitle}</p>
-          <p className="hero__desc up" style={delay("1s")}>{hero.description}</p>
-          <div className="hero__cta up" style={delay("1.2s")}>
+          <p className="hero__sub up" style={delay("1s")}>{hero.subtitle}</p>
+          <p className="hero__desc up" style={delay("1.2s")}>{hero.description}</p>
+          <div className="hero__cta up" style={delay("1.4s")}>
             <Link href="/register" className="btn btn--gold">{hero.primaryCta}</Link>
             <Link href="/location" className="btn btn--outline">{hero.secondaryCta}</Link>
           </div>
@@ -49,13 +51,13 @@ export default function Home() {
         <div className="container">
           <Reveal className="home-intro">
             <p className="kicker">The Opportunity</p>
-            <h2>{intro.heading}</h2>
+            <h2><Words text={intro.heading} /></h2>
             <p className="lead">{intro.paragraphs[0]}</p>
             <Link href="/about" className="textlink">Read more</Link>
           </Reveal>
           <div className="cards">
-            {cards.map((c) => (
-              <Reveal key={c.href}>
+            {cards.map((c, i) => (
+              <Reveal key={c.href} delay={i * 0.12}>
                 <Link href={c.href} className="card">
                   <b>{c.n}</b>
                   <h3>{c.title}</h3>
@@ -66,6 +68,16 @@ export default function Home() {
             ))}
           </div>
         </div>
+      </section>
+
+      <section className="band">
+        <Image src={images.band.src} alt={images.band.alt} fill sizes="100vw" className="band__img" />
+        <div className="band__shade" />
+        <Reveal className="container band__inner">
+          <p className="kicker">Island Living</p>
+          <h2><Words text="Elevated living, waterside." /></h2>
+          <p className="band__note">Illustrative imagery. Official project visuals will be published when released.</p>
+        </Reveal>
       </section>
 
       <CtaBand />

@@ -36,6 +36,9 @@ export const site = {
     hero: { src: "/images/hero-abu-dhabi-night.jpg", alt: "Abu Dhabi skyline at night reflected on calm water" },
     intro: { src: "/images/towers-vertical.jpg", alt: "Glass towers rising above a landscaped plaza in Abu Dhabi" },
     location: { src: "/images/coastline-skyline.jpg", alt: "Abu Dhabi coastline and skyline on a clear day" },
+    aboutHero: { src: "/images/louvre-hero.jpg", alt: "Louvre Abu Dhabi dome above still water" },
+    locationHero: { src: "/images/marina-wide.jpg", alt: "Marina with yachts surrounded by waterfront towers" },
+    band: { src: "/images/rooftop-terrace.jpg", alt: "Illustrative landscaped rooftop terrace at dusk" },
     // Every image must be unique. Use `wide` for landscape shots, `tall` for portrait shots.
     gallery: [
       { src: "/images/dubai-skyline.jpg", alt: "Dubai skyline with the Burj Khalifa at dusk", wide: true },
@@ -45,9 +48,12 @@ export const site = {
         caption: "ADGM", // editable caption requested by the client
         tall: true,
       },
-      { src: "/images/towers-sunset.jpg", alt: "Glass towers at sunset beside a modern pavilion in Abu Dhabi", tall: true },
-      { src: "/images/architecture-detail.jpg", alt: "Sculptural white architecture beneath palm fronds and blue sky", tall: true },
+      { src: "/images/towers-sunset.jpg", alt: "Glass towers at sunset beside a modern pavilion", tall: true },
+      { src: "/images/architecture-detail.jpg", alt: "Sculptural white architecture beneath palm fronds", tall: true },
       { src: "/images/abu-dhabi-waterfront.jpg", alt: "Abu Dhabi waterfront skyline with a boat on deep blue water", wide: true },
+      { src: "/images/marina-vertical.jpg", alt: "Yachts moored along a palm-lined marina promenade", tall: true },
+      { src: "/images/living-room.jpg", alt: "Illustrative contemporary living room with city views", tall: true },
+      { src: "/images/lounge-chair.jpg", alt: "Illustrative designer lounge chair beside a floor-to-ceiling window", tall: true },
     ] as { src: string; alt: string; caption?: string; wide?: boolean; tall?: boolean }[],
     galleryNote:
       "Imagery is illustrative only and does not represent official project renders. Official visuals will be published when released.",

@@ -16,10 +16,10 @@ export default function About() {
   const { intro, images } = site;
   return (
     <>
-      <PageHero kicker="The Opportunity" title={intro.heading} lead="Verified information only, shared the moment it is released." />
+      <PageHero kicker="The Opportunity" title={intro.heading} lead="Verified information only, shared the moment it is released." image={images.aboutHero} />
       <section className="section">
         <div className="container intro">
-          <Reveal>
+          <Reveal className="wipe">
             <figure className="photo photo--tall">
               <Image src={images.intro.src} alt={images.intro.alt} fill sizes="(min-width: 900px) 40vw, 100vw" className="pl" />
             </figure>

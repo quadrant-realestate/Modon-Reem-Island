@@ -1,15 +1,44 @@
+import Image from "next/image";
 import Link from "next/link";
 import Reveal from "./Reveal";
 
-/** Dark banner at the top of every inner page. */
-export function PageHero({ kicker, title, lead }: { kicker: string; title: string; lead?: string }) {
+/** Splits a heading into words that slide up from behind a mask. */
+export function Words({ text }: { text: string }) {
   return (
-    <section className="pagehero">
+    <>
+      {text.split(" ").map((w, i) => (
+        <span className="w" key={i}>
+          <span style={{ "--i": i } as React.CSSProperties}>{w}</span>{" "}
+        </span>
+      ))}
+    </>
+  );
+}
+
+/** Dark banner at the top of every inner page, optionally over a photograph. */
+export function PageHero({
+  kicker,
+  title,
+  lead,
+  image,
+}: {
+  kicker: string;
+  title: string;
+  lead?: string;
+  image?: { src: string; alt: string };
+}) {
+  return (
+    <section className={`pagehero ${image ? "pagehero--img" : ""}`}>
+      {image && (
+        <div className="pagehero__media">
+          <Image src={image.src} alt={image.alt} fill priority sizes="100vw" className="kb" />
+        </div>
+      )}
       <div className="container">
         <p className="kicker up" style={{ "--d": ".1s" } as React.CSSProperties}>{kicker}</p>
-        <h1 className="up" style={{ "--d": ".25s" } as React.CSSProperties}>{title}</h1>
+        <h1 className="load" style={{ "--d": ".25s" } as React.CSSProperties}><Words text={title} /></h1>
         <div className="hero__line" />
-        {lead && <p className="pagehero__lead up" style={{ "--d": ".5s" } as React.CSSProperties}>{lead}</p>}
+        {lead && <p className="pagehero__lead up" style={{ "--d": ".7s" } as React.CSSProperties}>{lead}</p>}
       </div>
     </section>
   );
@@ -21,7 +50,7 @@ export function CtaBand() {
     <section className="cta">
       <Reveal className="container cta__inner">
         <p className="kicker">Pre-Launch Enquiries</p>
-        <h2>Be Among the First to Know</h2>
+        <h2><Words text="Be Among the First to Know" /></h2>
         <p className="lead">Register your interest today and receive updates, project information and launch announcements as they become available.</p>
         <Link href="/register" className="btn btn--gold">SUBMIT YOUR ENQUIRY</Link>
       </Reveal>

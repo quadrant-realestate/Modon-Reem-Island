@@ -32,6 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${serif.variable} ${sans.variable}`}>
       <body>
         <a href="#main" className="skip">Skip to content</a>
+        <div className="progress" aria-hidden="true" />
         <Header />
         <main id="main">{children}</main>
         <Footer />

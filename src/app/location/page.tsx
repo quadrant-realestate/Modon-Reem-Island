@@ -14,7 +14,7 @@ export default function Location() {
   const { location, images } = site;
   return (
     <>
-      <PageHero kicker="Location" title={location.heading} />
+      <PageHero kicker="Location" title={location.heading} image={images.locationHero} />
       <section className="section">
         <div className="container location">
           <Reveal>
@@ -25,7 +25,7 @@ export default function Location() {
               ))}
             </dl>
           </Reveal>
-          <Reveal>
+          <Reveal className="wipe">
             <figure className="photo photo--wide">
               <Image src={images.location.src} alt={images.location.alt} fill sizes="(min-width: 900px) 40vw, 100vw" className="pl" />
             </figure>
