@@ -50,6 +50,7 @@ export default function Header() {
           </Link>
         </nav>
         <button
+          suppressHydrationWarning
           className="menu-btn"
           aria-expanded={open}
           aria-controls="primary-nav"

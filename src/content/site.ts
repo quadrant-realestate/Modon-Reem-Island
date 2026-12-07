@@ -36,9 +36,16 @@ export const site = {
     hero: { src: "/images/hero-abu-dhabi-night.jpg", alt: "Abu Dhabi skyline at night reflected on calm water" },
     intro: { src: "/images/towers-vertical.jpg", alt: "Glass towers rising above a landscaped plaza in Abu Dhabi" },
     location: { src: "/images/coastline-skyline.jpg", alt: "Abu Dhabi coastline and skyline on a clear day" },
-    aboutHero: { src: "/images/louvre-hero.jpg", alt: "Louvre Abu Dhabi dome above still water" },
+    aboutHero: { src: "/images/mosque-hero.jpg", alt: "Sheikh Zayed Grand Mosque at twilight reflected in still water, Abu Dhabi" },
     locationHero: { src: "/images/marina-wide.jpg", alt: "Marina with yachts surrounded by waterfront towers" },
     band: { src: "/images/rooftop-terrace.jpg", alt: "Illustrative landscaped rooftop terrace at dusk" },
+    // The image supplied by the client. Caption is editable (requested: "ADGM").
+    vision: {
+      src: "/images/reem-island.png",
+      alt: "Illustrative architectural view of a waterfront tower development on Reem Island, Abu Dhabi",
+      caption: "ADGM",
+    },
+    galleryHero: { src: "/images/gallery-hero.jpg", alt: "Abu Dhabi skyline at night with illuminated towers over dark water" },
     contactHero: { src: "/images/contact-hero.jpg", alt: "Abu Dhabi skyline across calm water in soft morning light" },
     registerHero: { src: "/images/register-hero.jpg", alt: "Sunset over the Abu Dhabi waterfront" },
     contactForm: { src: "/images/reception.jpg", alt: "Illustrative grand lobby with a marble reception desk" },

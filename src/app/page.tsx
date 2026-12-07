@@ -71,6 +71,27 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="section section--dark vision">
+        <div className="container vision__grid">
+          <Reveal className="wipe vision__media">
+            <figure className="vision__frame">
+              <Image src={images.vision.src} alt={images.vision.alt} width={338} height={601} sizes="(min-width: 900px) 338px, 80vw" />
+              <figcaption>{images.vision.caption}</figcaption>
+            </figure>
+          </Reveal>
+          <Reveal className="vision__text">
+            <p className="kicker">A Glimpse of the Vision</p>
+            <h2><Words text="Waterfront Architecture, Illustrated" /></h2>
+            <p className="lead">
+              This illustrative view gives a sense of the waterfront architecture associated with the area. It is shown for inspiration only
+              and is not an official render of the project.
+            </p>
+            <p className="lead">Official project visuals will be published here as soon as they are released. Register to see them first.</p>
+            <Link href="/register" className="btn btn--gold">REGISTER YOUR INTEREST</Link>
+          </Reveal>
+        </div>
+      </section>
+
       <Section kicker="Why Register" title="Why Register Your Interest" className="section--sand">
         <Benefits />
       </Section>

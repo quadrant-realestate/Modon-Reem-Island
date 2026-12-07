@@ -15,7 +15,7 @@ export default function Gallery() {
   const { images } = site;
   return (
     <>
-      <PageHero kicker="Gallery" title="Visual Inspiration" lead={images.galleryNote} />
+      <PageHero kicker="Gallery" title="Visual Inspiration" lead={images.galleryNote} image={images.galleryHero} />
       <section className="section section--dark">
         <div className="container">
           <Reveal className="sec-head sec-head--wide">
