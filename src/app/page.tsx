@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import { CtaBand, Words } from "@/components/PageParts";
+import { Section, Benefits, Process, Faq } from "@/components/Sections";
 import { site } from "@/content/site";
 
 const delay = (s: string) => ({ "--d": s }) as React.CSSProperties;
@@ -70,6 +71,10 @@ export default function Home() {
         </div>
       </section>
 
+      <Section kicker="Why Register" title="Why Register Your Interest" className="section--sand">
+        <Benefits />
+      </Section>
+
       <section className="band">
         <Image src={images.band.src} alt={images.band.alt} fill sizes="100vw" className="band__img" />
         <div className="band__shade" />
@@ -79,6 +84,15 @@ export default function Home() {
           <p className="band__note">Illustrative imagery. Official project visuals will be published when released.</p>
         </Reveal>
       </section>
+
+      <Section kicker="How It Works" title="From Interest to Launch">
+        <Process />
+      </Section>
+
+      <Section kicker="Common Questions" title="Good to Know" className="section--sand">
+        <Faq limit={4} />
+        <p className="faq__more"><Link href="/about#faq" className="textlink">View all questions</Link></p>
+      </Section>
 
       <CtaBand />
     </>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Reveal from "@/components/Reveal";
 import EnquiryForm from "@/components/EnquiryForm";
 import { PageHero } from "@/components/PageParts";
+import { Section, Benefits, Process, Faq } from "@/components/Sections";
 
 export const metadata: Metadata = {
   title: "Register Your Interest | Modon Reem Island, Abu Dhabi",
@@ -22,6 +23,15 @@ export default function Register() {
           <Reveal className="register__form register__form--center"><EnquiryForm /></Reveal>
         </div>
       </section>
+      <Section kicker="What You Receive" title="What Registering Gives You">
+        <Benefits />
+      </Section>
+      <Section kicker="What Happens Next" title="From Interest to Launch" className="section--dark">
+        <Process />
+      </Section>
+      <Section kicker="Common Questions" title="Before You Register" className="section--sand">
+        <Faq limit={5} />
+      </Section>
     </>
   );
 }

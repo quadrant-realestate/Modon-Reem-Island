@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Reveal from "@/components/Reveal";
-import { PageHero, CtaBand } from "@/components/PageParts";
+import { PageHero, CtaBand, Words } from "@/components/PageParts";
 import { site } from "@/content/site";
+import { galleryGroups } from "@/content/pages";
 
 export const metadata: Metadata = {
   title: "Gallery | Modon Reem Island, Abu Dhabi",
@@ -17,16 +18,30 @@ export default function Gallery() {
       <PageHero kicker="Gallery" title="Visual Inspiration" lead={images.galleryNote} />
       <section className="section section--dark">
         <div className="container">
-          <div className="gallery">
-            {images.gallery.map((g, i) => (
-              <Reveal key={g.src + (g.caption ?? "")} className={`wipe gallery__item ${g.wide ? "gallery__item--wide" : ""}`} delay={g.wide ? 0 : (i % 3) * 0.12}>
-                <figure className={g.tall ? "is-tall" : ""}>
-                  <Image src={g.src} alt={g.alt} fill sizes="(min-width: 900px) 70vw, 100vw" className="pl" />
-                  {g.caption && <figcaption>{g.caption}</figcaption>}
-                </figure>
+          <Reveal className="sec-head sec-head--wide">
+            <p className="lead">
+              A curated look at the architecture, waterfronts and interiors that define contemporary living in the UAE.
+              These images set the mood only. They are not official renders of the project, which will be shown here once released.
+            </p>
+          </Reveal>
+          {galleryGroups.map((g) => (
+            <div className="ggroup" key={g.title}>
+              <Reveal className="ggroup__head">
+                <h2><Words text={g.title} /></h2>
+                <p>{g.text}</p>
               </Reveal>
-            ))}
-          </div>
+              <div className="gallery">
+                {images.gallery.slice(g.from, g.to).map((it, i) => (
+                  <Reveal key={it.src + (it.caption ?? "")} className={`wipe gallery__item ${it.wide ? "gallery__item--wide" : ""}`} delay={it.wide ? 0 : (i % 3) * 0.12}>
+                    <figure className={it.tall ? "is-tall" : ""}>
+                      <Image src={it.src} alt={it.alt} fill sizes="(min-width: 900px) 70vw, 100vw" className="pl" />
+                      {it.caption && <figcaption>{it.caption}</figcaption>}
+                    </figure>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
       </section>
       <CtaBand />

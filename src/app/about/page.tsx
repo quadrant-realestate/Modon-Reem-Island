@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Reveal from "@/components/Reveal";
 import { PageHero, CtaBand } from "@/components/PageParts";
+import { Section, Benefits, Process, Audiences, Principles, Faq } from "@/components/Sections";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -34,6 +35,23 @@ export default function About() {
           </Reveal>
         </div>
       </section>
+      <Section kicker="Why Register" title="What Registering Gives You" className="section--sand">
+        <Benefits />
+      </Section>
+      <Section kicker="Who It Is For" title="Buyers and Investors">
+        <Audiences />
+      </Section>
+      <Section kicker="How It Works" title="From Interest to Launch" className="section--dark">
+        <Process />
+      </Section>
+      <Section kicker="Our Approach" title="Verified Information Only" className="section--sand">
+        <Principles />
+      </Section>
+      <div id="faq">
+        <Section kicker="Common Questions" title="Frequently Asked Questions">
+          <Faq />
+        </Section>
+      </div>
       <CtaBand />
     </>
   );

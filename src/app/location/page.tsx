@@ -3,6 +3,8 @@ import Image from "next/image";
 import Reveal from "@/components/Reveal";
 import { PageHero, CtaBand } from "@/components/PageParts";
 import { site } from "@/content/site";
+import { Section, Faq } from "@/components/Sections";
+import { pendingLocation } from "@/content/pages";
 
 export const metadata: Metadata = {
   title: "Location | Reem Island, Abu Dhabi | Modon Reem Island",
@@ -32,6 +34,28 @@ export default function Location() {
           </Reveal>
         </div>
       </section>
+      <Section kicker="On the Map" title="Reem Island, Abu Dhabi" className="section--sand">
+        <Reveal className="mapbox">
+          <iframe
+            title="Map of Reem Island, Abu Dhabi"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=54.375%2C24.47%2C54.435%2C24.525&layer=mapnik"
+            loading="lazy"
+            referrerPolicy="no-referrer"
+          />
+        </Reveal>
+        <p className="note">Map shows the approximate area of Reem Island only. It does not indicate the project site.</p>
+      </Section>
+      <Section kicker="Coming Soon" title="Location Details to Be Confirmed">
+        <Reveal>
+          <p className="lead">We will add the following once they have been verified, so that everything you read here is accurate.</p>
+          <ul className="checklist">
+            {pendingLocation.map((p) => <li key={p}><span aria-hidden="true">○</span>{p}</li>)}
+          </ul>
+        </Reveal>
+      </Section>
+      <Section kicker="Common Questions" title="Good to Know" className="section--sand">
+        <Faq limit={4} />
+      </Section>
       <CtaBand />
     </>
   );

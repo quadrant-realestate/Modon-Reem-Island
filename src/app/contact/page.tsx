@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
-import { PageHero } from "@/components/PageParts";
+import { PageHero, CtaBand } from "@/components/PageParts";
+import { Section, Faq } from "@/components/Sections";
+import { enquiryTypes } from "@/content/pages";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -32,6 +34,23 @@ export default function Contact() {
           </Reveal>
         </div>
       </section>
+      <Section kicker="How Can We Help" title="Choose Your Enquiry" className="section--sand">
+        <div className="aud">
+          {enquiryTypes.map((e, i) => (
+            <Reveal key={e.title} delay={i * 0.12}>
+              <div className="aud__card">
+                <h3>{e.title}</h3>
+                <p>{e.text}</p>
+                <Link href="/register" className="textlink">Register your interest</Link>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </Section>
+      <Section kicker="Common Questions" title="Before You Get in Touch">
+        <Faq limit={5} />
+      </Section>
+      <CtaBand />
     </>
   );
 }
