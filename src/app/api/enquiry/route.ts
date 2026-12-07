@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
+import nodemailer from "nodemailer";
 import { validate, normalisePhone, type EnquiryInput } from "@/lib/enquiry";
+import { renderEnquiryEmail } from "@/lib/email-template";
 
 export const runtime = "nodejs";
 
@@ -16,9 +18,6 @@ function limited(ip: string) {
   if (hits.size > 5000) hits.clear();
   return recent.length > MAX_HITS;
 }
-
-const ENTITIES: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
-const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ENTITIES[c]);
 
 async function verifyTurnstile(token: string | undefined, ip: string) {
   const secret = process.env.TURNSTILE_SECRET_KEY;
@@ -71,45 +70,57 @@ export async function POST(req: Request) {
   }
 
   const phone = normalisePhone(input.phone);
-  const subject = `New Modon Reem Island enquiry: ${input.name.trim()} (${input.profile})`;
-  const rows: [string, string][] = [
-    ["Name", input.name.trim()], ["Email", input.email.trim()], ["Phone", phone],
-    ["Country", input.country], ["Buyer / Investor", input.profile],
-    ["Message", input.message.trim() || "-"], ["Consent given", "Yes"],
-    ["Submitted", new Date().toISOString()], ["IP", ip],
-  ];
-  const html = `<table cellpadding="6" style="font-family:Arial,sans-serif;font-size:14px">${rows
-    .map(([k, v]) => `<tr><td><b>${k}</b></td><td>${esc(v).replace(/\n/g, "<br>")}</td></tr>`)
-    .join("")}</table>`;
-  const text = rows.map(([k, v]) => `${k}: ${v}`).join("\n");
+  const subject = `[Modon Reem Island] New ${input.profile.toLowerCase()} enquiry: ${input.name.trim()}`;
+  const { html, text } = renderEnquiryEmail({
+    name: input.name,
+    email: input.email.trim(),
+    phone,
+    country: input.country,
+    profile: input.profile,
+    message: input.message,
+    ip,
+    submittedAt: new Date(),
+  });
 
-  const key = process.env.RESEND_API_KEY;
-  const to = process.env.ENQUIRY_TO_EMAIL;
-  const from = process.env.ENQUIRY_FROM_EMAIL;
+  const to = (process.env.ENQUIRY_TO_EMAIL ?? "").split(",").map((x) => x.trim()).filter(Boolean);
+  const smtpHost = process.env.SMTP_HOST;
+  const smtpUser = process.env.SMTP_USER;
+  const smtpPass = process.env.SMTP_PASS;
+  const from = process.env.ENQUIRY_FROM_EMAIL || smtpUser;
 
-  if (!key || !to || !from) {
+  const smtpReady = !!(smtpHost && smtpUser && smtpPass && from && to.length);
+
+  if (!smtpReady) {
     if (process.env.NODE_ENV !== "production") {
       console.log("[enquiry:dev - email not configured, logging only]\n" + text);
       return NextResponse.json({ ok: true });
     }
-    console.error("Enquiry email not configured: set RESEND_API_KEY, ENQUIRY_TO_EMAIL, ENQUIRY_FROM_EMAIL");
+    console.error("Enquiry email not configured: set SMTP_HOST, SMTP_USER, SMTP_PASS and ENQUIRY_TO_EMAIL");
     return NextResponse.json({ ok: false, error: "Our enquiry service is temporarily unavailable. Please try again later." }, { status: 503 });
   }
 
   try {
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        from, to: to.split(",").map((s) => s.trim()), reply_to: input.email.trim(), subject, html, text,
-      }),
+    const port = Number(process.env.SMTP_PORT || 587);
+    const transporter = nodemailer.createTransport({
+      host: smtpHost,
+      port,
+      // Port 465 uses implicit TLS; 587/25 upgrade with STARTTLS.
+      secure: process.env.SMTP_SECURE ? process.env.SMTP_SECURE === "true" : port === 465,
+      auth: { user: smtpUser, pass: smtpPass },
+      connectionTimeout: 15_000,
+      greetingTimeout: 15_000,
+      socketTimeout: 20_000,
     });
-    if (!res.ok) {
-      console.error("Resend error", res.status, await res.text());
-      return NextResponse.json({ ok: false, error: "We could not send your enquiry. Please try again." }, { status: 502 });
-    }
+    await transporter.sendMail({
+      from: from!,
+      to,
+      replyTo: input.email.trim(),
+      subject: subject.replace(/[\r\n]+/g, " "),
+      text,
+      html,
+    });
   } catch (err) {
-    console.error("Resend request failed", err);
+    console.error("Enquiry email failed", err);
     return NextResponse.json({ ok: false, error: "We could not send your enquiry. Please try again." }, { status: 502 });
   }
 

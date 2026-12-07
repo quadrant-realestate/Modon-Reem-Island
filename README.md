@@ -26,13 +26,17 @@ Set these environment variables (Vercel > Project > Settings > Environment Varia
 
 | Variable | Purpose |
 |---|---|
-| `RESEND_API_KEY` | API key from https://resend.com |
-| `ENQUIRY_TO_EMAIL` | Designated company inbox (comma-separate for several) |
-| `ENQUIRY_FROM_EMAIL` | Sender on a Resend-verified domain, e.g. `Modon Reem Island <enquiries@quadrant.ae>` |
+| `SMTP_HOST` | Your mail server, e.g. `smtp.gmail.com` / `smtp.office365.com` / your host's mail server |
+| `SMTP_PORT` | `587` (STARTTLS, default) or `465` (SSL) |
+| `SMTP_SECURE` | `true` for port 465; leave blank for 587 |
+| `SMTP_USER` / `SMTP_PASS` | SMTP login. For Gmail or Microsoft 365 use an app password, not the account password |
+| `ENQUIRY_TO_EMAIL` | **Where enquiries are delivered.** Designated company inbox (comma-separate for several) |
+| `ENQUIRY_FROM_EMAIL` | Sender address (defaults to `SMTP_USER`). Must be permitted by your SMTP provider |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY` | Optional Cloudflare Turnstile CAPTCHA |
 
-Without the three email variables, production returns a clear "temporarily unavailable" error (no lead is silently lost);
-in development enquiries are logged to the console.
+Each enquiry is emailed to `ENQUIRY_TO_EMAIL` with the enquirer's address set as Reply-To, so replying goes straight to them.
+Without the SMTP variables, production returns a clear "temporarily unavailable" error (no lead is silently lost);
+in development enquiries are logged to the console. Local testing: copy `.env.example` to `.env.local` and fill it in.
 
 Spam protection: honeypot field, minimum-fill-time check, per-IP rate limit, server-side validation, optional Turnstile.
 
