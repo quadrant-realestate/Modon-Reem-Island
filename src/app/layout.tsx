@@ -1,0 +1,39 @@
+import type { Metadata, Viewport } from "next";
+import { Cormorant_Garamond, Inter } from "next/font/google";
+import { site } from "@/content/site";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import "./globals.css";
+
+const serif = Cormorant_Garamond({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-serif", display: "swap" });
+const sans = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  title: site.seo.title,
+  description: site.seo.description,
+  keywords: site.seo.keywords,
+  alternates: { canonical: "/" },
+  authors: [{ name: site.parent.name, url: site.parent.url }],
+  openGraph: {
+    type: "website", url: site.url, siteName: site.shortName, locale: "en_AE",
+    title: site.seo.title, description: site.seo.description,
+  },
+  twitter: { card: "summary_large_image", title: site.seo.title, description: site.seo.description },
+  robots: { index: true, follow: true },
+};
+
+export const viewport: Viewport = { themeColor: "#0d0d0f", width: "device-width", initialScale: 1 };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className={`${serif.variable} ${sans.variable}`}>
+      <body>
+        <a href="#main" className="skip">Skip to content</a>
+        <Header />
+        <main id="main">{children}</main>
+        <Footer />
+      </body>
+    </html>
+  );
+}

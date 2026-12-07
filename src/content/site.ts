@@ -1,0 +1,97 @@
+/**
+ * Single place to edit all campaign copy, contact details and imagery.
+ * Only verified information belongs here. Leave contact fields empty until confirmed.
+ */
+export const site = {
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://modon.quadrant.ae",
+  projectName: "Modon | Reem Island", // working name - change here if the official name differs
+  shortName: "MODON | REEM ISLAND",
+  developer: "Modon",
+  locationLabel: "Reem Island, Abu Dhabi",
+  statusLabel: "Pre-Launch / Coming Soon",
+  parent: { name: "Quadrant", url: "https://quadrant.ae" },
+
+  hero: {
+    eyebrow: "PRE-LAUNCH / COMING SOON",
+    title: "MODON | REEM ISLAND",
+    subtitle: "A New Perspective on Island Living.",
+    description:
+      "Discover what could be one of the next exciting developments on Reem Island, Abu Dhabi. Register your interest to receive updates and be among the first to know when more information becomes available.",
+    primaryCta: "REGISTER YOUR INTEREST",
+    secondaryCta: "EXPLORE THE LOCATION",
+  },
+
+  intro: {
+    heading: "A New Vision for Reem Island",
+    paragraphs: [
+      "Reem Island is one of Abu Dhabi's most talked-about island addresses, and buyers and investors are already watching for what comes next.",
+      "This page has been created for those who want to stay ahead. No specifications, pricing or timelines have been confirmed publicly, so rather than speculate, we are inviting you to register your interest and receive verified information the moment it is released.",
+      "Early registrants will be among the first to hear about project details, launch announcements and next steps.",
+    ],
+  },
+
+  // Gallery: add more entries here when the client sends additional images (drop files in /public/images).
+  // Images are illustrative only until official project imagery is released.
+  images: {
+    hero: { src: "/images/hero-abu-dhabi-night.jpg", alt: "Abu Dhabi skyline at night reflected on calm water" },
+    intro: { src: "/images/towers-vertical.jpg", alt: "Glass towers rising above a landscaped plaza in Abu Dhabi" },
+    location: { src: "/images/coastline-skyline.jpg", alt: "Abu Dhabi coastline and skyline on a clear day" },
+    // Every image must be unique. Use `wide` for landscape shots, `tall` for portrait shots.
+    gallery: [
+      { src: "/images/dubai-skyline.jpg", alt: "Dubai skyline with the Burj Khalifa at dusk", wide: true },
+      {
+        src: "/images/reem-island.png",
+        alt: "Illustrative architectural view of a waterfront tower development on Reem Island, Abu Dhabi",
+        caption: "ADGM", // editable caption requested by the client
+        tall: true,
+      },
+      { src: "/images/towers-sunset.jpg", alt: "Glass towers at sunset beside a modern pavilion in Abu Dhabi", tall: true },
+      { src: "/images/architecture-detail.jpg", alt: "Sculptural white architecture beneath palm fronds and blue sky", tall: true },
+      { src: "/images/abu-dhabi-waterfront.jpg", alt: "Abu Dhabi waterfront skyline with a boat on deep blue water", wide: true },
+    ] as { src: string; alt: string; caption?: string; wide?: boolean; tall?: boolean }[],
+    galleryNote:
+      "Imagery is illustrative only and does not represent official project renders. Official visuals will be published when released.",
+  },
+
+  location: {
+    heading: "Set on Reem Island, Abu Dhabi",
+    body: [
+      "The only location reference confirmed to date is Reem Island, Abu Dhabi.",
+      "Details on surrounding points of interest, including the relevance of ADGM and any distances or travel times, will be added once they have been verified.",
+    ],
+    points: [
+      { label: "Island", value: "Reem Island" },
+      { label: "Emirate", value: "Abu Dhabi, UAE" },
+      { label: "Status", value: "Pre-launch" },
+    ],
+  },
+
+  // Leave empty until confirmed. Empty values are not displayed.
+  contact: {
+    phone: "", // e.g. "+971 4 000 0000"
+    email: "", // e.g. "info@quadrant.ae"
+    whatsapp: "", // digits only with country code, e.g. "971500000000"
+    website: "https://modon.quadrant.ae",
+  },
+
+  seo: {
+    title: "Modon Reem Island | Pre-Launch Register Your Interest | Abu Dhabi",
+    description:
+      "Register your interest in a new Modon development on Reem Island, Abu Dhabi. Pre-launch enquiries for buyers and investors. Receive verified updates and launch announcements.",
+    keywords: [
+      "Modon Reem Island",
+      "Reem Island Abu Dhabi",
+      "Abu Dhabi real estate",
+      "Reem Island property",
+      "new launch Abu Dhabi",
+      "off-plan Abu Dhabi",
+      "Reem Island investment",
+      "Abu Dhabi property investors",
+    ],
+  },
+
+  legal: {
+    disclaimer:
+      "This website is an independent pre-launch information and enquiry page operated by Quadrant. It is not the official website of Modon and does not represent an official sales offer. All imagery is illustrative. Project details are subject to change and have not been confirmed.",
+  },
+};

@@ -1,0 +1,157 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import Script from "next/script";
+import { COUNTRIES, PROFILES, validate, type EnquiryInput, type FieldErrors } from "@/lib/enquiry";
+
+const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+
+const empty: EnquiryInput = { name: "", email: "", phone: "", country: "", profile: "", message: "", consent: false };
+
+type Status = "idle" | "loading" | "success" | "error";
+
+export default function EnquiryForm() {
+  const [values, setValues] = useState<EnquiryInput>(empty);
+  const [errors, setErrors] = useState<FieldErrors>({});
+  const [status, setStatus] = useState<Status>("idle");
+  const [serverError, setServerError] = useState("");
+  const startedAt = useRef(0);
+  const honeypot = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    startedAt.current = Date.now();
+  }, []);
+
+  const set = <K extends keyof EnquiryInput>(k: K, v: EnquiryInput[K]) => {
+    setValues((s) => ({ ...s, [k]: v }));
+    if (errors[k]) setErrors((e) => ({ ...e, [k]: undefined }));
+  };
+
+  async function onSubmit(ev: React.FormEvent) {
+    ev.preventDefault();
+    if (status === "loading") return;
+    const found = validate(values);
+    setErrors(found);
+    if (Object.keys(found).length) {
+      document.getElementById(`f-${Object.keys(found)[0]}`)?.focus();
+      return;
+    }
+    setStatus("loading");
+    setServerError("");
+    try {
+      const res = await fetch("/api/enquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...values,
+          website: honeypot.current?.value ?? "",
+          startedAt: startedAt.current,
+          turnstileToken: document.querySelector<HTMLInputElement>(".cf-turnstile input")?.value,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.ok) {
+        setStatus("success");
+        setValues(empty);
+        return;
+      }
+      if (data.errors) setErrors(data.errors);
+      setServerError(data.error || "Something went wrong. Please try again.");
+      setStatus("error");
+    } catch {
+      setServerError("Network error. Please check your connection and try again.");
+      setStatus("error");
+    }
+  }
+
+  if (status === "success") {
+    return (
+      <div className="form-success" role="status" aria-live="polite">
+        <div className="form-success__mark" aria-hidden="true">✓</div>
+        <h3>Thank you for registering your interest.</h3>
+        <p>Your enquiry has been received. We will be in touch with updates and launch announcements as information becomes available.</p>
+        <button className="btn btn--ghost" onClick={() => setStatus("idle")}>Submit another enquiry</button>
+      </div>
+    );
+  }
+
+  const field = (id: keyof EnquiryInput) => ({
+    id: `f-${id}`,
+    "aria-invalid": errors[id] ? true : undefined,
+    "aria-describedby": errors[id] ? `e-${id}` : undefined,
+  });
+  const err = (id: keyof EnquiryInput) =>
+    errors[id] ? <p className="field__error" id={`e-${id}`} role="alert">{errors[id]}</p> : null;
+
+  return (
+    <form className="form" onSubmit={onSubmit} noValidate>
+      <div className="field">
+        <label htmlFor="f-name">Full Name</label>
+        <input {...field("name")} type="text" autoComplete="name" value={values.name} onChange={(e) => set("name", e.target.value)} />
+        {err("name")}
+      </div>
+      <div className="form__row">
+        <div className="field">
+          <label htmlFor="f-email">Email Address</label>
+          <input {...field("email")} type="email" autoComplete="email" value={values.email} onChange={(e) => set("email", e.target.value)} />
+          {err("email")}
+        </div>
+        <div className="field">
+          <label htmlFor="f-phone">Phone Number</label>
+          <input {...field("phone")} type="tel" autoComplete="tel" inputMode="tel" placeholder="+971 50 000 0000" value={values.phone} onChange={(e) => set("phone", e.target.value)} />
+          {err("phone")}
+        </div>
+      </div>
+      <div className="form__row">
+        <div className="field">
+          <label htmlFor="f-country">Country</label>
+          <select {...field("country")} autoComplete="country-name" value={values.country} onChange={(e) => set("country", e.target.value)}>
+            <option value="">Select country</option>
+            {COUNTRIES.map((c) => <option key={c}>{c}</option>)}
+          </select>
+          {err("country")}
+        </div>
+        <div className="field">
+          <label htmlFor="f-profile">I am a</label>
+          <select {...field("profile")} value={values.profile} onChange={(e) => set("profile", e.target.value)}>
+            <option value="">Select</option>
+            {PROFILES.map((p) => <option key={p}>{p}</option>)}
+          </select>
+          {err("profile")}
+        </div>
+      </div>
+      <div className="field">
+        <label htmlFor="f-message">Message <span className="muted">(optional)</span></label>
+        <textarea {...field("message")} rows={4} maxLength={2000} value={values.message} onChange={(e) => set("message", e.target.value)} />
+        {err("message")}
+      </div>
+
+      {/* Honeypot: hidden from people, tempting to bots */}
+      <div className="hp" aria-hidden="true">
+        <label>Website<input ref={honeypot} type="text" tabIndex={-1} autoComplete="off" /></label>
+      </div>
+
+      {SITE_KEY && (
+        <>
+          <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" strategy="lazyOnload" />
+          <div className="cf-turnstile" data-sitekey={SITE_KEY} data-theme="dark" />
+        </>
+      )}
+
+      <div className="field field--check">
+        <input {...field("consent")} type="checkbox" checked={values.consent} onChange={(e) => set("consent", e.target.checked)} />
+        <label htmlFor="f-consent">
+          I agree to Quadrant contacting me about this project and processing my details in line with the{" "}
+          <a href="#privacy">privacy notice</a>.
+        </label>
+      </div>
+      {err("consent")}
+
+      {status === "error" && <p className="form__error" role="alert">{serverError}</p>}
+
+      <button type="submit" className="btn btn--gold btn--block" disabled={status === "loading"}>
+        {status === "loading" ? "SENDING…" : "SUBMIT YOUR ENQUIRY"}
+      </button>
+    </form>
+  );
+}

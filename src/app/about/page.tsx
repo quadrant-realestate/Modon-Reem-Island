@@ -1,0 +1,40 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Reveal from "@/components/Reveal";
+import { PageHero, CtaBand } from "@/components/PageParts";
+import { site } from "@/content/site";
+
+export const metadata: Metadata = {
+  title: "The Opportunity | Modon Reem Island, Abu Dhabi",
+  description: "Why buyers and investors are watching Reem Island, Abu Dhabi, and how to receive verified pre-launch updates.",
+  alternates: { canonical: "/about" },
+};
+
+const steps = ["Register your interest", "Receive verified updates", "Hear launch news first"];
+
+export default function About() {
+  const { intro, images } = site;
+  return (
+    <>
+      <PageHero kicker="The Opportunity" title={intro.heading} lead="Verified information only, shared the moment it is released." />
+      <section className="section">
+        <div className="container intro">
+          <Reveal>
+            <figure className="photo photo--tall">
+              <Image src={images.intro.src} alt={images.intro.alt} fill sizes="(min-width: 900px) 40vw, 100vw" className="pl" />
+            </figure>
+          </Reveal>
+          <Reveal className="intro__body">
+            {intro.paragraphs.map((p) => <p key={p}>{p}</p>)}
+            <ol className="steps">
+              {steps.map((s, i) => (
+                <li key={s}><b>{String(i + 1).padStart(2, "0")}</b><span>{s}</span></li>
+              ))}
+            </ol>
+          </Reveal>
+        </div>
+      </section>
+      <CtaBand />
+    </>
+  );
+}
