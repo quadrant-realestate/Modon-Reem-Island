@@ -27,6 +27,14 @@ export default function Header() {
 
   useEffect(() => setOpen(false), [pathname]);
 
+  // Lock page scroll behind the full-screen menu.
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
@@ -34,7 +42,7 @@ export default function Header() {
   }, []);
 
   return (
-    <header className={`header ${solid || open ? "header--solid" : ""}`}>
+    <header className={`header ${open ? "header--open" : solid ? "header--solid" : ""}`}>
       <div className="container header__inner">
         <Link href="/" className="brand" aria-label={`${site.shortName} - home`}>
           MODON <span>|</span> REEM ISLAND
