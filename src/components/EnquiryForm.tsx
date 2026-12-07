@@ -73,7 +73,7 @@ export default function EnquiryForm() {
         <div className="form-success__mark" aria-hidden="true">✓</div>
         <h3>Thank you for registering your interest.</h3>
         <p>Your enquiry has been received. We will be in touch with updates and launch announcements as information becomes available.</p>
-        <button className="btn btn--ghost" onClick={() => setStatus("idle")}>Submit another enquiry</button>
+        <button suppressHydrationWarning className="btn btn--ghost" onClick={() => setStatus("idle")}>Submit another enquiry</button>
       </div>
     );
   }
@@ -90,25 +90,25 @@ export default function EnquiryForm() {
     <form className="form" onSubmit={onSubmit} noValidate>
       <div className="field">
         <label htmlFor="f-name">Full Name</label>
-        <input {...field("name")} type="text" autoComplete="name" value={values.name} onChange={(e) => set("name", e.target.value)} />
+        <input suppressHydrationWarning {...field("name")} type="text" autoComplete="name" value={values.name} onChange={(e) => set("name", e.target.value)} />
         {err("name")}
       </div>
       <div className="form__row">
         <div className="field">
           <label htmlFor="f-email">Email Address</label>
-          <input {...field("email")} type="email" autoComplete="email" value={values.email} onChange={(e) => set("email", e.target.value)} />
+          <input suppressHydrationWarning {...field("email")} type="email" autoComplete="email" value={values.email} onChange={(e) => set("email", e.target.value)} />
           {err("email")}
         </div>
         <div className="field">
           <label htmlFor="f-phone">Phone Number</label>
-          <input {...field("phone")} type="tel" autoComplete="tel" inputMode="tel" placeholder="+971 50 000 0000" value={values.phone} onChange={(e) => set("phone", e.target.value)} />
+          <input suppressHydrationWarning {...field("phone")} type="tel" autoComplete="tel" inputMode="tel" placeholder="+971 50 000 0000" value={values.phone} onChange={(e) => set("phone", e.target.value)} />
           {err("phone")}
         </div>
       </div>
       <div className="form__row">
         <div className="field">
           <label htmlFor="f-country">Country</label>
-          <select {...field("country")} autoComplete="country-name" value={values.country} onChange={(e) => set("country", e.target.value)}>
+          <select suppressHydrationWarning {...field("country")} autoComplete="country-name" value={values.country} onChange={(e) => set("country", e.target.value)}>
             <option value="">Select country</option>
             {COUNTRIES.map((c) => <option key={c}>{c}</option>)}
           </select>
@@ -116,7 +116,7 @@ export default function EnquiryForm() {
         </div>
         <div className="field">
           <label htmlFor="f-profile">I am a</label>
-          <select {...field("profile")} value={values.profile} onChange={(e) => set("profile", e.target.value)}>
+          <select suppressHydrationWarning {...field("profile")} value={values.profile} onChange={(e) => set("profile", e.target.value)}>
             <option value="">Select</option>
             {PROFILES.map((p) => <option key={p}>{p}</option>)}
           </select>
@@ -125,13 +125,13 @@ export default function EnquiryForm() {
       </div>
       <div className="field">
         <label htmlFor="f-message">Message <span className="muted">(optional)</span></label>
-        <textarea {...field("message")} rows={4} maxLength={2000} value={values.message} onChange={(e) => set("message", e.target.value)} />
+        <textarea suppressHydrationWarning {...field("message")} rows={4} maxLength={2000} value={values.message} onChange={(e) => set("message", e.target.value)} />
         {err("message")}
       </div>
 
       {/* Honeypot: hidden from people, tempting to bots */}
       <div className="hp" aria-hidden="true">
-        <label>Website<input ref={honeypot} type="text" tabIndex={-1} autoComplete="off" /></label>
+        <label>Website<input suppressHydrationWarning ref={honeypot} type="text" tabIndex={-1} autoComplete="off" /></label>
       </div>
 
       {SITE_KEY && (
@@ -142,7 +142,7 @@ export default function EnquiryForm() {
       )}
 
       <div className="field field--check">
-        <input {...field("consent")} type="checkbox" checked={values.consent} onChange={(e) => set("consent", e.target.checked)} />
+        <input suppressHydrationWarning {...field("consent")} type="checkbox" checked={values.consent} onChange={(e) => set("consent", e.target.checked)} />
         <label htmlFor="f-consent">
           I agree to Quadrant contacting me about this project and processing my details in line with the{" "}
           <a href="#privacy">privacy notice</a>.
@@ -152,7 +152,7 @@ export default function EnquiryForm() {
 
       {status === "error" && <p className="form__error" role="alert">{serverError}</p>}
 
-      <button type="submit" className="btn btn--gold btn--block" disabled={status === "loading"}>
+      <button suppressHydrationWarning type="submit" className="btn btn--gold btn--block" disabled={status === "loading"}>
         {status === "loading" ? "SENDING…" : "SUBMIT YOUR ENQUIRY"}
       </button>
     </form>
