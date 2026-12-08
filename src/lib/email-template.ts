@@ -114,8 +114,7 @@ export function renderEnquiryEmail(e: EnquiryEmail): { html: string; text: strin
     <tr><td style="background:${BLACK};padding:24px 36px" align="left">
       <div style="font:600 12px ${SANS};letter-spacing:4px;color:#ffffff">${SITE_NAME}</div>
       <div style="margin-top:8px;font:12px/1.7 ${SANS};color:#b9b4a9">
-        Sent from <a href="${SITE_URL}" style="color:${GOLD};text-decoration:none">modon.quadrant.ae</a> · Marketed by
-        <a href="https://quadrant.ae" style="color:${GOLD};text-decoration:none">Quadrant</a><br>
+        Sent from <a href="${SITE_URL}" style="color:${GOLD};text-decoration:none">modon.quadrant.ae</a><br>
         Received ${esc(when)} (Dubai time) · IP ${esc(e.ip)}
       </div>
     </td></tr>

@@ -144,7 +144,7 @@ export default function EnquiryForm() {
       <div className="field field--check">
         <input suppressHydrationWarning {...field("consent")} type="checkbox" checked={values.consent} onChange={(e) => set("consent", e.target.checked)} />
         <label htmlFor="f-consent">
-          I agree to Quadrant contacting me about this project and processing my details in line with the{" "}
+          I agree to being contacted about this project and processing my details in line with the{" "}
           <a href="#privacy">privacy notice</a>.
         </label>
       </div>

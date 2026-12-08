@@ -11,12 +11,12 @@ import { blurFor } from "@/content/blur";
 
 export const metadata: Metadata = {
   title: "Contact | Modon Reem Island, Abu Dhabi",
-  description: "Contact Quadrant about the Modon Reem Island pre-launch. Send an enquiry as a buyer or investor.",
+  description: "Contact us about the Modon Reem Island pre-launch. Send an enquiry as a buyer or investor.",
   alternates: { canonical: "/contact" },
 };
 
 export default function Contact() {
-  const { contact, parent, images } = site;
+  const { contact, images } = site;
 
   const tiles: { label: string; node: React.ReactNode }[] = [];
   if (contact.phone) tiles.push({ label: "Phone", node: <a href={`tel:${contact.phone.replace(/[^+\d]/g, "")}`}>{contact.phone}</a> });
@@ -24,7 +24,6 @@ export default function Contact() {
   if (contact.whatsapp) tiles.push({ label: "WhatsApp", node: <a href={`https://wa.me/${contact.whatsapp.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer">Message us</a> });
   tiles.push({ label: "Enquiries", node: <Link href="#enquire">Use the form below</Link> });
   if (contact.website) tiles.push({ label: "Website", node: <a href={contact.website}>{contact.website.replace(/^https?:\/\//, "")}</a> });
-  tiles.push({ label: "Marketing by", node: <a href={parent.url} target="_blank" rel="noopener noreferrer">quadrant.ae</a> });
 
   return (
     <>

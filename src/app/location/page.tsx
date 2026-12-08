@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 export default function Location() {
-  const { location, images } = site;
+  const { location, images, masterplan } = site;
   return (
     <>
       <PageHero kicker="Location" title={location.heading} image={images.locationHero} />
@@ -35,6 +35,25 @@ export default function Location() {
           </Reveal>
         </div>
       </section>
+      <Section kicker={masterplan.kicker} title={masterplan.title}>
+        <Reveal>
+          <p className="lead">{masterplan.lead}</p>
+          <div className="mpgrid">
+            {masterplan.images.map((m) => (
+              <figure key={m.src} className="mpgrid__item">
+                <Image src={m.src} alt={m.alt} fill quality={80} sizes="(min-width: 900px) 33vw, 50vw" />
+                <figcaption>{m.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <ul className="stats">
+            {masterplan.stats.map((s) => (
+              <li key={s.label}><b>{s.value}</b><span>{s.label}</span></li>
+            ))}
+          </ul>
+          <p className="note">{masterplan.note}</p>
+        </Reveal>
+      </Section>
       <Section kicker="On the Map" title="Reem Island, Abu Dhabi" className="section--sand">
         <Reveal className="mapbox">
           <iframe

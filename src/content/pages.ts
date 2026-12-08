@@ -38,15 +38,11 @@ export const audiences = [
 
 export const principles = [
   { title: "Verified Only", text: "We publish confirmed information and clearly mark what is still to be confirmed." },
-  { title: "Transparent Status", text: "This is a pre-launch page. Pricing, specifications and timelines have not been confirmed." },
+  { title: "Transparent Status", text: "This is a pre-launch page. Pricing and timelines have not been confirmed." },
   { title: "Your Data, Respected", text: "Your details are used only to respond to your enquiry and share project information." },
 ];
 
 export const faqs = [
-  {
-    q: "Is this the official Modon website?",
-    a: "No. This is an independent pre-launch information and enquiry page operated by Quadrant. It is not the official website of Modon.",
-  },
   {
     q: "What is the current status of the project?",
     a: "The project is at the pre-launch stage. Project details, pricing and timelines have not been confirmed, so none are shown here.",

@@ -25,7 +25,7 @@ export const site = {
     heading: "A New Vision for Reem Island",
     paragraphs: [
       "Reem Island is one of Abu Dhabi's most talked-about island addresses, and buyers and investors are already watching for what comes next.",
-      "This page has been created for those who want to stay ahead. No specifications, pricing or timelines have been confirmed publicly, so rather than speculate, we are inviting you to register your interest and receive verified information the moment it is released.",
+      "This page has been created for those who want to stay ahead. No pricing or timelines have been confirmed publicly, so rather than speculate, we are inviting you to register your interest and receive verified information the moment it is released.",
       "Early registrants will be among the first to hear about project details, launch announcements and next steps.",
     ],
   },
@@ -82,6 +82,37 @@ export const site = {
     ],
   },
 
+  // Figures from the Modon masterplan overview video (shared 8 Dec 2026). Edit here.
+  masterplan: {
+    kicker: "The Masterplan",
+    title: "Masterplan at a Glance",
+    lead: "Three districts, designed as one, connected by nature and surrounded by water.",
+    stats: [
+      { value: "3", label: "Districts" },
+      { value: "14,000+", label: "Homes" },
+      { value: "50,000+", label: "Residents" },
+      { value: "2,000+", label: "Headquarters" },
+      { value: "40,000+", label: "Employees" },
+      { value: "3", label: "Shopping Destinations" },
+      { value: "2", label: "Retail Plazas" },
+      { value: "1 km", label: "Comfort-Cooled Walkways" },
+      { value: "1.5 km", label: "Green Spine" },
+      { value: "7", label: "Hotels & Resorts" },
+      { value: "1,000+", label: "Hotel Keys" },
+      { value: "3", label: "Healthcare Facilities" },
+      { value: "5", label: "Schools & Early Learning Centres" },
+    ],
+    // Illustrative stills from the Modon masterplan overview.
+    images: [
+      { src: "/images/masterplan-skyline.jpg", alt: "Illustrative aerial view of the masterplan towers beside a waterway", caption: "Three Districts" },
+      { src: "/images/masterplan-homes.jpg", alt: "Illustrative terraced residential building above a landscaped plaza", caption: "Homes & Communities" },
+      { src: "/images/masterplan-workplaces.jpg", alt: "Illustrative aerial view of office buildings and green walkways", caption: "Workplaces" },
+      { src: "/images/masterplan-walkways.jpg", alt: "Illustrative comfort-cooled walkway with a glass canopy and planting", caption: "Comfort-Cooled Walkways" },
+      { src: "/images/masterplan-hotels.jpg", alt: "Illustrative waterfront hotel terrace overlooking the sea", caption: "Hotels & Resorts" },
+    ],
+    note: "Figures are taken from Modon's masterplan overview and are subject to change. Imagery is illustrative only.",
+  },
+
   // Leave empty until confirmed. Empty values are not displayed.
   contact: {
     phone: "", // e.g. "+971 4 000 0000"
@@ -108,6 +139,6 @@ export const site = {
 
   legal: {
     disclaimer:
-      "This website is an independent pre-launch information and enquiry page operated by Quadrant. It is not the official website of Modon and does not represent an official sales offer. All imagery is illustrative. Project details are subject to change and have not been confirmed.",
+      "This website is an independent pre-launch information and enquiry page. It is not the official website of Modon and does not represent an official sales offer. All imagery is illustrative. Project details are subject to change and have not been confirmed.",
   },
 };
