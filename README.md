@@ -11,7 +11,7 @@ Everything editable lives in `src/content/site.ts`: project name, hero/intro cop
   not the screenshot itself), e.g. `public/images/hero.jpg`, then update the paths in `site.images`.
 - Add more gallery items by appending to `site.images.gallery`.
 - Current image is an abstract illustrative placeholder. Do not label any image as an official render.
-
+   
 ## Run
 ```
 npm install
