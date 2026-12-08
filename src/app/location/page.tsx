@@ -41,7 +41,7 @@ export default function Location() {
           <div className="mpgrid">
             {masterplan.images.map((m) => (
               <figure key={m.src} className="mpgrid__item">
-                <Image src={m.src} alt={m.alt} fill quality={80} sizes="(min-width: 900px) 33vw, 50vw" />
+                <Image src={m.src} alt={m.alt} fill quality={75} sizes="(min-width: 900px) 600px, 50vw" />
                 <figcaption>{m.caption}</figcaption>
               </figure>
             ))}

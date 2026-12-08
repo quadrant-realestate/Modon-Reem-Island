@@ -104,11 +104,11 @@ export const site = {
     ],
     // Illustrative stills from the Modon masterplan overview.
     images: [
-      { src: "/images/masterplan-skyline.jpg", alt: "Illustrative aerial view of the masterplan towers beside a waterway", caption: "Three Districts" },
-      { src: "/images/masterplan-homes.jpg", alt: "Illustrative terraced residential building above a landscaped plaza", caption: "Homes & Communities" },
-      { src: "/images/masterplan-workplaces.jpg", alt: "Illustrative aerial view of office buildings and green walkways", caption: "Workplaces" },
-      { src: "/images/masterplan-walkways.jpg", alt: "Illustrative comfort-cooled walkway with a glass canopy and planting", caption: "Comfort-Cooled Walkways" },
-      { src: "/images/masterplan-hotels.jpg", alt: "Illustrative waterfront hotel terrace overlooking the sea", caption: "Hotels & Resorts" },
+      { src: "/images/masterplan-skyline-v2.jpg", alt: "Illustrative aerial view of the masterplan towers beside a waterway", caption: "Three Districts" },
+      { src: "/images/masterplan-homes-v2.jpg", alt: "Illustrative terraced residential building above a landscaped plaza", caption: "Homes & Communities" },
+      { src: "/images/masterplan-workplaces-v3.jpg", alt: "Illustrative aerial view of office buildings and green walkways", caption: "Workplaces" },
+      { src: "/images/masterplan-walkways-v3.jpg", alt: "Illustrative comfort-cooled walkway with a glass canopy and planting", caption: "Comfort-Cooled Walkways" },
+      { src: "/images/masterplan-hotels-v3.jpg", alt: "Illustrative waterfront hotel terrace overlooking the sea", caption: "Hotels & Resorts" },
     ],
     note: "Figures are taken from Modon's masterplan overview and are subject to change. Imagery is illustrative only.",
   },

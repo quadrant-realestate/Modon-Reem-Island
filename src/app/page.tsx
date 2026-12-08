@@ -36,6 +36,7 @@ export default function Home() {
             <Link href="/location" className="btn btn--outline">{hero.secondaryCta}</Link>
           </div>
         </div>
+        <p className="hero__adgm up" style={delay(".8s")}>ADGM</p>
         <div className="scroll-cue" aria-hidden="true"><span /></div>
       </section>
 
