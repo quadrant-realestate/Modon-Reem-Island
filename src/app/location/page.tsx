@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import HeroSound from "@/components/HeroSound";
 import Reveal from "@/components/Reveal";
 import { PageHero, CtaBand, StillGrid } from "@/components/PageParts";
 import { site } from "@/content/site";
@@ -54,6 +55,7 @@ export default function Location() {
               <video autoPlay muted loop playsInline preload="auto" poster={masterplan.modelVideo.poster}>
                 <source src={masterplan.modelVideo.src} type="video/mp4" />
               </video>
+              <HeroSound selector=".mpvideo video" className="mpvideo__sound" />
               <figcaption>{masterplan.modelVideo.caption}</figcaption>
             </figure>
           </div>
