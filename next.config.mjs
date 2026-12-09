@@ -21,6 +21,11 @@ const nextConfig = {
     ];
     return [
       { source: "/(.*)", headers: security },
+      // Videos: cache for 30 days so repeat visits don't re-download ~6 MB.
+      {
+        source: "/videos/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" }],
+      },
       // Static photos: cache for 30 days (rename a file when you replace its content).
       {
         source: "/images/:path*",
