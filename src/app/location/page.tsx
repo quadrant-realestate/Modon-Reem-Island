@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import Reveal from "@/components/Reveal";
-import { PageHero, CtaBand } from "@/components/PageParts";
+import { PageHero, CtaBand, StillGrid } from "@/components/PageParts";
 import { site } from "@/content/site";
 import { blurFor } from "@/content/blur";
 import { Section, Faq } from "@/components/Sections";
@@ -38,13 +39,23 @@ export default function Location() {
       <Section kicker={masterplan.kicker} title={masterplan.title}>
         <Reveal>
           <p className="lead">{masterplan.lead}</p>
-          <div className="mpgrid">
-            {masterplan.images.map((m) => (
-              <figure key={m.src} className="mpgrid__item">
-                <Image src={m.src} alt={m.alt} fill quality={75} sizes="(min-width: 900px) 600px, 50vw" />
-                <figcaption>{m.caption}</figcaption>
-              </figure>
-            ))}
+          <StillGrid items={masterplan.pages.location} cols={2} />
+          <div className="mpfeature">
+            <div className="mpfeature__text">
+              <p className="kicker">{masterplan.modelVideo.kicker}</p>
+              <h3>{masterplan.modelVideo.title}</h3>
+              <p className="lead">{masterplan.modelVideo.text}</p>
+              <ul className="mpfeature__points">
+                {masterplan.modelVideo.points.map((pt) => <li key={pt}>{pt}</li>)}
+              </ul>
+              <Link href="/register" className="btn btn--gold">REGISTER YOUR INTEREST</Link>
+            </div>
+            <figure className="mpvideo">
+              <video autoPlay muted loop playsInline preload="auto" poster={masterplan.modelVideo.poster}>
+                <source src={masterplan.modelVideo.src} type="video/mp4" />
+              </video>
+              <figcaption>{masterplan.modelVideo.caption}</figcaption>
+            </figure>
           </div>
           <ul className="stats">
             {masterplan.stats.map((s) => (

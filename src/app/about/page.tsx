@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Reveal from "@/components/Reveal";
-import { PageHero, CtaBand } from "@/components/PageParts";
+import { PageHero, CtaBand, StillGrid } from "@/components/PageParts";
 import { Section, Benefits, Process, Audiences, Principles, Faq } from "@/components/Sections";
 import { site } from "@/content/site";
 import { blurFor } from "@/content/blur";
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 const steps = ["Register your interest", "Receive verified updates", "Hear launch news first"];
 
 export default function About() {
-  const { intro, images } = site;
+  const { intro, images, masterplan } = site;
   return (
     <>
       <PageHero kicker="The Opportunity" title={intro.heading} lead="Verified information only, shared the moment it is released." image={images.aboutHero} />
@@ -36,6 +36,13 @@ export default function About() {
           </Reveal>
         </div>
       </section>
+      <Section kicker="The Masterplan" title="Live, Work and Thrive">
+        <Reveal>
+          <p className="lead">14,000+ homes, 2,000+ headquarters, 3 healthcare facilities and 5 schools and early learning centres, designed as one community.</p>
+          <StillGrid items={masterplan.pages.about} />
+          <p className="note">{masterplan.note}</p>
+        </Reveal>
+      </Section>
       <Section kicker="Why Register" title="What Registering Gives You" className="section--sand">
         <Benefits />
       </Section>

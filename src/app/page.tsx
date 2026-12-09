@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
-import { CtaBand, Words } from "@/components/PageParts";
+import { CtaBand, Words, StillGrid } from "@/components/PageParts";
 import { Section, Benefits, Process, Faq } from "@/components/Sections";
 import { site } from "@/content/site";
 import { blurFor } from "@/content/blur";
@@ -17,12 +17,18 @@ const cards = [
 ];
 
 export default function Home() {
-  const { hero, intro, images } = site;
+  const { hero, intro, images, masterplan } = site;
   return (
     <>
       <section className="hero" id="top">
         <div className="hero__media">
           <Image src={images.hero.src} alt={images.hero.alt} fill priority fetchPriority="high" quality={70} placeholder="blur" blurDataURL={blurFor(images.hero.src)} sizes="100vw" className="hero__img" />
+          <video className="hero__vid hero__vid--bg" autoPlay muted loop playsInline preload="auto" aria-hidden="true">
+            <source src={masterplan.video.src} type="video/mp4" />
+          </video>
+          <video className="hero__vid hero__vid--main" autoPlay muted loop playsInline preload="auto" poster={masterplan.video.poster} aria-hidden="true">
+            <source src={masterplan.video.src} type="video/mp4" />
+          </video>
         </div>
         <div className="hero__shade" />
         <div className="container hero__content">
@@ -93,6 +99,17 @@ export default function Home() {
           </Reveal>
         </div>
       </section>
+
+      <Section kicker="The Masterplan" title="What Next Looks Like">
+        <Reveal>
+          <p className="lead">{masterplan.lead}</p>
+          <StillGrid items={masterplan.pages.home} cols={2} />
+          <figure className="mpgrid__item mpgrid__item--banner mpbanner">
+            <Image src={masterplan.logo.src} alt={masterplan.logo.alt} fill quality={75} sizes="(min-width: 900px) 820px, 100vw" />
+          </figure>
+          <p className="note">{masterplan.note}</p>
+        </Reveal>
+      </Section>
 
       <Section kicker="Why Register" title="Why Register Your Interest" className="section--sand">
         <Benefits />

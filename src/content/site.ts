@@ -101,15 +101,44 @@ export const site = {
       { value: "1,000+", label: "Hotel Keys" },
       { value: "3", label: "Healthcare Facilities" },
       { value: "5", label: "Schools & Early Learning Centres" },
+      { value: "30 min", label: "AlMarkaz ADGM to DIFC" },
+      { value: "7", label: "Bridges" },
+      { value: "70", label: "Berth Marina" },
     ],
-    // Illustrative stills from the Modon masterplan overview.
-    images: [
-      { src: "/images/masterplan-skyline-v2.jpg", alt: "Illustrative aerial view of the masterplan towers beside a waterway", caption: "Three Districts" },
-      { src: "/images/masterplan-homes-v2.jpg", alt: "Illustrative terraced residential building above a landscaped plaza", caption: "Homes & Communities" },
-      { src: "/images/masterplan-workplaces-v3.jpg", alt: "Illustrative aerial view of office buildings and green walkways", caption: "Workplaces" },
-      { src: "/images/masterplan-walkways-v3.jpg", alt: "Illustrative comfort-cooled walkway with a glass canopy and planting", caption: "Comfort-Cooled Walkways" },
-      { src: "/images/masterplan-hotels-v3.jpg", alt: "Illustrative waterfront hotel terrace overlooking the sea", caption: "Hotels & Resorts" },
-    ],
+    // Official stills supplied by the client (Modon / AlMarkaz ADGM renders), split by the page they appear on.
+    pages: {
+      home: [
+        { src: "/images/official-cover.jpg", alt: "AlMarkaz ADGM towers rising above the waterfront and mangroves", caption: "" },
+        { src: "/images/official-districts.jpg", alt: "Aerial view of the AlMarkaz ADGM masterplan towers beside the waterway and mangroves", caption: "Three Districts" },
+      ],
+      about: [
+        { src: "/images/official-homes.jpg", alt: "Terraced residential building above a landscaped plaza", caption: "Homes & Communities" },
+        { src: "/images/official-workplaces.jpg", alt: "Aerial view of office buildings, green terraces and walkways", caption: "Workplaces" },
+        { src: "/images/official-healthcare.jpg", alt: "Healthcare professionals in a sunlit atrium", caption: "Healthcare & Schools" },
+      ],
+      location: [
+        { src: "/images/official-connectivity.jpg", alt: "AlMarkaz ADGM train on a waterfront bridge with the towers behind", caption: "Connected: ADGM to DIFC" },
+        { src: "/images/official-walkways.jpg", alt: "Comfort-cooled walkway with a glass canopy and planting", caption: "Comfort-Cooled Walkways" },
+        { src: "/images/official-shopping.jpg", alt: "Evening dining terrace in a landscaped retail plaza", caption: "Shopping & Retail Plazas" },
+        { src: "/images/official-hotels.jpg", alt: "Waterfront hotel terrace overlooking the beach and sea", caption: "Hotels & Resorts" },
+      ],
+    },
+    logo: { src: "/images/official-logo.jpg", alt: "AlMarkaz ADGM logo with the Modon wordmark" },
+    modelVideo: {
+      src: "/videos/masterplan-model.mp4",
+      poster: "/images/masterplan-model-poster.jpg",
+      caption: "The Masterplan Model",
+      kicker: "The Masterplan Model",
+      title: "See the Masterplan Come to Life",
+      text: "A closer look at the masterplan model: three districts, designed as one, connected by nature and surrounded by water.",
+      points: [
+        "14,000+ homes for 50,000+ residents",
+        "2,000+ headquarters and 40,000+ employees",
+        "1 km of comfort-cooled walkways and a 1.5 km green spine",
+        "30 minutes from AlMarkaz ADGM to DIFC",
+      ],
+    },
+    video: { src: "/videos/almarkaz-teaser.mp4", poster: "/images/almarkaz-teaser-poster.jpg", caption: "What next looks like" },
     note: "Figures are taken from Modon's masterplan overview and are subject to change. Imagery is illustrative only.",
   },
 

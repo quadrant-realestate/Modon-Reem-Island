@@ -58,3 +58,19 @@ export function CtaBand() {
     </section>
   );
 }
+
+type Still = { src: string; alt: string; caption: string };
+
+/** Grid of official portrait stills. `cols` is the desktop column count. */
+export function StillGrid({ items, cols = 3 }: { items: Still[]; cols?: 2 | 3 }) {
+  return (
+    <div className={`mpgrid mpgrid--${cols}`}>
+      {items.map((m) => (
+        <figure key={m.src} className="mpgrid__item">
+          <Image src={m.src} alt={m.alt} fill quality={75} sizes="(min-width: 900px) 600px, 100vw" />
+          {m.caption && <figcaption>{m.caption}</figcaption>}
+        </figure>
+      ))}
+    </div>
+  );
+}
