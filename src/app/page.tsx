@@ -22,7 +22,6 @@ export default function Home() {
     <>
       <section className="hero" id="top">
         <div className="hero__media">
-          <Image src={images.hero.src} alt={images.hero.alt} fill priority fetchPriority="high" quality={70} placeholder="blur" blurDataURL={blurFor(images.hero.src)} sizes="100vw" className="hero__img" />
           <video className="hero__vid hero__vid--bg" autoPlay muted loop playsInline preload="auto" aria-hidden="true">
             <source src={masterplan.video.src} type="video/mp4" />
           </video>
