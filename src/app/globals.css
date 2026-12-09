@@ -73,6 +73,14 @@ p { margin: 0 0 1.1em; }
 .hero__vid--bg { filter: blur(28px) brightness(0.55); transform: scale(1.15); }
 .hero__vid--main { object-fit: contain; object-position: 80% 50%; }
 @media (max-width: 999px) { .hero__vid--main { object-position: 50% 50%; } }
+/* Desktop: size the portrait video to its own 9:16 box so its edges can fade into the blurred backdrop. */
+@media (min-width: 1000px) {
+  .hero__vid--main {
+    inset: 0 7% 0 auto; width: auto; aspect-ratio: 9 / 16; object-fit: cover;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+  }
+}
 @media (max-width: 999px) { .hero__shade { background: linear-gradient(180deg, rgba(13, 13, 15, 0.7) 0%, rgba(13, 13, 15, 0.78) 45%, rgba(13, 13, 15, 0.92) 100%); } }
 .hero__shade { background: linear-gradient(90deg, rgba(13, 13, 15, 0.82) 0%, rgba(13, 13, 15, 0.55) 45%, rgba(13, 13, 15, 0) 62%), linear-gradient(180deg, rgba(13, 13, 15, 0.45) 0%, rgba(13, 13, 15, 0) 30%, rgba(13, 13, 15, 0.7) 100%); }
 .hero__adgm { position: absolute; z-index: 2; right: clamp(20px, 4vw, 56px); bottom: 34px; margin: 0; font-size: 13px; letter-spacing: 0.4em; color: var(--gold); }
