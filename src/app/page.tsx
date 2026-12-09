@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
+import HeroSound from "@/components/HeroSound";
 import { CtaBand, Words, StillGrid } from "@/components/PageParts";
 import { Section, Benefits, Process, Faq } from "@/components/Sections";
 import { site } from "@/content/site";
@@ -41,6 +42,7 @@ export default function Home() {
             <Link href="/location" className="btn btn--outline">{hero.secondaryCta}</Link>
           </div>
         </div>
+        <HeroSound />
         <p className="hero__adgm up" style={delay(".8s")}>ADGM</p>
         <div className="scroll-cue" aria-hidden="true"><span /></div>
       </section>
