@@ -473,7 +473,8 @@ h2 { font-size: clamp(2.1rem, 4.6vw, 3.6rem); margin-bottom: 28px; }
 @media (max-width: 999px) { .hero__media { background: #0d0d0f url("/images/almarkaz-teaser-poster.jpg") center / cover no-repeat; } }
 /* Phones: show the video clearly across the whole screen; only fade the top (nav) and bottom (buttons). Declared last so the desktop shade above can't override it. */
 @media (max-width: 999px) {
-  .hero .hero__shade { background: linear-gradient(180deg, rgba(13, 13, 15, 0.55) 0%, rgba(13, 13, 15, 0.1) 22%, rgba(13, 13, 15, 0.12) 50%, rgba(13, 13, 15, 0.8) 100%); }
+  /* The teaser video has its own captions baked in mid-frame; darken from ~28% down so they never show through the page text. */
+  .hero .hero__shade { background: linear-gradient(180deg, rgba(13, 13, 15, 0.55) 0%, rgba(13, 13, 15, 0.1) 16%, rgba(13, 13, 15, 0.5) 30%, rgba(13, 13, 15, 0.86) 48%, rgba(13, 13, 15, 0.93) 100%); }
   .hero__content h1, .hero__sub, .hero__desc, .hero .eyebrow { text-shadow: 0 1px 14px rgba(0, 0, 0, 0.55); }
 }
 .mpvideo { position: relative; }
