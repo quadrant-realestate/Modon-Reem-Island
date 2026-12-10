@@ -72,7 +72,7 @@ p { margin: 0 0 1.1em; }
 @media (min-width: 1000px) { .hero h1 { font-size: clamp(2.6rem, 5.2vw, 4.8rem); max-width: 46vw; } }
 .hero__vid--bg { filter: blur(28px) brightness(0.55); transform: scale(1.15); }
 .hero__vid--main { object-fit: contain; object-position: 80% 50%; }
-@media (max-width: 999px) { .hero__vid--main { object-position: 50% 50%; } }
+@media (max-width: 999px) { .hero__vid--main { object-fit: cover; object-position: 50% 50%; } }
 /* Desktop: size the portrait video to its own 9:16 box so its edges can fade into the blurred backdrop. */
 @media (min-width: 1000px) {
   .hero__vid--main {
@@ -468,6 +468,7 @@ h2 { font-size: clamp(2.1rem, 4.6vw, 3.6rem); margin-bottom: 28px; }
 }
 .hero__sound { position: absolute; z-index: 3; right: clamp(20px, 4vw, 56px); bottom: 70px; background: rgba(13, 13, 15, 0.55); border: 1px solid rgba(201, 180, 138, 0.6); color: var(--gold); font: inherit; font-size: 11px; letter-spacing: 0.3em; padding: 9px 14px; cursor: pointer; }
 .hero__sound:hover { background: rgba(13, 13, 15, 0.8); }
+@media (max-width: 700px) { .hero .hero__content { padding-bottom: 150px; } }
 .mpvideo { position: relative; }
 .mpvideo__sound { position: absolute; top: 12px; right: 12px; z-index: 2; background: rgba(13, 13, 15, 0.6); border: 1px solid rgba(201, 180, 138, 0.6); color: var(--gold); font: inherit; font-size: 10px; letter-spacing: 0.28em; padding: 8px 12px; cursor: pointer; }
 .mpvideo__sound:hover { background: rgba(13, 13, 15, 0.85); }

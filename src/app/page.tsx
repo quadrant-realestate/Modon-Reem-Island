@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import HeroSound from "@/components/HeroSound";
+import HeroVideos from "@/components/HeroVideos";
 import { CtaBand, Words, StillGrid } from "@/components/PageParts";
 import { Section, Benefits, Process, Faq } from "@/components/Sections";
 import { site } from "@/content/site";
@@ -23,12 +24,7 @@ export default function Home() {
     <>
       <section className="hero" id="top">
         <div className="hero__media">
-          <video className="hero__vid hero__vid--bg" autoPlay muted loop playsInline preload="auto" aria-hidden="true">
-            <source src={masterplan.video.src} type="video/mp4" />
-          </video>
-          <video className="hero__vid hero__vid--main" autoPlay muted loop playsInline preload="auto" poster={masterplan.video.poster} aria-hidden="true">
-            <source src={masterplan.video.src} type="video/mp4" />
-          </video>
+          <HeroVideos src={masterplan.video.src} poster={masterplan.video.poster} />
         </div>
         <div className="hero__shade" />
         <div className="container hero__content">
