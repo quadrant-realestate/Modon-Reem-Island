@@ -12,8 +12,13 @@ export default function HeroSound({ selector = ".hero__vid--main", className = "
     if (!v) return;
     v.muted = !next;
     if (next) v.volume = 1;
-    v.play().catch(() => {});
     setOn(next);
+    // If the browser refuses sound, fall back to muted playback so the video never freezes.
+    v.play().catch(() => {
+      v.muted = true;
+      setOn(false);
+      v.play().catch(() => {});
+    });
   };
 
   useEffect(() => {
@@ -23,7 +28,8 @@ export default function HeroSound({ selector = ".hero__vid--main", className = "
       apply(true);
       cleanup();
     };
-    const events = ["pointerdown", "keydown", "touchstart"] as const;
+    // Only events that phones treat as a real tap; touchstart/pointerdown also fire while scrolling and get refused.
+    const events = ["click", "keydown", "touchend"] as const;
     const cleanup = () => events.forEach((e) => window.removeEventListener(e, first));
     events.forEach((e) => window.addEventListener(e, first, { once: true, passive: true }));
     return cleanup;
