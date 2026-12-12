@@ -788,3 +788,11 @@ video, svg, iframe { max-width: 100%; }
   .footer__nav a { padding: 11px 0; }
   .footer .footer__top { display: inline-block; padding: 12px 0; }
 }
+
+/* Inner-page heroes keep moving: slow zoom + drift that never settles (individual properties, so GSAP scroll motion still works) */
+@keyframes kbmove { from { scale: 1.06; translate: -1.6% 0; } to { scale: 1.2; translate: 1.6% -1.6%; } }
+.pagehero--img .pagehero__media { inset: -14% 0 0 0; }
+.pagehero__media img.kb { animation: kbmove 26s ease-in-out infinite alternate; }
+/* Plain dark headers: the corner glow slowly breathes */
+@keyframes glowmove { from { transform: translate3d(-4%, 0, 0) scale(1); opacity: 0.8; } to { transform: translate3d(4%, 2%, 0) scale(1.18); opacity: 1; } }
+.pagehero:not(.pagehero--img)::before { animation: glowmove 12s ease-in-out infinite alternate; }

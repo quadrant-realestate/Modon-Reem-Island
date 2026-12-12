@@ -20,6 +20,7 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
  *  7. A gold rule draws above each fact, stat and distance (structure that builds in sequence).
  *  8. Floor plans wipe in as if being drawn; the payment bar fills to show the 40/60 split.
  *  9. The header slips away when scrolling down and returns on scroll up.
+ * 10. Inner-page hero pictures shift down and the heading eases up as you scroll past them.
  */
 export default function GsapFx() {
   const pathname = usePathname();
@@ -145,6 +146,15 @@ export default function GsapFx() {
           },
         });
       }
+
+      // 10. Inner-page heroes: picture slides against the scroll, heading eases up and fades
+      gsap.utils.toArray<HTMLElement>(".pagehero").forEach((hero) => {
+        const media = hero.querySelector<HTMLElement>(".pagehero__media");
+        const copy = hero.querySelector<HTMLElement>(".container");
+        const trig = { trigger: hero, start: "top top", end: "bottom top", scrub: true };
+        if (media) gsap.to(media, { yPercent: 12, ease: "none", scrollTrigger: trig });
+        if (copy) gsap.to(copy, { yPercent: -14, opacity: 0.1, ease: "none", scrollTrigger: trig });
+      });
 
       // Images load after first paint and shift the layout, so re-measure once everything is in.
       const refresh = () => ScrollTrigger.refresh();

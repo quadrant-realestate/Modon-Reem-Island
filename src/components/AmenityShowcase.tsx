@@ -8,14 +8,15 @@ import { SplitText } from "gsap/SplitText";
 import { blurFor } from "@/content/blur";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
+// Phones resize the viewport as the address bar slides away; without this the pin would recalculate and jump.
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 type Item = { title: string; text: string; img: string };
 
 /**
- * Amenity showcase. On screens 900px and wider (with motion allowed) the section pins in place and the slides glide
- * sideways one by one as the visitor scrolls down (ScrollTrigger, snapping to each slide); the page carries on once the
- * last slide is reached. On phones, and with "reduce motion" on, it is a normal swipeable carousel (touch, mouse drag,
- * arrow keys, buttons), because scroll-jacking is a poor fit for small touch screens.
+ * Amenity showcase. On every screen size (with motion allowed) the section pins in place and the slides glide sideways
+ * one by one as the visitor scrolls down (ScrollTrigger, snapping to each slide); the page carries on once the last slide
+ * is reached. With "reduce motion" on, it is a normal swipeable carousel (touch, mouse drag, arrow keys, buttons).
  */
 export default function AmenityShowcase({ items }: { items: Item[] }) {
   const root = useRef<HTMLDivElement>(null);
@@ -46,13 +47,14 @@ export default function AmenityShowcase({ items }: { items: Item[] }) {
     const n = items.length;
     const mm = gsap.matchMedia();
 
-    // Scroll-driven, pinned, one slide at a time (desktop and tablet only).
-    mm.add("(prefers-reduced-motion: no-preference) and (min-width: 900px)", () => {
+    // Scroll-driven, pinned, one slide at a time (all screen sizes).
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
       setPinned(true);
       const slides = Array.from(t.children) as HTMLElement[];
       const padLeft = () => parseFloat(getComputedStyle(t).paddingLeft) || 0;
       const shift = () => slides[n - 1].offsetLeft - padLeft();
-      const perSlide = () => Math.round(window.innerHeight * 0.38);
+      // A little more scrolling per slide on phones, where a thumb flick covers less ground than a mouse wheel.
+      const perSlide = () => Math.round(window.innerHeight * (window.innerWidth < 700 ? 0.5 : 0.38));
 
       // Written animation: titles build letter by letter, descriptions rise line by line, the ghost number fades up.
       const caps = slides.map((s) => ({
@@ -122,8 +124,8 @@ export default function AmenityShowcase({ items }: { items: Item[] }) {
       };
     });
 
-    // Phones and reduced motion: native carousel, active slide tracked from what is centred.
-    mm.add("(prefers-reduced-motion: reduce), (max-width: 899px)", () => {
+    // Reduced motion: native carousel, active slide tracked from what is centred.
+    mm.add("(prefers-reduced-motion: reduce)", () => {
       if (typeof IntersectionObserver === "undefined") return;
       const io = new IntersectionObserver(
         (entries) => {
