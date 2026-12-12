@@ -9,9 +9,10 @@ export default function Footer() {
       <div className="container footer__grid">
         <div>
           <p className="footer__brand">{site.shortName}</p>
-          <p className="footer__tag">PRE-LAUNCH ENQUIRIES</p>
-          <p className="footer__tag">ADGM</p>
+          <p className="footer__tag">ABU DHABI</p>
+          <p className="footer__tag">ALMARKAZ ADGM</p>
           <nav aria-label="Footer" className="footer__nav">
+            <Link href="/residences">Residences</Link>
             <Link href="/about">The Opportunity</Link>
             <Link href="/gallery">Gallery</Link>
             <Link href="/location">Location</Link>
@@ -28,7 +29,7 @@ export default function Footer() {
           <p>{legal.disclaimer}</p>
         </div>
       </div>
-      <div className="container footer__bar">Modon and Reem Island are referenced for location and information purposes only.</div>
+      <div className="container footer__bar">Modon, Equinox and AlMarkaz are referenced for project information purposes only.</div>
     </footer>
   );
 }

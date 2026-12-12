@@ -5,10 +5,10 @@ const nextConfig = {
   images: {
     // WebP only: AVIF encoding is slow on the first (uncached) request, which delayed the hero image.
     formats: ["image/webp"],
-    // Cap variant widths so large screens never download oversized files.
-    deviceSizes: [640, 828, 1080, 1280, 1600, 1920],
+    // Widths up to 2560 keep photos sharp on retina and large screens; smaller screens still get small files.
+    deviceSizes: [640, 828, 1080, 1280, 1600, 1920, 2560],
     imageSizes: [96, 160, 256, 384],
-    qualities: [70, 75],
+    qualities: [75, 85, 90],
     // Keep optimised images cached for 30 days so repeat views and page changes are instant.
     minimumCacheTTL: 2592000,
   },

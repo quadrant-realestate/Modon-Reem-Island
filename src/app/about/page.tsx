@@ -7,23 +7,23 @@ import { site } from "@/content/site";
 import { blurFor } from "@/content/blur";
 
 export const metadata: Metadata = {
-  title: "The Opportunity | Modon Reem Island, Abu Dhabi",
-  description: "Why buyers and investors are watching Reem Island, Abu Dhabi, and how to receive verified pre-launch updates.",
+  title: "The Opportunity | Equinox Residences Abu Dhabi",
+  description: "Why Equinox Residences on AlMarkaz ADGM, Abu Dhabi: a branded residence from Modon with a 40/60 payment plan and handover in September 2030.",
   alternates: { canonical: "/about" },
 };
 
-const steps = ["Register your interest", "Receive verified updates", "Hear launch news first"];
+const steps = ["Register your interest", "Receive the official details", "Choose and reserve your residence"];
 
 export default function About() {
   const { intro, images, masterplan } = site;
   return (
     <>
-      <PageHero kicker="The Opportunity" title={intro.heading} lead="Verified information only, shared the moment it is released." image={images.aboutHero} />
+      <PageHero kicker="The Opportunity" title={intro.heading} lead="Branded residences by Modon, set in the heart of AlMarkaz ADGM." image={images.aboutHero} />
       <section className="section">
         <div className="container intro">
           <Reveal className="wipe">
-            <figure className="photo photo--tall">
-              <Image src={images.intro.src} alt={images.intro.alt} fill placeholder="blur" blurDataURL={blurFor(images.intro.src)} quality={70} sizes="(min-width: 900px) 40vw, 100vw" className="pl" />
+            <figure className="photo photo--wide">
+              <Image src={images.intro.src} alt={images.intro.alt} fill placeholder="blur" blurDataURL={blurFor(images.intro.src)} quality={85} sizes="(min-width: 900px) 560px, 100vw" className="pl" />
             </figure>
           </Reveal>
           <Reveal className="intro__body">
@@ -49,10 +49,10 @@ export default function About() {
       <Section kicker="Who It Is For" title="Buyers and Investors">
         <Audiences />
       </Section>
-      <Section kicker="How It Works" title="From Interest to Launch" className="section--dark">
+      <Section kicker="How It Works" title="From Interest to Handover" className="section--dark">
         <Process />
       </Section>
-      <Section kicker="Our Approach" title="Verified Information Only" className="section--sand">
+      <Section kicker="Our Approach" title="Clear, Official Information" className="section--sand">
         <Principles />
       </Section>
       <div id="faq">

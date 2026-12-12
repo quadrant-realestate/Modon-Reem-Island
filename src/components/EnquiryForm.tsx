@@ -3,11 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import Script from "next/script";
 import { useRouter } from "next/navigation";
-import { COUNTRIES, PROFILES, validate, type EnquiryInput, type FieldErrors } from "@/lib/enquiry";
+import { BUDGETS, COUNTRIES, PROFILES, UNITS, validate, type EnquiryInput, type FieldErrors } from "@/lib/enquiry";
 
 const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
-const empty: EnquiryInput = { name: "", email: "", phone: "", country: "", profile: "", message: "", consent: false };
+const empty: EnquiryInput = { name: "", email: "", phone: "", country: "", profile: "", unit: "", budget: "", message: "", consent: false };
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -72,7 +72,7 @@ export default function EnquiryForm() {
       <div className="form-success" role="status" aria-live="polite">
         <div className="form-success__mark" aria-hidden="true">✓</div>
         <h3>Thank you for registering your interest.</h3>
-        <p>Your enquiry has been received. We will be in touch with updates and launch announcements as information becomes available.</p>
+        <p>Your enquiry has been received. We will be in touch shortly with the brochure, floor plans, pricing and payment plan.</p>
         <button suppressHydrationWarning className="btn btn--ghost" onClick={() => setStatus("idle")}>Submit another enquiry</button>
       </div>
     );
@@ -121,6 +121,24 @@ export default function EnquiryForm() {
             {PROFILES.map((p) => <option key={p}>{p}</option>)}
           </select>
           {err("profile")}
+        </div>
+      </div>
+      <div className="form__row">
+        <div className="field">
+          <label htmlFor="f-unit">Residence of interest <span className="muted">(optional)</span></label>
+          <select suppressHydrationWarning {...field("unit")} value={values.unit} onChange={(e) => set("unit", e.target.value)}>
+            <option value="">Select</option>
+            {UNITS.map((u) => <option key={u}>{u}</option>)}
+          </select>
+          {err("unit")}
+        </div>
+        <div className="field">
+          <label htmlFor="f-budget">Budget <span className="muted">(optional)</span></label>
+          <select suppressHydrationWarning {...field("budget")} value={values.budget} onChange={(e) => set("budget", e.target.value)}>
+            <option value="">Select</option>
+            {BUDGETS.map((b) => <option key={b}>{b}</option>)}
+          </select>
+          {err("budget")}
         </div>
       </div>
       <div className="field">

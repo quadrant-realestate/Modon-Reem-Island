@@ -6,8 +6,8 @@ import { site } from "@/content/site";
 import { Section, Benefits, Process, Faq } from "@/components/Sections";
 
 export const metadata: Metadata = {
-  title: "Register Your Interest | Modon Reem Island, Abu Dhabi",
-  description: "Register your interest in a new Modon development on Reem Island, Abu Dhabi, and receive launch updates as they become available.",
+  title: "Register Your Interest | Equinox Residences Abu Dhabi",
+  description: "Register your interest in Equinox Residences Abu Dhabi and receive the brochure, floor plans, pricing and the 40/60 payment plan.",
   alternates: { canonical: "/register" },
 };
 
@@ -15,9 +15,9 @@ export default function Register() {
   return (
     <>
       <PageHero
-        kicker="Pre-Launch Enquiries"
-        title="Be Among the First to Know"
-        lead="Register your interest today and receive updates, project information and launch announcements as they become available."
+        kicker="Equinox Residences Enquiries"
+        title="Reserve Your Place in Abu Dhabi"
+        lead="Register your interest today to receive the official brochure, floor plans, pricing and the 40/60 payment plan."
         image={site.images.registerHero}
       />
       <section className="section section--sand">
@@ -34,7 +34,7 @@ export default function Register() {
       <Section kicker="What You Receive" title="What Registering Gives You">
         <Benefits />
       </Section>
-      <Section kicker="What Happens Next" title="From Interest to Launch" className="section--dark">
+      <Section kicker="What Happens Next" title="From Interest to Handover" className="section--dark">
         <Process />
       </Section>
       <Section kicker="Common Questions" title="Before You Register" className="section--sand">

@@ -9,13 +9,15 @@ export type EnquiryEmail = {
   phone: string; // already normalised, e.g. +971501234567
   country: string;
   profile: string;
+  unit: string;
+  budget: string;
   message: string;
   ip: string;
   submittedAt: Date;
 };
 
-const SITE_NAME = "MODON | REEM ISLAND";
-const SITE_URL = "https://modon.quadrant.ae";
+const SITE_NAME = "EQUINOX RESIDENCES";
+const SITE_URL = "https://almarkaz.quadrant.ae";
 
 const GOLD = "#c9b48a";
 const GOLD_DEEP = "#8a7140";
@@ -68,7 +70,7 @@ export function renderEnquiryEmail(e: EnquiryEmail): { html: string; text: strin
     <!-- Brand bar -->
     <tr><td style="background:${BLACK};padding:30px 36px 26px" align="left">
       <div style="font:600 13px ${SANS};letter-spacing:5px;color:#ffffff">${SITE_NAME}</div>
-      <div style="margin-top:6px;font:11px ${SANS};letter-spacing:3px;color:${GOLD}">PRE-LAUNCH ENQUIRIES</div>
+      <div style="margin-top:6px;font:11px ${SANS};letter-spacing:3px;color:${GOLD}">EQUINOX RESIDENCES ENQUIRIES</div>
     </td></tr>
     <tr><td style="height:3px;background:${GOLD};line-height:3px;font-size:3px">&nbsp;</td></tr>
 
@@ -96,6 +98,8 @@ export function renderEnquiryEmail(e: EnquiryEmail): { html: string; text: strin
         ${row("Phone", `<a href="tel:${esc(e.phone)}" style="color:${GOLD_DEEP};text-decoration:none">${esc(e.phone)}</a>`)}
         ${row("Country", esc(e.country))}
         ${row("Interested as", esc(e.profile))}
+        ${row("Residence", e.unit ? esc(e.unit) : `<span style="color:${MUTED}">Not stated</span>`)}
+        ${row("Budget", e.budget ? esc(e.budget) : `<span style="color:${MUTED}">Not stated</span>`)}
       </table>
     </td></tr>
 
@@ -114,13 +118,13 @@ export function renderEnquiryEmail(e: EnquiryEmail): { html: string; text: strin
     <tr><td style="background:${BLACK};padding:24px 36px" align="left">
       <div style="font:600 12px ${SANS};letter-spacing:4px;color:#ffffff">${SITE_NAME}</div>
       <div style="margin-top:8px;font:12px/1.7 ${SANS};color:#b9b4a9">
-        Sent from <a href="${SITE_URL}" style="color:${GOLD};text-decoration:none">modon.quadrant.ae</a><br>
+        Sent from <a href="${SITE_URL}" style="color:${GOLD};text-decoration:none">almarkaz.quadrant.ae</a><br>
         Received ${esc(when)} (Dubai time) · IP ${esc(e.ip)}
       </div>
     </td></tr>
   </table>
   <div style="max-width:640px;margin-top:14px;font:11px/1.6 ${SANS};color:${MUTED}" align="center">
-    This is an automated notification from the Modon Reem Island pre-launch website.
+    This is an automated notification from the Equinox Residences website.
   </div>
 </td></tr></table>
 </body></html>`;
@@ -130,6 +134,8 @@ export function renderEnquiryEmail(e: EnquiryEmail): { html: string; text: strin
     "",
     `Name: ${e.name.trim()}`,
     `Interested as: ${e.profile}`,
+    `Residence: ${e.unit || "not stated"}`,
+    `Budget: ${e.budget || "not stated"}`,
     `Email: ${e.email}`,
     `Phone: ${e.phone}`,
     `Country: ${e.country}`,

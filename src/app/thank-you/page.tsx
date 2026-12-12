@@ -4,7 +4,7 @@ import LeadEvent from "@/components/LeadEvent";
 import { PageHero } from "@/components/PageParts";
 
 export const metadata: Metadata = {
-  title: "Thank You | Modon Reem Island",
+  title: "Thank You | Equinox Residences Abu Dhabi",
   robots: { index: false, follow: false },
 };
 
@@ -15,7 +15,7 @@ export default function ThankYou() {
       <PageHero
         kicker="Enquiry Received"
         title="Thank You for Registering"
-        lead="Your enquiry has been received. We will be in touch with updates and launch announcements as information becomes available."
+        lead="Your enquiry has been received. We will be in touch shortly with the brochure, floor plans, pricing and payment plan."
       />
       <section className="section">
         <div className="container thanks">

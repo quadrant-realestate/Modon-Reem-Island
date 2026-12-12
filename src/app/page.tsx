@@ -4,17 +4,18 @@ import Reveal from "@/components/Reveal";
 import HeroVideos from "@/components/HeroVideos";
 import { CtaBand, Words, StillGrid } from "@/components/PageParts";
 import { Section, Benefits, Process, Faq } from "@/components/Sections";
+import { KeyFacts } from "@/components/Residences";
 import { site } from "@/content/site";
 import { blurFor } from "@/content/blur";
 
 const delay = (s: string) => ({ "--d": s }) as React.CSSProperties;
-const ticker = ["PRE-LAUNCH", "REEM ISLAND", "ABU DHABI", "REGISTER YOUR INTEREST", "COMING SOON"];
+const ticker = ["ALMARKAZ ADGM", "EQUINOX RESIDENCES", "ABU DHABI", "FROM AED 3.1M", "40/60 PAYMENT PLAN", "HANDOVER SEP 2030"];
 
 const cards = [
-  { n: "01", href: "/about", title: "The Opportunity", text: "Why Reem Island is being watched, and how early registration works." },
-  { n: "02", href: "/gallery", title: "Gallery", text: "Architectural inspiration from across Abu Dhabi and Dubai." },
-  { n: "03", href: "/location", title: "Location", text: "The Reem Island, Abu Dhabi location reference, with details added as verified." },
-  { n: "04", href: "/register", title: "Register Interest", text: "Be first to receive updates and launch announcements." },
+  { n: "01", href: "/residences", title: "The Residences", text: "Meridian, Solstice and Aurora: 1 and 2 bedroom residences from AED 3.1M." },
+  { n: "02", href: "/gallery", title: "Gallery", text: "Official renders of the residences, interiors and wellness amenities." },
+  { n: "03", href: "/location", title: "Location", text: "AlMarkaz ADGM: minutes to The Galleria and Louvre Abu Dhabi." },
+  { n: "04", href: "/register", title: "Register Interest", text: "Receive the brochure, floor plans, pricing and payment plan." },
 ];
 
 export default function Home() {
@@ -54,11 +55,12 @@ export default function Home() {
       <section className="section">
         <div className="container">
           <Reveal className="home-intro">
-            <p className="kicker">The Opportunity</p>
+            <p className="kicker">The Residences</p>
             <h2><Words text={intro.heading} /></h2>
             <p className="lead">{intro.paragraphs[0]}</p>
-            <Link href="/about" className="textlink">Read more</Link>
+            <Link href="/residences" className="textlink">Explore the residences</Link>
           </Reveal>
+          <KeyFacts />
           <div className="cards">
             {cards.map((c, i) => (
               <Reveal key={c.href} delay={i * 0.12}>
@@ -78,18 +80,15 @@ export default function Home() {
         <div className="container vision__grid">
           <Reveal className="wipe vision__media">
             <figure className="vision__frame">
-              <Image src={images.vision.src} alt={images.vision.alt} width={338} height={601} placeholder="blur" blurDataURL={blurFor(images.vision.src)} sizes="(min-width: 900px) 338px, 80vw" />
+              <Image src={images.vision.src} alt={images.vision.alt} width={338} height={452} placeholder="blur" blurDataURL={blurFor(images.vision.src)} sizes="(min-width: 900px) 338px, 80vw" />
               <figcaption>{images.vision.caption}</figcaption>
             </figure>
           </Reveal>
           <Reveal className="vision__text">
-            <p className="kicker">A Glimpse of the Vision</p>
-            <h2><Words text="Waterfront Architecture, Illustrated" /></h2>
-            <p className="lead">
-              This illustrative view gives a sense of the waterfront architecture associated with the area. It is shown for inspiration only
-              and is not an official render of the project.
-            </p>
-            <p className="lead">Official project visuals will be published here as soon as they are released. Register to see them first.</p>
+            <p className="kicker">The Address</p>
+            <h2><Words text="Where Icons Meet Vitality" /></h2>
+            <p className="lead">{intro.paragraphs[1]}</p>
+            <p className="lead">Complete privacy and exclusive amenities, connected to Equinox Hotel Abu Dhabi with its world-class dining and flagship Equinox Health Club.</p>
             <Link href="/register" className="btn btn--gold">REGISTER YOUR INTEREST</Link>
           </Reveal>
         </div>
@@ -100,7 +99,7 @@ export default function Home() {
           <p className="lead">{masterplan.lead}</p>
           <StillGrid items={masterplan.pages.home} cols={2} />
           <figure className="mpgrid__item mpgrid__item--banner mpbanner">
-            <Image src={masterplan.logo.src} alt={masterplan.logo.alt} fill quality={75} sizes="(min-width: 900px) 820px, 100vw" />
+            <Image src={masterplan.logo.src} alt={masterplan.logo.alt} fill quality={85} sizes="(min-width: 900px) 820px, 100vw" />
           </figure>
           <p className="note">{masterplan.note}</p>
         </Reveal>
@@ -111,16 +110,16 @@ export default function Home() {
       </Section>
 
       <section className="band">
-        <Image src={images.band.src} alt={images.band.alt} fill quality={70} placeholder="blur" blurDataURL={blurFor(images.band.src)} sizes="100vw" className="band__img" />
+        <Image src={images.band.src} alt={images.band.alt} fill quality={85} placeholder="blur" blurDataURL={blurFor(images.band.src)} sizes="100vw" className="band__img" />
         <div className="band__shade" />
         <Reveal className="container band__inner">
-          <p className="kicker">Island Living</p>
+          <p className="kicker">Waterfront Living</p>
           <h2><Words text="Elevated living, waterside." /></h2>
-          <p className="band__note">Illustrative imagery. Official project visuals will be published when released.</p>
+          <p className="band__note">Official Equinox Residences render. Illustrative and subject to change.</p>
         </Reveal>
       </section>
 
-      <Section kicker="How It Works" title="From Interest to Launch">
+      <Section kicker="How It Works" title="From Interest to Handover">
         <Process />
       </Section>
 

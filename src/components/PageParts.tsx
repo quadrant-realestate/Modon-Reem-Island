@@ -32,7 +32,7 @@ export function PageHero({
     <section className={`pagehero ${image ? "pagehero--img" : ""}`}>
       {image && (
         <div className="pagehero__media">
-          <Image src={image.src} alt={image.alt} fill priority fetchPriority="high" quality={70} placeholder="blur" blurDataURL={blurFor(image.src)} sizes="100vw" className="kb" />
+          <Image src={image.src} alt={image.alt} fill priority fetchPriority="high" quality={85} placeholder="blur" blurDataURL={blurFor(image.src)} sizes="100vw" className="kb" />
         </div>
       )}
       <div className="container">
@@ -50,9 +50,9 @@ export function CtaBand() {
   return (
     <section className="cta">
       <Reveal className="container cta__inner">
-        <p className="kicker">Pre-Launch Enquiries</p>
-        <h2><Words text="Be Among the First to Know" /></h2>
-        <p className="lead">Register your interest today and receive updates, project information and launch announcements as they become available.</p>
+        <p className="kicker">Equinox Residences Enquiries</p>
+        <h2><Words text="Reserve Your Place in Abu Dhabi" /></h2>
+        <p className="lead">Register your interest today to receive the official brochure, floor plans, pricing and the 40/60 payment plan.</p>
         <Link href="/register" className="btn btn--gold">SUBMIT YOUR ENQUIRY</Link>
       </Reveal>
     </section>
@@ -67,7 +67,7 @@ export function StillGrid({ items, cols = 3 }: { items: Still[]; cols?: 2 | 3 })
     <div className={`mpgrid mpgrid--${cols}`}>
       {items.map((m) => (
         <figure key={m.src} className="mpgrid__item">
-          <Image src={m.src} alt={m.alt} fill quality={75} sizes="(min-width: 900px) 600px, 100vw" />
+          <Image src={m.src} alt={m.alt} fill quality={85} sizes="(min-width: 900px) 600px, 100vw" />
           {m.caption && <figcaption>{m.caption}</figcaption>}
         </figure>
       ))}

@@ -1,9 +1,9 @@
-# Modon | Reem Island - Pre-launch landing page
+# Equinox Residences Abu Dhabi - AlMarkaz ADGM
 
-Next.js (App Router) one-page site for https://modon.quadrant.ae. Collects buyer/investor enquiries before launch.
+Next.js (App Router) site for https://almarkaz.quadrant.ae. Official Equinox Residences details (units, payment plan, amenities) plus buyer/investor enquiries.
 
 ## Edit content
-Everything editable lives in `src/content/site.ts`: project name, hero/intro copy, gallery images and captions
+Everything editable lives in `src/content/site.ts`: project name, hero/intro copy, the `equinox` block (unit types, prices, payment plan, amenities, distances), gallery images and captions
 (including the **ADGM** caption), location copy, contact details (empty = hidden) and SEO.
 
 ### Images
@@ -41,19 +41,19 @@ in development enquiries are logged to the console. Local testing: copy `.env.ex
 Spam protection: honeypot field, minimum-fill-time check, per-IP rate limit, server-side validation, optional Turnstile.
 
 ## Google Search Console (after the site is live)
-The site already serves `https://modon.quadrant.ae/sitemap.xml` (6 pages) and `robots.txt` (blocks only `/api/` and `/thank-you`).
+The site already serves `https://almarkaz.quadrant.ae/sitemap.xml` (7 pages) and `robots.txt` (blocks only `/api/` and `/thank-you`).
 1. Go to https://search.google.com/search-console and sign in with the Google account that should own the site.
-2. If `quadrant.ae` is already a verified **Domain** property, `modon.quadrant.ae` is covered automatically: skip to step 5.
-3. Otherwise click **Add property**. Easiest: choose **URL prefix**, enter `https://modon.quadrant.ae`, then pick **HTML tag**.
+2. If `quadrant.ae` is already a verified **Domain** property, `almarkaz.quadrant.ae` is covered automatically: skip to step 5.
+3. Otherwise click **Add property**. Easiest: choose **URL prefix**, enter `https://almarkaz.quadrant.ae`, then pick **HTML tag**.
 4. Copy only the code inside `content="..."`, add it as `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` in Vercel, redeploy, then click **Verify**.
    (Alternative: **Domain** property with a DNS TXT record at the quadrant.ae DNS provider.)
 5. **Sitemaps** (left menu) > enter `sitemap.xml` > **Submit**.
-6. **URL Inspection** > paste `https://modon.quadrant.ae/` > **Request indexing**. Repeat for `/about`, `/location`, `/register`, `/gallery`, `/contact`.
+6. **URL Inspection** > paste `https://almarkaz.quadrant.ae/` > **Request indexing**. Repeat for `/about`, `/location`, `/register`, `/gallery`, `/contact`.
 
-## Deploy to modon.quadrant.ae (separate Vercel project - does not touch the parent site)
+## Deploy to almarkaz.quadrant.ae (separate Vercel project - does not touch the parent site)
 1. Create a **new** Vercel project from this folder (`vercel` / import the repo). Do not reuse the quadrant.ae project.
 2. Add the environment variables above (Production).
-3. Project > Settings > Domains > add `modon.quadrant.ae`.
+3. Project > Settings > Domains > add `almarkaz.quadrant.ae`.
 4. At the DNS provider for quadrant.ae add **only** this record: `CNAME  modon  ->  cname.vercel-dns.com`
    (or the exact value Vercel displays). Leave the apex/`www` records untouched.
-5. Verify HTTPS issues, then submit `https://modon.quadrant.ae/sitemap.xml` in Search Console.
+5. Verify HTTPS issues, then submit `https://almarkaz.quadrant.ae/sitemap.xml` in Search Console.

@@ -57,6 +57,8 @@ export async function POST(req: Request) {
     phone: String(body.phone ?? ""),
     country: String(body.country ?? ""),
     profile: String(body.profile ?? ""),
+    unit: String(body.unit ?? ""),
+    budget: String(body.budget ?? ""),
     message: String(body.message ?? ""),
     consent: body.consent === true,
   };
@@ -70,13 +72,15 @@ export async function POST(req: Request) {
   }
 
   const phone = normalisePhone(input.phone);
-  const subject = `[Modon Reem Island] New ${input.profile.toLowerCase()} enquiry: ${input.name.trim()}`;
+  const subject = `[Equinox Residences] New ${input.profile.toLowerCase()} enquiry: ${input.name.trim()}`;
   const { html, text } = renderEnquiryEmail({
     name: input.name,
     email: input.email.trim(),
     phone,
     country: input.country,
     profile: input.profile,
+    unit: input.unit,
+    budget: input.budget,
     message: input.message,
     ip,
     submittedAt: new Date(),

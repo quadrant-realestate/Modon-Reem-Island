@@ -7,6 +7,7 @@ import { site } from "@/content/site";
 
 export const NAV = [
   { href: "/", label: "Home" },
+  { href: "/residences", label: "Residences" },
   { href: "/about", label: "The Opportunity" },
   { href: "/gallery", label: "Gallery" },
   { href: "/location", label: "Location" },
@@ -45,7 +46,7 @@ export default function Header() {
     <header className={`header ${open ? "header--open" : solid ? "header--solid" : ""}`}>
       <div className="container header__inner">
         <Link href="/" className="brand" aria-label={`${site.shortName} - home`}>
-          MODON <span>|</span> REEM ISLAND
+          EQUINOX <span>|</span> RESIDENCES
         </Link>
         <nav aria-label="Primary" className={`nav ${open ? "nav--open" : ""}`} id="primary-nav">
           {NAV.map((l) => (

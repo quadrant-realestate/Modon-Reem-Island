@@ -10,8 +10,8 @@ import { site } from "@/content/site";
 import { blurFor } from "@/content/blur";
 
 export const metadata: Metadata = {
-  title: "Contact | Modon Reem Island, Abu Dhabi",
-  description: "Contact us about the Modon Reem Island pre-launch. Send an enquiry as a buyer or investor.",
+  title: "Contact | Equinox Residences Abu Dhabi",
+  description: "Contact us about Equinox Residences Abu Dhabi. Send an enquiry as a buyer or investor.",
   alternates: { canonical: "/contact" },
 };
 
@@ -30,7 +30,7 @@ export default function Contact() {
       <PageHero
         kicker="Contact"
         title="Get in Touch"
-        lead="Tell us whether you are a buyer or an investor and we will keep you informed as verified information becomes available."
+        lead="Tell us which residence interests you and whether you are a buyer or an investor. We will send the brochure, floor plans, pricing and payment plan."
         image={images.contactHero}
       />
 
@@ -50,9 +50,9 @@ export default function Contact() {
         <div className="container">
           <Reveal className="formcard">
             <div className="formcard__img">
-              <Image src={images.contactForm.src} alt={images.contactForm.alt} fill placeholder="blur" blurDataURL={blurFor(images.contactForm.src)} quality={70} sizes="(min-width: 900px) 1100px, 100vw" className="pl" />
+              <Image src={images.contactForm.src} alt={images.contactForm.alt} fill placeholder="blur" blurDataURL={blurFor(images.contactForm.src)} quality={85} sizes="(min-width: 900px) 1100px, 100vw" className="pl" />
               <div className="formcard__cap">
-                <p className="kicker">Pre-Launch Enquiries</p>
+                <p className="kicker">Equinox Residences Enquiries</p>
                 <h2><Words text="Send Us an Enquiry" /></h2>
               </div>
             </div>

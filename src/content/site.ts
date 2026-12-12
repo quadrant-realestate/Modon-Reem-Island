@@ -1,109 +1,238 @@
 /**
  * Single place to edit all campaign copy, contact details and imagery.
- * Only verified information belongs here. Leave contact fields empty until confirmed.
+ * Project details come from the official Modon Equinox Residences fact sheet and brochure (12 Dec 2026).
+ * Leave contact fields empty until confirmed.
  */
 export const site = {
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://modon.quadrant.ae",
-  projectName: "Modon | Reem Island", // working name - change here if the official name differs
-  shortName: "MODON | REEM ISLAND",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://almarkaz.quadrant.ae",
+  projectName: "Equinox Residences Abu Dhabi | AlMarkaz ADGM",
+  shortName: "EQUINOX RESIDENCES",
   developer: "Modon",
-  locationLabel: "Reem Island, Abu Dhabi",
-  statusLabel: "Pre-Launch / Coming Soon",
+  locationLabel: "AlMarkaz ADGM, Abu Dhabi",
+  statusLabel: "Register Your Interest",
   parent: { name: "Quadrant", url: "https://quadrant.ae" },
 
   hero: {
-    eyebrow: "PRE-LAUNCH / COMING SOON",
-    title: "MODON | REEM ISLAND",
-    subtitle: "A New Perspective on Island Living.",
+    eyebrow: "ALMARKAZ ADGM / ABU DHABI",
+    title: "EQUINOX RESIDENCES",
+    subtitle: "High Performance Living at AlMarkaz ADGM.",
     description:
-      "Discover what could be one of the next exciting developments on Reem Island, Abu Dhabi. Register your interest to receive updates and be among the first to know when more information becomes available.",
+      "Branded residences at AlMarkaz ADGM, Abu Dhabi: a new expression of performance luxury. One and two bedroom residences from AED 3.1M on a 40/60 payment plan, with handover in September 2030. Register your interest to receive the full details.",
     primaryCta: "REGISTER YOUR INTEREST",
-    secondaryCta: "EXPLORE THE LOCATION",
+    secondaryCta: "VIEW THE RESIDENCES",
   },
 
   intro: {
-    heading: "A New Vision for Reem Island",
+    heading: "Vitality Is the New Currency",
     paragraphs: [
-      "Reem Island is one of Abu Dhabi's most talked-about island addresses, and buyers and investors are already watching for what comes next.",
-      "This page has been created for those who want to stay ahead. No pricing or timelines have been confirmed publicly, so rather than speculate, we are inviting you to register your interest and receive verified information the moment it is released.",
-      "Early registrants will be among the first to hear about project details, launch announcements and next steps.",
+      "Equinox Residences Abu Dhabi are conceived for those who measure their success by experience, precision and personal mastery. Every detail reflects a life without compromise, defined by exceptional design and unparalleled service.",
+      "Standing beside the twin silhouettes of L'IMAD Towers on AlMarkaz ADGM, the residences connect directly to the towers and to Equinox Hotel Abu Dhabi, placing resident-only sanctuaries alongside the wider Equinox world.",
+      "Register your interest to receive official availability, pricing and payment plan details, and to be among the first to hear about the next steps.",
     ],
   },
 
-  // Gallery: add more entries here when the client sends additional images (drop files in /public/images).
-  // Images are illustrative only until official project imagery is released.
+  // Official Equinox Residences details. Edit here.
+  equinox: {
+    name: "Equinox Residences Abu Dhabi",
+    tagline: "High Performance Living",
+    kicker: "The Residences",
+    lead: "A new expression of performance luxury in Abu Dhabi.",
+    keyFacts: [
+      { value: "1 & 2", label: "Bedroom Residences" },
+      { value: "AED 3.1M", label: "Starting From" },
+      { value: "40 / 60", label: "Payment Plan" },
+      { value: "Sep 2030", label: "Handover" },
+    ],
+    units: [
+      {
+        name: "Meridian",
+        type: "1 Bedroom",
+        avgGsa: "89",
+        planGsa: "91",
+        from: "3.1M",
+        levels: "Levels 02-15 & 17-26",
+        views: "Green Spine, City and Waterfront views",
+        plan: { src: "/images/fp-meridian.jpg", alt: "Meridian one bedroom floor plan with room schedule" },
+        rooms: [
+          ["Living & Dining Room", "3.5 x 6.1 m"],
+          ["Kitchen", "3.8 x 3.3 m"],
+          ["Master Bedroom", "3.5 x 4.2 m"],
+          ["Walk-in Closet", "1.5 x 2.5 m"],
+          ["Master Bathroom", "2.2 x 2.5 m"],
+          ["Powder Room", "2.0 x 2.0 m"],
+          ["Laundry", "1.5 x 0.8 m"],
+          ["Balcony", "1.8 x 7.0 m"],
+        ],
+      },
+      {
+        name: "Solstice",
+        type: "2 Bedroom",
+        avgGsa: "148",
+        planGsa: "157",
+        from: "4.9M",
+        levels: "Levels 02-15 & 17-27",
+        views: "Green Spine, City and Waterfront views",
+        plan: { src: "/images/fp-solstice.jpg", alt: "Solstice two bedroom floor plan with room schedule" },
+        rooms: [
+          ["Living Room", "5.0 x 4.6 m"],
+          ["Kitchen & Dining", "5.0 x 5.3 m"],
+          ["Master Bedroom", "3.9 x 3.9 m"],
+          ["Master Bathroom", "2.5 x 3.0 m"],
+          ["Walk-in Closet", "2.7 x 2.0 m"],
+          ["Bedroom 2", "3.9 x 3.9 m"],
+          ["Bathroom 2", "2.6 x 1.8 m"],
+          ["Powder Room", "1.4 x 3.4 m"],
+          ["Maid's Room", "2.2 x 2.3 m"],
+          ["Maid's Bath", "2.2 x 1.3 m"],
+          ["Laundry", "0.8 x 0.8 m"],
+          ["Balcony", "1.8 x 9.5 m"],
+        ],
+      },
+      {
+        name: "Aurora",
+        type: "2 Bedroom",
+        avgGsa: "175",
+        planGsa: "175",
+        from: "6.1M",
+        levels: "Levels 17-27",
+        views: "Green Spine, City and Waterfront views",
+        plan: { src: "/images/fp-aurora.jpg", alt: "Aurora two bedroom floor plan with room schedule" },
+        rooms: [
+          ["Living & Dining Room", "8.3 x 7.1 m"],
+          ["Kitchen", "3.9 x 2.7 m"],
+          ["Master Bedroom", "4.3 x 3.9 m"],
+          ["Master Bathroom", "2.5 x 3.0 m"],
+          ["Walk-in Closet", "2.5 x 1.8 m"],
+          ["Bedroom", "4.3 x 3.1 m"],
+          ["Bathroom", "2.7 x 2.5 m"],
+          ["Powder Room", "1.5 x 2.2 m"],
+          ["Maid's Room", "3.0 x 2.2 m"],
+          ["Maid's Bath", "1.5 x 1.7 m"],
+          ["Laundry / Storage", "1.5 x 1.7 m"],
+          ["Balcony (Living)", "1.8 x 5.4 m"],
+          ["Balcony (Master Bedroom)", "2.7 x 1.6 m"],
+        ],
+      },
+    ],
+    amenitiesLead:
+      "Operated by Equinox specialists, the resident-only amenities deliver curated performance and recovery studios, alongside communal spaces with a private-club sensibility.",
+    amenities: [
+      { title: "Strength Floor", text: "Dedicated strength training for residents.", img: "/images/eq-strength.jpg" },
+      { title: "Fitness Studio", text: "In-residence training, available 24/7 to members.", img: "/images/eq-fitness.jpg" },
+      { title: "Yoga Studio", text: "A calm studio for movement and mindfulness.", img: "/images/eq-yoga.jpg" },
+      { title: "Regeneration & Recovery", text: "Science-backed recovery to restore body and mind.", img: "/images/eq-regeneration.jpg" },
+      { title: "Treatment Rooms", text: "Private rooms for therapies and treatments.", img: "/images/eq-treatment.jpg" },
+      { title: "Recovery Studio", text: "Dedicated recovery studios operated by specialists.", img: "/images/eq-recovery.jpg" },
+      { title: "Sky Terrace & Pool", text: "A terrace pool with waterfront views, plus a podium pool.", img: "/images/eq-skyterrace.jpg" },
+      { title: "Members' Lounge", text: "A private-club space to gather, unwind and connect.", img: "/images/eq-lounge.jpg" },
+      { title: "Lobby & Concierge", text: "A grand arrival with a dedicated 24/7 concierge.", img: "/images/eq-lobby.jpg" },
+      { title: "Cinema", text: "A private screening room for residents.", img: "/images/eq-cinema.jpg" },
+    ],
+    connections: [
+      "Direct connection to Equinox Hotel Abu Dhabi",
+      "World-class dining and a flagship Equinox Health Club at your doorstep",
+      "Restaurants and boutiques",
+      "Complete privacy for residents, separated by discretion",
+    ],
+    paymentPlan: {
+      summary: "40 / 60",
+      note: "40% during construction in seven payments, 60% on completion.",
+      rows: [
+        { milestone: "Down Payment", pct: "5%", date: "On Reservation" },
+        { milestone: "1st Instalment", pct: "5%", date: "Jun 2027" },
+        { milestone: "2nd Instalment", pct: "5%", date: "Dec 2027" },
+        { milestone: "3rd Instalment", pct: "5%", date: "Jun 2028" },
+        { milestone: "4th Instalment", pct: "10%", date: "Dec 2028" },
+        { milestone: "5th Instalment", pct: "5%", date: "Jun 2029" },
+        { milestone: "6th Instalment", pct: "5%", date: "Dec 2029" },
+        { milestone: "Handover", pct: "60%", date: "At Completion, Sep 2030" },
+      ],
+    },
+    distances: [
+      { time: "3 min", place: "The Galleria" },
+      { time: "5 min", place: "Louvre Abu Dhabi" },
+      { time: "20 min", place: "Disneyland Abu Dhabi" },
+      { time: "25 min", place: "Zayed International Airport" },
+      { time: "30 min", place: "AlMarkaz to DIFC, via Etihad Rail" },
+    ],
+    note:
+      "Prices, availability and the payment plan are subject to change and confirmation. Floor plans and areas are indicative, based on preliminary development plans, and may vary. Source: Modon Equinox Residences fact sheet and brochure.",
+  },
+
+  // Every image on the site is used exactly once. Do not reuse a file in another slot (amenities and interiors
+  // live in site.equinox.amenities and components/Residences.tsx). Official renders and brand imagery from the Modon brochure.
   images: {
-    hero: { src: "/images/hero-abu-dhabi-night.jpg", alt: "Abu Dhabi skyline at night reflected on calm water" },
-    intro: { src: "/images/towers-vertical.jpg", alt: "Glass towers rising above a landscaped plaza in Abu Dhabi" },
-    location: { src: "/images/coastline-skyline.jpg", alt: "Abu Dhabi coastline and skyline on a clear day" },
-    aboutHero: { src: "/images/mosque-hero.jpg", alt: "Sheikh Zayed Grand Mosque at twilight reflected in still water, Abu Dhabi" },
-    locationHero: { src: "/images/marina-wide.jpg", alt: "Marina with yachts surrounded by waterfront towers" },
-    band: { src: "/images/rooftop-terrace.jpg", alt: "Illustrative landscaped rooftop terrace at dusk" },
-    // The image supplied by the client. Caption is editable (requested: "ADGM").
+    intro: { src: "/images/eq-entrance-day.jpg", alt: "Equinox Residences entrance by day with the L'IMAD Towers behind" },
+    location: { src: "/images/eq-plaza.jpg", alt: "AlMarkaz ADGM plaza and the twin L'IMAD Towers by day" },
+    aboutHero: { src: "/images/eq-connected.jpg", alt: "Equinox Residences tower rising above AlMarkaz ADGM at night" },
+    locationHero: { src: "/images/eq-skyline.jpg", alt: "AlMarkaz ADGM skyline with the twin L'IMAD Towers above the mangroves" },
+    residencesHero: { src: "/images/eq-balcony-dusk.jpg", alt: "Equinox Residences terrace pool above the waterfront and bridge at dusk" },
+    band: { src: "/images/eq-skyline-gold.jpg", alt: "AlMarkaz ADGM skyline at golden hour" },
+    // Portrait tower render used in the home "vision" section.
     vision: {
-      src: "/images/reem-island.png",
-      alt: "Illustrative architectural view of a waterfront tower development on Reem Island, Abu Dhabi",
+      src: "/images/eq-tower.jpg",
+      alt: "Equinox Residences tower beside the L'IMAD Towers on AlMarkaz ADGM",
       caption: "ADGM",
     },
-    galleryHero: { src: "/images/gallery-hero.jpg", alt: "Abu Dhabi skyline at night with illuminated towers over dark water" },
-    contactHero: { src: "/images/contact-hero.jpg", alt: "Abu Dhabi skyline across calm water in soft morning light" },
-    registerHero: { src: "/images/register-hero.jpg", alt: "Sunset over the Abu Dhabi waterfront" },
-    contactForm: { src: "/images/reception.jpg", alt: "Illustrative grand lobby with a marble reception desk" },
-    // Every image must be unique. Use `wide` for landscape shots, `tall` for portrait shots.
+    galleryHero: { src: "/images/eq-tower-night.jpg", alt: "Equinox Residences tower and AlMarkaz ADGM at night" },
+    contactHero: { src: "/images/mood-skyline-bw.jpg", alt: "Black and white aerial of the AlMarkaz ADGM towers at dusk" },
+    registerHero: { src: "/images/mood-community-bw.jpg", alt: "Black and white view of AlMarkaz ADGM homes, green spine and towers" },
+    contactForm: { src: "/images/eq-entrance.jpg", alt: "Equinox Residences entrance at dusk with a landscaped drop-off" },
+    // Gallery: images not used anywhere else. Use `wide` for landscape shots, `tall` for portrait shots.
     gallery: [
-      { src: "/images/dubai-skyline.jpg", alt: "Dubai skyline with the Burj Khalifa at dusk", wide: true },
-      {
-        src: "/images/reem-island.png",
-        alt: "Illustrative architectural view of a waterfront tower development on Reem Island, Abu Dhabi",
-        caption: "ADGM", // editable caption requested by the client
-        tall: true,
-      },
-      { src: "/images/towers-sunset.jpg", alt: "Glass towers at sunset beside a modern pavilion", tall: true },
-      { src: "/images/architecture-detail.jpg", alt: "Sculptural white architecture beneath palm fronds", tall: true },
-      { src: "/images/abu-dhabi-waterfront.jpg", alt: "Abu Dhabi waterfront skyline with a boat on deep blue water", wide: true },
-      { src: "/images/marina-vertical.jpg", alt: "Yachts moored along a palm-lined marina promenade", tall: true },
-      { src: "/images/living-room.jpg", alt: "Illustrative contemporary living room with city views", tall: true },
-      { src: "/images/lounge-chair.jpg", alt: "Illustrative designer lounge chair beside a floor-to-ceiling window", tall: true },
+      { src: "/images/eq-podium.jpg", alt: "Equinox Residences podium, pool terrace and tower at dusk", wide: true },
+      { src: "/images/eq-kitchen.jpg", alt: "Residence kitchen with a stone island" },
+      { src: "/images/eq-aerial.jpg", alt: "Aerial view of AlMarkaz ADGM, the green spine and the marina" },
+      { src: "/images/mood-balcony-bw.jpg", alt: "Black and white terrace overlooking the AlMarkaz skyline" },
+      { src: "/images/mood-sunset.jpg", alt: "Silhouette in meditation at sunset", wide: true },
+      { src: "/images/mood-nutrition.jpg", alt: "Nutrition: fuel and indulgence" },
+      { src: "/images/mood-lifestyle.jpg", alt: "Community: a collective of high performers" },
+      { src: "/images/eq-concierge.jpg", alt: "Dedicated concierge: a table of fresh dishes and drinks" },
+      { src: "/images/mood-tower-bw.jpg", alt: "Black and white view looking down on a tower terrace", tall: true },
+      { src: "/images/mood-stairs.jpg", alt: "Movement: a figure on a striped staircase", tall: true },
+      { src: "/images/mood-glow.jpg", alt: "Regeneration: light across a face in profile", tall: true },
     ] as { src: string; alt: string; caption?: string; wide?: boolean; tall?: boolean }[],
     galleryNote:
-      "Imagery is illustrative only and does not represent official project renders. Official visuals will be published when released.",
+      "Official Equinox Residences renders and brand imagery from Modon. Imagery is illustrative and subject to change.",
   },
 
   location: {
-    heading: "Set on Reem Island, Abu Dhabi",
+    heading: "At the Heart of AlMarkaz ADGM",
     body: [
-      "The only location reference confirmed to date is Reem Island, Abu Dhabi.",
-      "Details on surrounding points of interest, including the relevance of ADGM and any distances or travel times, will be added once they have been verified.",
+      "Equinox Residences stand beside the twin L'IMAD Towers in AlMarkaz ADGM, Abu Dhabi, a district with its own railway station, marina and 6 km of waterfront.",
+      "Louvre Abu Dhabi is 5 minutes away, The Galleria 3 minutes, and Zayed International Airport 25 minutes.",
     ],
     points: [
-      { label: "Island", value: "Reem Island" },
+      { label: "District", value: "AlMarkaz ADGM" },
       { label: "Emirate", value: "Abu Dhabi, UAE" },
-      { label: "Status", value: "Pre-launch" },
+      { label: "Handover", value: "September 2030" },
     ],
   },
 
-  // Figures from the Modon masterplan overview video (shared 8 Dec 2026). Edit here.
+  // AlMarkaz ADGM figures from the Equinox brochure and Modon masterplan overview. Edit here.
   masterplan: {
     kicker: "The Masterplan",
-    title: "Masterplan at a Glance",
+    title: "AlMarkaz ADGM at a Glance",
     lead: "Three districts, designed as one, connected by nature and surrounded by water.",
     stats: [
+      { value: "1.3M sqm", label: "Area" },
       { value: "3", label: "Districts" },
       { value: "14,000+", label: "Homes" },
       { value: "50,000+", label: "Residents" },
       { value: "2,000+", label: "Headquarters" },
       { value: "40,000+", label: "Employees" },
-      { value: "3", label: "Shopping Destinations" },
-      { value: "2", label: "Retail Plazas" },
+      { value: "6 km", label: "Waterfront" },
+      { value: "70", label: "Berth Marina" },
       { value: "1 km", label: "Comfort-Cooled Walkways" },
       { value: "1.5 km", label: "Green Spine" },
+      { value: "3", label: "Shopping Destinations" },
+      { value: "2", label: "Retail Plazas" },
       { value: "7", label: "Hotels & Resorts" },
       { value: "1,000+", label: "Hotel Keys" },
       { value: "3", label: "Healthcare Facilities" },
       { value: "5", label: "Schools & Early Learning Centres" },
-      { value: "30 min", label: "AlMarkaz ADGM to DIFC" },
       { value: "7", label: "Bridges" },
-      { value: "70", label: "Berth Marina" },
+      { value: "30 min", label: "AlMarkaz ADGM to DIFC" },
     ],
     // Official stills supplied by the client (Modon / AlMarkaz ADGM renders), split by the page they appear on.
     pages: {
@@ -139,7 +268,7 @@ export const site = {
       ],
     },
     video: { src: "/videos/almarkaz-teaser.mp4", poster: "/images/almarkaz-teaser-poster.jpg", caption: "What next looks like" },
-    note: "Figures are taken from Modon's masterplan overview and are subject to change. Imagery is illustrative only.",
+    note: "Figures are taken from Modon's masterplan overview and brochure and are subject to change. Imagery is illustrative only.",
   },
 
   // Leave empty until confirmed. Empty values are not displayed.
@@ -147,27 +276,27 @@ export const site = {
     phone: "", // e.g. "+971 4 000 0000"
     email: "", // e.g. "info@quadrant.ae"
     whatsapp: "", // digits only with country code, e.g. "971500000000"
-    website: "https://modon.quadrant.ae",
+    website: "https://almarkaz.quadrant.ae",
   },
 
   seo: {
-    title: "Modon Reem Island | Pre-Launch Register Your Interest | Abu Dhabi",
+    title: "Equinox Residences Abu Dhabi | AlMarkaz ADGM | From AED 3.1M | 40/60 Payment Plan",
     description:
-      "Register your interest in a new Modon development on Reem Island, Abu Dhabi. Pre-launch enquiries for buyers and investors. Receive verified updates and launch announcements.",
+      "Equinox Residences at AlMarkaz ADGM, Abu Dhabi, by Modon. 1 and 2 bedroom residences from AED 3.1M, 40/60 payment plan, handover September 2030. Register your interest.",
     keywords: [
-      "Modon Reem Island",
+      "Equinox Residences Abu Dhabi",
+      "Modon Equinox Residences",
+      "AlMarkaz ADGM",
       "Reem Island Abu Dhabi",
-      "Abu Dhabi real estate",
-      "Reem Island property",
-      "new launch Abu Dhabi",
+      "branded residences Abu Dhabi",
       "off-plan Abu Dhabi",
-      "Reem Island investment",
-      "Abu Dhabi property investors",
+      "Abu Dhabi property investment",
+      "40/60 payment plan Abu Dhabi",
     ],
   },
 
   legal: {
     disclaimer:
-      "This website is an independent pre-launch information and enquiry page. It is not the official website of Modon and does not represent an official sales offer. All imagery is illustrative. Project details are subject to change and have not been confirmed.",
+      "This is an independent information and enquiry website operated by Quadrant. It is not the official website of Modon or Equinox and does not constitute an offer. Prices, availability, payment plans and specifications are subject to change without notice. All imagery and floor plans are illustrative and indicative only.",
   },
 };
