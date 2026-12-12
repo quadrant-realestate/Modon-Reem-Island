@@ -7,6 +7,7 @@ import StickyCta from "@/components/StickyCta";
 import Analytics from "@/components/Analytics";
 import GsapLoader from "@/components/GsapLoader";
 import SlowZoom from "@/components/SlowZoom";
+import ImagePrefetch from "@/components/ImagePrefetch";
 import "./globals.css";
 
 const serif = Cormorant_Garamond({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-serif", display: "swap" });
@@ -32,6 +33,18 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#0d0d0f", width: "device-width", initialScale: 1, viewportFit: "cover" };
 
+// The main picture of each page, fetched ahead of time so page changes show their image straight away.
+const { images } = site;
+const heroImages = [
+  ...images.heroSlides.map((s) => s.src),
+  images.residencesHero.src,
+  images.aboutHero.src,
+  images.locationHero.src,
+  images.galleryHero.src,
+  images.registerHero.src,
+  images.contactHero.src,
+];
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${serif.variable} ${sans.variable}`}>
@@ -45,6 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Analytics />
         <GsapLoader />
         <SlowZoom />
+        <ImagePrefetch srcs={heroImages} />
       </body>
     </html>
   );
