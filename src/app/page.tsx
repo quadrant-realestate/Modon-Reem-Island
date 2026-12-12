@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
-import HeroVideos from "@/components/HeroVideos";
+import HeroSlides from "@/components/HeroSlides";
 import HeroIntro from "@/components/HeroIntro";
 import { CtaBand, Words, StillGrid } from "@/components/PageParts";
 import { Section, Benefits, Process, Faq } from "@/components/Sections";
@@ -25,7 +25,7 @@ export default function Home() {
     <>
       <section className="hero" id="top">
         <div className="hero__media">
-          <HeroVideos src={masterplan.video.src} poster={masterplan.video.poster} />
+          <HeroSlides slides={images.heroSlides} />
         </div>
         <div className="hero__shade" />
         <HeroIntro />
@@ -110,16 +110,6 @@ export default function Home() {
       <Section kicker="Why Register" title="Why Register Your Interest" className="section--sand">
         <Benefits />
       </Section>
-
-      <section className="band">
-        <Image src={images.band.src} alt={images.band.alt} fill quality={85} placeholder="blur" blurDataURL={blurFor(images.band.src)} sizes="100vw" className="band__img" />
-        <div className="band__shade" />
-        <Reveal className="container band__inner">
-          <p className="kicker">Waterfront Living</p>
-          <h2><Words text="Elevated living, waterside." /></h2>
-          <p className="band__note">Official Equinox Residences render. Illustrative and subject to change.</p>
-        </Reveal>
-      </section>
 
       <Section kicker="How It Works" title="From Interest to Handover">
         <Process />

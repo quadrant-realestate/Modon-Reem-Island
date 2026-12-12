@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import HeroSound from "@/components/HeroSound";
 import Reveal from "@/components/Reveal";
 import { PageHero, CtaBand, StillGrid } from "@/components/PageParts";
 import { site } from "@/content/site";
-import { blurFor } from "@/content/blur";
 import { Section, Faq } from "@/components/Sections";
 import { Distances } from "@/components/Residences";
 import CountUp from "@/components/CountUp";
@@ -23,7 +21,7 @@ export default function Location() {
     <>
       <PageHero kicker="Location" title={location.heading} image={images.locationHero} />
       <section className="section">
-        <div className="container location">
+        <div className="container location location--solo">
           <Reveal>
             {location.body.map((p) => <p key={p} className="lead">{p}</p>)}
             <dl className="facts">
@@ -31,11 +29,6 @@ export default function Location() {
                 <div key={p.label}><dt>{p.label}</dt><dd>{p.value}</dd></div>
               ))}
             </dl>
-          </Reveal>
-          <Reveal className="wipe">
-            <figure className="photo photo--wide">
-              <Image src={images.location.src} alt={images.location.alt} fill placeholder="blur" blurDataURL={blurFor(images.location.src)} quality={85} sizes="(min-width: 900px) 40vw, 100vw" className="pl" />
-            </figure>
           </Reveal>
         </div>
       </section>

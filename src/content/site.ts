@@ -163,34 +163,36 @@ export const site = {
   // live in site.equinox.amenities and components/Residences.tsx). Official renders and brand imagery from the Modon brochure.
   images: {
     intro: { src: "/images/eq-entrance-day.jpg", alt: "Equinox Residences entrance by day with the L'IMAD Towers behind" },
-    location: { src: "/images/eq-plaza.jpg", alt: "AlMarkaz ADGM plaza and the twin L'IMAD Towers by day" },
     aboutHero: { src: "/images/mood-sunset.jpg", alt: "Silhouette in meditation at sunset: vitality is the new currency" },
-    locationHero: { src: "/images/eq-skyline.jpg", alt: "AlMarkaz ADGM skyline with the twin L'IMAD Towers above the mangroves" },
-    residencesHero: { src: "/images/eq-podium.jpg", alt: "Equinox Residences podium, pool terrace and tower at dusk" },
-    band: { src: "/images/eq-skyline-gold.jpg", alt: "AlMarkaz ADGM skyline at golden hour" },
+    locationHero: { src: "/images/eq-aerial.jpg", alt: "Aerial view of AlMarkaz ADGM, the green spine and the marina" },
+    residencesHero: { src: "/images/eq-plaza.jpg", alt: "AlMarkaz ADGM plaza and the twin L'IMAD Towers by day" },
+    // Home hero slideshow (each image used only here).
+    heroSlides: [
+      { src: "/images/eq-skyline-gold.jpg", alt: "AlMarkaz ADGM skyline at golden hour" },
+      { src: "/images/eq-balcony-dusk.jpg", alt: "Equinox Residences terrace pool above the waterfront and bridge at dusk" },
+      { src: "/images/eq-podium.jpg", alt: "Equinox Residences podium, pool terrace and tower at dusk" },
+      { src: "/images/eq-skyline.jpg", alt: "AlMarkaz ADGM skyline with the twin L'IMAD Towers above the mangroves" },
+    ],
     // Portrait tower render used in the home "vision" section.
     vision: {
       src: "/images/eq-tower.jpg",
       alt: "Equinox Residences tower beside the L'IMAD Towers on AlMarkaz ADGM",
       caption: "ADGM",
     },
-    galleryHero: { src: "/images/eq-balcony-dusk.jpg", alt: "Equinox Residences terrace pool above the waterfront and bridge at dusk" },
+    galleryHero: { src: "/images/mood-athletes.jpg", alt: "Two athletes in a dark studio: movement and vitality" },
     contactHero: { src: "/images/mood-skyline-bw.jpg", alt: "Black and white aerial of the AlMarkaz ADGM towers at dusk" },
     registerHero: { src: "/images/mood-community-bw.jpg", alt: "Black and white view of AlMarkaz ADGM homes, green spine and towers" },
     contactForm: { src: "/images/eq-entrance.jpg", alt: "Equinox Residences entrance at dusk with a landscaped drop-off" },
     // Gallery: images not used anywhere else. Use `wide` for landscape shots, `tall` for portrait shots.
     gallery: [
-      { src: "/images/mood-athletes.jpg", alt: "Two athletes in a dark studio: movement and vitality", wide: true },
-      { src: "/images/eq-kitchen.jpg", alt: "Residence kitchen with a stone island" },
-      { src: "/images/eq-aerial.jpg", alt: "Aerial view of AlMarkaz ADGM, the green spine and the marina" },
+      { src: "/images/eq-kitchen.jpg", alt: "Residence kitchen with a stone island", wide: true },
       { src: "/images/mood-balcony-bw.jpg", alt: "Black and white terrace overlooking the AlMarkaz skyline" },
-      { src: "/images/mood-lifestyle.jpg", alt: "Community: a collective of high performers", wide: true },
-      { src: "/images/mood-nutrition.jpg", alt: "Nutrition: fuel and indulgence" },
       { src: "/images/eq-concierge.jpg", alt: "Dedicated concierge: a table of fresh dishes and drinks" },
       { src: "/images/mood-splash.jpg", alt: "Regeneration: water splashed over a face" },
-      { src: "/images/mood-tower-bw.jpg", alt: "Black and white view looking down on a tower terrace", tall: true },
+      { src: "/images/mood-lifestyle.jpg", alt: "Community: a collective of high performers", wide: true },
+      { src: "/images/mood-nutrition.jpg", alt: "Nutrition: fuel and indulgence", tall: true },
       { src: "/images/mood-stairs.jpg", alt: "Movement: a figure on a striped staircase", tall: true },
-      { src: "/images/mood-glow.jpg", alt: "Regeneration: light across a face in profile", tall: true },
+      { src: "/images/mood-tower-bw.jpg", alt: "Black and white view looking down on a tower terrace", tall: true },
     ] as { src: string; alt: string; caption?: string; wide?: boolean; tall?: boolean }[],
     galleryNote:
       "Official Equinox Residences renders and brand imagery from Modon. Imagery is illustrative and subject to change.",

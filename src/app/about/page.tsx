@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import { PageHero, CtaBand, StillGrid } from "@/components/PageParts";
 import { Section, Benefits, Process, Audiences, Principles, Faq } from "@/components/Sections";
+import LazyVideo from "@/components/LazyVideo";
 import { site } from "@/content/site";
 import { blurFor } from "@/content/blur";
 
@@ -41,6 +43,25 @@ export default function About() {
           <p className="lead">14,000+ homes, 2,000+ headquarters, 3 healthcare facilities and 5 schools and early learning centres, designed as one community.</p>
           <StillGrid items={masterplan.pages.about} />
           <p className="note">{masterplan.note}</p>
+        </Reveal>
+      </Section>
+      <Section kicker="AlMarkaz ADGM" title="What Next Looks Like" className="section--dark">
+        <Reveal>
+          <div className="mpfeature">
+            <div className="mpfeature__text">
+              <p className="lead">A short film of AlMarkaz ADGM, the district Equinox Residences call home.</p>
+              <ul className="mpfeature__points">
+                <li>1.3 million sqm of waterfront district</li>
+                <li>2,000+ headquarters and 40,000+ employees</li>
+                <li>AlMarkaz railway station and a 70-berth marina</li>
+              </ul>
+              <Link href="/residences" className="btn btn--gold">VIEW THE RESIDENCES</Link>
+            </div>
+            <figure className="mpvideo">
+              <LazyVideo src={masterplan.video.src} poster={masterplan.video.poster} />
+              <figcaption>{masterplan.video.caption}</figcaption>
+            </figure>
+          </div>
         </Reveal>
       </Section>
       <Section kicker="Why Register" title="What Registering Gives You" className="section--sand">

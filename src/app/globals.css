@@ -469,11 +469,9 @@ h2 { font-size: clamp(2.1rem, 4.6vw, 3.6rem); margin-bottom: 28px; }
 .hero__sound { position: absolute; z-index: 3; right: clamp(20px, 4vw, 56px); bottom: 70px; background: rgba(13, 13, 15, 0.55); border: 1px solid rgba(201, 180, 138, 0.6); color: var(--gold); font: inherit; font-size: 11px; letter-spacing: 0.3em; padding: 9px 14px; cursor: pointer; }
 .hero__sound:hover { background: rgba(13, 13, 15, 0.8); }
 @media (max-width: 700px) { .hero .hero__content { padding-bottom: 150px; } }
-/* Poster sits behind the video so the hero is never black while the video loads or restarts. */
-@media (max-width: 999px) { .hero__media { background: #0d0d0f url("/images/almarkaz-teaser-poster.jpg") center / cover no-repeat; } }
 /* Phones: show the video clearly across the whole screen; only fade the top (nav) and bottom (buttons). Declared last so the desktop shade above can't override it. */
 @media (max-width: 999px) {
-  /* The teaser video has its own captions baked in mid-frame; darken from ~28% down so they never show through the page text. */
+  /* Slideshow renders carry no baked-in text; keep the top light for the nav and darken from the middle for the copy. */
   .hero .hero__shade { background: linear-gradient(180deg, rgba(13, 13, 15, 0.55) 0%, rgba(13, 13, 15, 0.1) 16%, rgba(13, 13, 15, 0.5) 30%, rgba(13, 13, 15, 0.86) 48%, rgba(13, 13, 15, 0.93) 100%); }
   .hero__content h1, .hero__sub, .hero__desc, .hero .eyebrow { text-shadow: 0 1px 14px rgba(0, 0, 0, 0.55); }
 }
@@ -796,3 +794,20 @@ video, svg, iframe { max-width: 100%; }
 /* Plain dark headers: the corner glow slowly breathes */
 @keyframes glowmove { from { transform: translate3d(-4%, 0, 0) scale(1); opacity: 0.8; } to { transform: translate3d(4%, 2%, 0) scale(1.18); opacity: 1; } }
 .pagehero:not(.pagehero--img)::before { animation: glowmove 12s ease-in-out infinite alternate; }
+
+/* Home hero slideshow */
+.hslides { position: absolute; inset: 0; overflow: hidden; background: #000; }
+.hslide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.8s ease; }
+.hslide.is-on { opacity: 1; }
+.hslide__img { object-fit: cover; object-position: 50% 50%; }
+.hslide.is-on .hslide__img { animation: hslideZoom 9.5s ease-out both; }
+@keyframes hslideZoom { from { scale: 1.04; translate: 0 0; } to { scale: 1.2; translate: -1.4% -1%; } }
+.hslides__dots { position: absolute; z-index: 3; left: clamp(20px, 4vw, 56px); bottom: 34px; display: flex; gap: 8px; }
+.hslides__dots i { width: 28px; height: 2px; background: rgba(255, 255, 255, 0.3); overflow: hidden; position: relative; }
+.hslides__dots i::after { content: ""; position: absolute; inset: 0; background: var(--gold); transform: scaleX(0); transform-origin: left; }
+.hslides__dots i.is-on::after { animation: dotfill 6.5s linear both; }
+@keyframes dotfill { to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .hslides__dots i.is-on::after { transform: scaleX(1); } }
+@media (max-width: 700px) { .hslides__dots { bottom: 96px; } }
+/* Location intro without a photo: single column */
+.location--solo { grid-template-columns: 1fr; max-width: 760px; }
