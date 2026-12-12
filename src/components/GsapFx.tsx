@@ -17,6 +17,9 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
  *  4. The home hero copy eases up and fades as you scroll away from it.
  *  5. Payment plan rows slide in one after another.
  *  6. Key paragraphs light up word by word as they scroll through the screen.
+ *  7. A gold rule draws above each fact, stat and distance (structure that builds in sequence).
+ *  8. Floor plans wipe in as if being drawn; the payment bar fills to show the 40/60 split.
+ *  9. The header slips away when scrolling down and returns on scroll up.
  */
 export default function GsapFx() {
   const pathname = usePathname();
@@ -89,6 +92,60 @@ export default function GsapFx() {
         );
       });
 
+      // 7. Gold rule draws above facts, stats and distances. Starts at 0 so there is no flash of the finished line.
+      const ruled = gsap.utils.toArray<HTMLElement>(".keyfacts__item, .dist__item, .stats li, .unit__facts > div");
+      ruled.forEach((el) => el.setAttribute("data-draw", ""));
+      if (ruled.length) {
+        gsap.set(ruled, { "--dl": 0 });
+        ScrollTrigger.batch(ruled, {
+          start: "top 92%",
+          once: true,
+          onEnter: (els) => gsap.to(els, { "--dl": 1, duration: 1.2, ease: "power3.out", stagger: 0.12 }),
+        });
+      }
+
+      // 8a. Floor plans wipe in left to right
+      gsap.utils.toArray<HTMLElement>(".unit__plan").forEach((el) => {
+        gsap.fromTo(
+          el,
+          { clipPath: "inset(0 100% 0 0)" },
+          { clipPath: "inset(0 0% 0 0)", duration: 1.5, ease: "power3.inOut", clearProps: "clipPath", scrollTrigger: { trigger: el, start: "top 84%", once: true } },
+        );
+      });
+
+      // 8b. Payment bar: segments grow in order, then the 40/60 split reads at a glance
+      const segs = gsap.utils.toArray<HTMLElement>(".paybar__seg");
+      if (segs.length) {
+        gsap.from(segs, {
+          scaleX: 0,
+          transformOrigin: "left center",
+          duration: 0.8,
+          ease: "power3.out",
+          stagger: 0.09,
+          scrollTrigger: { trigger: ".paybar", start: "top 90%", once: true },
+        });
+      }
+
+      // 9. Header hides on the way down, returns on the way up
+      const header = document.querySelector<HTMLElement>(".header");
+      if (header) {
+        ScrollTrigger.create({
+          start: 0,
+          end: "max",
+          onUpdate: (self) => {
+            const hide = self.direction === 1 && self.scroll() > 260;
+            gsap.to(header, {
+              yPercent: hide ? -110 : 0,
+              duration: 0.45,
+              ease: "power3.out",
+              overwrite: true,
+              // A leftover transform would turn the header into the containing block for the fixed mobile menu, so drop it once shown.
+              onComplete: () => { if (!hide) gsap.set(header, { clearProps: "transform" }); },
+            });
+          },
+        });
+      }
+
       // Images load after first paint and shift the layout, so re-measure once everything is in.
       const refresh = () => ScrollTrigger.refresh();
       window.addEventListener("load", refresh);
@@ -97,6 +154,8 @@ export default function GsapFx() {
         window.removeEventListener("load", refresh);
         window.clearTimeout(t);
         if (track) track.style.animation = "";
+        if (header) gsap.set(header, { clearProps: "transform" });
+        document.querySelectorAll("[data-draw]").forEach((el) => el.removeAttribute("data-draw"));
         document.querySelectorAll("[data-px]").forEach((el) => el.removeAttribute("data-px"));
       };
     });

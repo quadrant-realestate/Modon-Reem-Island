@@ -164,9 +164,8 @@ export const site = {
   images: {
     intro: { src: "/images/eq-entrance-day.jpg", alt: "Equinox Residences entrance by day with the L'IMAD Towers behind" },
     location: { src: "/images/eq-plaza.jpg", alt: "AlMarkaz ADGM plaza and the twin L'IMAD Towers by day" },
-    aboutHero: { src: "/images/eq-connected.jpg", alt: "Equinox Residences tower rising above AlMarkaz ADGM at night" },
     locationHero: { src: "/images/eq-skyline.jpg", alt: "AlMarkaz ADGM skyline with the twin L'IMAD Towers above the mangroves" },
-    residencesHero: { src: "/images/eq-balcony-dusk.jpg", alt: "Equinox Residences terrace pool above the waterfront and bridge at dusk" },
+    residencesHero: { src: "/images/eq-podium.jpg", alt: "Equinox Residences podium, pool terrace and tower at dusk" },
     band: { src: "/images/eq-skyline-gold.jpg", alt: "AlMarkaz ADGM skyline at golden hour" },
     // Portrait tower render used in the home "vision" section.
     vision: {
@@ -174,13 +173,13 @@ export const site = {
       alt: "Equinox Residences tower beside the L'IMAD Towers on AlMarkaz ADGM",
       caption: "ADGM",
     },
-    galleryHero: { src: "/images/eq-tower-night.jpg", alt: "Equinox Residences tower and AlMarkaz ADGM at night" },
+    galleryHero: { src: "/images/eq-balcony-dusk.jpg", alt: "Equinox Residences terrace pool above the waterfront and bridge at dusk" },
     contactHero: { src: "/images/mood-skyline-bw.jpg", alt: "Black and white aerial of the AlMarkaz ADGM towers at dusk" },
     registerHero: { src: "/images/mood-community-bw.jpg", alt: "Black and white view of AlMarkaz ADGM homes, green spine and towers" },
     contactForm: { src: "/images/eq-entrance.jpg", alt: "Equinox Residences entrance at dusk with a landscaped drop-off" },
     // Gallery: images not used anywhere else. Use `wide` for landscape shots, `tall` for portrait shots.
     gallery: [
-      { src: "/images/eq-podium.jpg", alt: "Equinox Residences podium, pool terrace and tower at dusk", wide: true },
+      { src: "/images/mood-athletes.jpg", alt: "Two athletes in a dark studio: movement and vitality", wide: true },
       { src: "/images/eq-kitchen.jpg", alt: "Residence kitchen with a stone island" },
       { src: "/images/eq-aerial.jpg", alt: "Aerial view of AlMarkaz ADGM, the green spine and the marina" },
       { src: "/images/mood-balcony-bw.jpg", alt: "Black and white terrace overlooking the AlMarkaz skyline" },

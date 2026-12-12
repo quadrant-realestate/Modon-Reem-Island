@@ -18,7 +18,7 @@ export default function About() {
   const { intro, images, masterplan } = site;
   return (
     <>
-      <PageHero kicker="The Opportunity" title={intro.heading} lead="Branded residences by Modon, set in the heart of AlMarkaz ADGM." image={images.aboutHero} />
+      <PageHero kicker="The Opportunity" title={intro.heading} lead="Branded residences by Modon, set in the heart of AlMarkaz ADGM." />
       <section className="section">
         <div className="container intro">
           <Reveal className="wipe">

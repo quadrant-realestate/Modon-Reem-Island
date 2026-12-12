@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import StickyCta from "@/components/StickyCta";
 import Analytics from "@/components/Analytics";
 import GsapLoader from "@/components/GsapLoader";
+import SlowZoom from "@/components/SlowZoom";
 import "./globals.css";
 
 const serif = Cormorant_Garamond({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-serif", display: "swap" });
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <StickyCta />
         <Analytics />
         <GsapLoader />
+        <SlowZoom />
       </body>
     </html>
   );

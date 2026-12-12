@@ -79,7 +79,7 @@ export const faqs = [
 
 // Index ranges into site.images.gallery.
 export const galleryGroups = [
-  { title: "The Address", text: "Architecture, interiors and the district around Equinox Residences.", from: 0, to: 4 },
+  { title: "Interiors & Views", text: "The Equinox spirit, a residence kitchen and the district from above.", from: 0, to: 4 },
   { title: "Vitality", text: "Movement, nutrition and community: the Equinox way of living.", from: 4, to: 8 },
   { title: "In Black & White", text: "Editorial views of the towers and the performance ethos.", from: 8, to: 11 },
 ];

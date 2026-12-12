@@ -99,6 +99,14 @@ export function PaymentPlan() {
   const { rows, note } = equinox.paymentPlan;
   return (
     <div className="pay">
+      <div className="paybar" role="img" aria-label="Payment split: 40% before handover in 7 payments, 60% at handover">
+        {rows.map((r) => (
+          <div key={r.milestone} className={`paybar__seg ${r.milestone === "Handover" ? "paybar__seg--final" : ""}`} style={{ flexGrow: parseFloat(r.pct) }}>
+            <span>{r.pct}</span>
+          </div>
+        ))}
+      </div>
+      <p className="paybar__legend"><span>Before handover: 40%</span><span>At handover: 60%</span></p>
       <table>
         <thead>
           <tr><th scope="col">Milestone</th><th scope="col">Payment</th><th scope="col">Date</th></tr>

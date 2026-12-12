@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import HeroVideos from "@/components/HeroVideos";
+import HeroIntro from "@/components/HeroIntro";
 import { CtaBand, Words, StillGrid } from "@/components/PageParts";
 import { Section, Benefits, Process, Faq } from "@/components/Sections";
 import { KeyFacts } from "@/components/Residences";
@@ -27,18 +28,19 @@ export default function Home() {
           <HeroVideos src={masterplan.video.src} poster={masterplan.video.poster} />
         </div>
         <div className="hero__shade" />
+        <HeroIntro />
         <div className="container hero__content">
-          <p className="eyebrow up" style={delay(".1s")}><span className="dot" />{hero.eyebrow}</p>
-          <h1 className="load" style={delay(".15s")}><Words text={hero.title} /></h1>
+          <p className="eyebrow up" style={delay("1.05s")}><span className="dot" />{hero.eyebrow}</p>
+          <h1 className="load" style={delay("1.1s")}><Words text={hero.title} /></h1>
           <div className="hero__line" />
-          <p className="hero__sub up" style={delay(".45s")}>{hero.subtitle}</p>
-          <p className="hero__desc up" style={delay(".55s")}>{hero.description}</p>
-          <div className="hero__cta up" style={delay(".65s")}>
+          <p className="hero__sub up" style={delay("1.5s")}>{hero.subtitle}</p>
+          <p className="hero__desc up" style={delay("1.62s")}>{hero.description}</p>
+          <div className="hero__cta up" style={delay("1.74s")}>
             <Link href="/register" className="btn btn--gold">{hero.primaryCta}</Link>
             <Link href="/location" className="btn btn--outline">{hero.secondaryCta}</Link>
           </div>
         </div>
-        <p className="hero__adgm up" style={delay(".8s")}>ADGM</p>
+        <p className="hero__adgm up" style={delay("1.9s")}>ADGM</p>
         <div className="scroll-cue" aria-hidden="true"><span /></div>
       </section>
 
