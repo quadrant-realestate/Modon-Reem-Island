@@ -282,17 +282,19 @@ export const site = {
   },
 
   seo: {
-    title: "Equinox Residences Abu Dhabi | AlMarkaz ADGM | From AED 3.1M | 40/60 Payment Plan",
+    title: "Equinox Residences Abu Dhabi | From AED 3.1M | AlMarkaz ADGM",
     description:
-      "Equinox Residences at AlMarkaz ADGM, Abu Dhabi, by Modon. 1 and 2 bedroom residences from AED 3.1M, 40/60 payment plan, handover September 2030. Register your interest.",
+      "1 and 2 bedroom Equinox-branded residences on AlMarkaz ADGM, Abu Dhabi, from AED 3.1M. 40/60 payment plan, handover Sep 2030. Floor plans, prices and amenities.",
     keywords: [
       "Equinox Residences Abu Dhabi",
+      "Equinox Residences price",
+      "Equinox Residences payment plan",
+      "Equinox Residences floor plans",
       "Modon Equinox Residences",
       "AlMarkaz ADGM",
-      "Reem Island Abu Dhabi",
       "branded residences Abu Dhabi",
       "off-plan Abu Dhabi",
-      "Abu Dhabi property investment",
+      "1 and 2 bedroom apartments Abu Dhabi",
       "40/60 payment plan Abu Dhabi",
     ],
   },

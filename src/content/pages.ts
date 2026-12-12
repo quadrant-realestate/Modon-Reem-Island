@@ -45,11 +45,11 @@ export const principles = [
 export const faqs = [
   {
     q: "What is Equinox Residences Abu Dhabi?",
-    a: "A branded residential development by Modon at AlMarkaz ADGM, Abu Dhabi, offering one and two bedroom residences connected to Equinox Hotel Abu Dhabi.",
+    a: "Equinox Residences Abu Dhabi is a branded residential development by Modon at AlMarkaz ADGM, Abu Dhabi. It offers 1 and 2 bedroom residences beside the twin L'IMAD Towers, connected to Equinox Hotel Abu Dhabi.",
   },
   {
-    q: "What are the prices and unit types?",
-    a: "Prices start from AED 3.1M. Meridian is a 1 bedroom (average 89 sqm) from AED 3.1M, Solstice a 2 bedroom (average 148 sqm) from AED 4.9M, and Aurora a 2 bedroom (average 175 sqm) from AED 6.1M.",
+    q: "How much do the residences cost?",
+    a: "Prices start from AED 3.1M. Meridian (1 bedroom, average 89 sqm or about 958 sq ft) starts from AED 3.1M, Solstice (2 bedroom, average 148 sqm or about 1,593 sq ft) from AED 4.9M, and Aurora (2 bedroom, average 175 sqm or about 1,884 sq ft) from AED 6.1M.",
   },
   {
     q: "What is the payment plan?",
@@ -60,16 +60,36 @@ export const faqs = [
     a: "Handover is scheduled for September 2030.",
   },
   {
+    q: "Where is Equinox Residences located?",
+    a: "On AlMarkaz ADGM in Abu Dhabi, beside the twin L'IMAD Towers. The Galleria is 3 minutes away, Louvre Abu Dhabi 5 minutes, Zayed International Airport 25 minutes, and DIFC is 30 minutes by Etihad Rail.",
+  },
+  {
+    q: "Who is the developer?",
+    a: "Modon. This website is an independent information and enquiry page operated by Quadrant and is not the official website of Modon or Equinox.",
+  },
+  {
+    q: "How big are the residences?",
+    a: "Average gross areas are 89 sqm (about 958 sq ft) for Meridian, 148 sqm (about 1,593 sq ft) for Solstice and 175 sqm (about 1,884 sq ft) for Aurora. Sizes vary by unit and are subject to change.",
+  },
+  {
     q: "What amenities are included?",
     a: "A strength floor, fitness and yoga studios, recovery studios, treatment rooms, a members' lounge, cinema, sky terrace with pool, a podium pool and a 24/7 concierge, plus a connection to Equinox Hotel Abu Dhabi and its restaurants and boutiques.",
   },
   {
+    q: "Are floor plans available?",
+    a: "Yes. Indicative floor plans for Meridian, Solstice and Aurora, with room sizes, are on the Residences page. Plans are subject to change.",
+  },
+  {
+    q: "What views do the residences have?",
+    a: "Residences face the Green Spine, the city or the waterfront, depending on the unit and level.",
+  },
+  {
     q: "Does registering my interest commit me to anything?",
-    a: "No. Registering your interest is not a booking, reservation or commitment to purchase. It simply puts you in touch with us to receive the details.",
+    a: "No. Registering your interest is not a booking, reservation or commitment to purchase. It puts you in touch with us to receive the brochure, floor plans, pricing and payment plan.",
   },
   {
     q: "Can I register as an investor as well as a buyer?",
-    a: "Yes. The enquiry form lets you choose Buyer, Investor or Both.",
+    a: "Yes. The enquiry form lets you choose Buyer, Investor or Both, and a preferred residence and budget.",
   },
   {
     q: "How is my personal data used?",

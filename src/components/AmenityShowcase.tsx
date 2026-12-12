@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
+import { getContent, langOf } from "@/content";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
@@ -19,6 +21,7 @@ type Item = { title: string; text: string; img: string };
  * is reached. With "reduce motion" on, it is a normal swipeable carousel (touch, mouse drag, arrow keys, buttons).
  */
 export default function AmenityShowcase({ items }: { items: Item[] }) {
+  const { t } = getContent(langOf(usePathname()));
   const root = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const trigger = useRef<ScrollTrigger | null>(null);
@@ -168,7 +171,7 @@ export default function AmenityShowcase({ items }: { items: Item[] }) {
   const pad = (n: number) => String(n + 1).padStart(2, "0");
 
   return (
-    <div ref={root} className={`show ${pinned ? "is-pinned" : ""}`} role="region" aria-roledescription="carousel" aria-label="Resident amenities">
+    <div ref={root} className={`show ${pinned ? "is-pinned" : ""}`} role="region" aria-roledescription="carousel" aria-label={t.residences.amenAria}>
       <div
         ref={track}
         className="show__track"
@@ -180,7 +183,7 @@ export default function AmenityShowcase({ items }: { items: Item[] }) {
         onPointerLeave={onUp}
       >
         {items.map((a, i) => (
-          <figure key={a.title} data-i={i} className={`show__slide ${i === active ? "is-active" : ""}`} aria-label={`${i + 1} of ${items.length}: ${a.title}`}>
+          <figure key={a.title} data-i={i} className={`show__slide ${i === active ? "is-active" : ""}`} aria-label={t.residences.slideAria(i + 1, items.length, a.title)}>
             <Image src={a.img} alt={a.title} fill quality={85} sizes="(min-width: 1000px) 980px, 90vw" placeholder="blur" blurDataURL={blurFor(a.img)} draggable={false} />
             <div className="show__shade" />
             <span className="show__no" aria-hidden="true">{pad(i)}</span>
@@ -196,8 +199,8 @@ export default function AmenityShowcase({ items }: { items: Item[] }) {
         <div className="show__count" aria-live="polite"><b>{pad(active)}</b> / {pad(items.length - 1)}</div>
         <div className="show__progress" aria-hidden="true"><i style={{ transform: `scaleX(${(active + 1) / items.length})` }} /></div>
         <div className="show__btns">
-          <button type="button" onClick={() => go(active - 1)} disabled={active === 0} aria-label="Previous amenity">←</button>
-          <button type="button" onClick={() => go(active + 1)} disabled={active === items.length - 1} aria-label="Next amenity">→</button>
+          <button type="button" onClick={() => go(active - 1)} disabled={active === 0} aria-label={t.residences.prevAmen}>{t.arrow === "←" ? "→" : "←"}</button>
+          <button type="button" onClick={() => go(active + 1)} disabled={active === items.length - 1} aria-label={t.residences.nextAmen}>{t.arrow === "←" ? "←" : "→"}</button>
         </div>
       </div>
     </div>

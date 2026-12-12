@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
+import { getContent, langOf } from "@/content";
 import Reveal from "./Reveal";
 import { Words } from "./PageParts";
 import { blurFor } from "@/content/blur";
@@ -11,6 +13,7 @@ type Group = { title: string; text: string; items: Item[] };
 
 /** Gallery grid where every image opens full-screen, with arrows, swipe-free keyboard control and a counter. */
 export default function LightboxGallery({ groups }: { groups: Group[] }) {
+  const { t } = getContent(langOf(usePathname()));
   const flat = groups.flatMap((g) => g.items);
   const [open, setOpen] = useState<number | null>(null);
 
@@ -48,7 +51,7 @@ export default function LightboxGallery({ groups }: { groups: Group[] }) {
               return (
                 <Reveal key={it.src} className={`wipe gallery__item ${it.wide ? "gallery__item--wide" : ""}`} delay={it.wide ? 0 : (i % 3) * 0.12}>
                   <figure className={it.tall ? "is-tall" : ""}>
-                    <button type="button" className="gallery__open" onClick={() => setOpen(idx)} aria-label={`View larger: ${it.alt}`}>
+                    <button type="button" className="gallery__open" onClick={() => setOpen(idx)} aria-label={`${t.gallery.viewLarger}: ${it.alt}`}>
                       <Image src={it.src} alt={it.alt} fill placeholder="blur" blurDataURL={blurFor(it.src)} quality={85} sizes={it.wide ? "(min-width: 1200px) 1180px, 100vw" : "(min-width: 1200px) 390px, (min-width: 700px) 33vw, 100vw"} className="pl" />
                       <span className="gallery__zoom" aria-hidden="true">+</span>
                     </button>
@@ -62,14 +65,14 @@ export default function LightboxGallery({ groups }: { groups: Group[] }) {
       ))}
 
       {current && (
-        <div className="lb" role="dialog" aria-modal="true" aria-label="Image viewer" onClick={() => setOpen(null)}>
+        <div className="lb" role="dialog" aria-modal="true" aria-label={t.gallery.viewer} onClick={() => setOpen(null)}>
           <div className="lb__stage" onClick={(e) => e.stopPropagation()}>
             <Image key={current.src} src={current.src} alt={current.alt} fill quality={90} sizes="100vw" priority className="lb__img" />
           </div>
           <p className="lb__cap" onClick={(e) => e.stopPropagation()}>{current.alt}<span>{(open ?? 0) + 1} / {flat.length}</span></p>
-          <button type="button" className="lb__close" onClick={() => setOpen(null)} aria-label="Close">×</button>
-          <button type="button" className="lb__nav lb__nav--prev" onClick={(e) => { e.stopPropagation(); step(-1); }} aria-label="Previous image">←</button>
-          <button type="button" className="lb__nav lb__nav--next" onClick={(e) => { e.stopPropagation(); step(1); }} aria-label="Next image">→</button>
+          <button type="button" className="lb__close" onClick={() => setOpen(null)} aria-label={t.gallery.close}>×</button>
+          <button type="button" className="lb__nav lb__nav--prev" onClick={(e) => { e.stopPropagation(); step(-1); }} aria-label={t.gallery.prev}>←</button>
+          <button type="button" className="lb__nav lb__nav--next" onClick={(e) => { e.stopPropagation(); step(1); }} aria-label={t.gallery.next}>→</button>
         </div>
       )}
     </>

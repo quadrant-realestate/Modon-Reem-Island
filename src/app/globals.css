@@ -819,3 +819,59 @@ video, svg, iframe { max-width: 100%; }
 .mpgrid--2 .mpgrid__item { aspect-ratio: 1 / 1; }
 .mpgrid--2 .mpgrid__item img { object-position: 50% 16%; }
 @media (max-width: 700px) { .mpgrid--2 .mpgrid__item { aspect-ratio: 4 / 5; } }
+
+/* ---------- Language switch (both languages) ---------- */
+.langswitch { font: 500 13px/1 var(--sans); text-decoration: none; padding: 8px 12px; border: 1px solid rgba(201, 180, 138, 0.55); color: var(--gold); letter-spacing: 0.04em; transition: background 0.3s var(--ease), color 0.3s var(--ease); white-space: nowrap; }
+.langswitch:hover { background: var(--gold); color: var(--black); }
+html[lang="en"] .langswitch { font-family: var(--font-sans-ar), "Segoe UI", Tahoma, sans-serif; font-size: 15px; }
+
+/* ---------- Arabic / right-to-left ---------- */
+/* Arabic letters must stay joined: no letter spacing, no forced capitals. */
+[dir="rtl"] {
+  --serif: var(--font-serif-ar), "Amiri", "Times New Roman", serif;
+  --sans: var(--font-sans-ar), "Segoe UI", Tahoma, sans-serif;
+}
+[dir="rtl"] *, [dir="rtl"] *::before, [dir="rtl"] *::after { letter-spacing: 0 !important; text-transform: none !important; }
+[dir="rtl"] body { line-height: 1.85; }
+[dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3 { line-height: 1.35; font-weight: 700; }
+[dir="rtl"] .btn, [dir="rtl"] .kicker, [dir="rtl"] .eyebrow { font-weight: 600; }
+[dir="rtl"] .btn { font-size: 14px; }
+[dir="rtl"] .nav a:not(.btn) { font-size: 15px; }
+[dir="rtl"] .brand { direction: ltr; unicode-bidi: isolate; }
+[dir="rtl"] .w { margin-right: 0; margin-left: 0.28em; }
+[dir="rtl"] .skip { left: auto; right: -999px; }
+[dir="rtl"] .skip:focus { right: 8px; left: auto; }
+[dir="rtl"] .nav a:not(.btn)::after { left: auto; right: 0; }
+[dir="rtl"] .hero__adgm, [dir="rtl"] .hero__sound { right: auto; left: clamp(20px, 4vw, 56px); }
+[dir="rtl"] .mpvideo__sound { right: auto; left: 12px; }
+[dir="rtl"] .gallery__zoom { right: auto; left: 18px; }
+[dir="rtl"] .hslides__dots { left: auto; right: clamp(20px, 4vw, 56px); }
+[dir="rtl"] .facts dd, [dir="rtl"] .pay tbody th, [dir="rtl"] .pay td { text-align: start; }
+[dir="rtl"] .ticker__track { animation-direction: reverse; }
+[dir="rtl"] .ticker__set { padding-right: 0; padding-left: 56px; }
+[dir="rtl"] .ticker__set i { margin-left: 0; margin-right: 56px; }
+[dir="rtl"] .card:hover span { transform: translateX(-6px); }
+[dir="rtl"] .timeline li::before { left: auto; right: 0; }
+[dir="rtl"] .aud__card li::before, [dir="rtl"] .mpfeature__points li::before { left: auto; right: 0; }
+[dir="rtl"] .faq summary::after { right: auto; left: 4px; }
+[dir="rtl"] .faq summary { padding-right: 0; padding-left: 44px; }
+[dir="rtl"] .show__no { left: auto; right: clamp(18px, 3vw, 38px); }
+[dir="rtl"] .show__count b { margin-right: 0; margin-left: 6px; }
+[dir="rtl"] .formcard__cap { left: 24px; right: clamp(24px, 4vw, 52px); }
+[dir="rtl"] .vision__media::before { inset: 22px 22px -22px -22px; }
+[dir="rtl"] .lb__close { right: auto; left: 14px; }
+[dir="rtl"] .lb__nav--prev { left: auto; right: 14px; }
+[dir="rtl"] .lb__nav--next { right: auto; left: 14px; }
+[dir="rtl"] .field--check { flex-direction: row; }
+[dir="rtl"] input[type="tel"], [dir="rtl"] input[type="email"] { text-align: right; }
+[dir="rtl"] .mpfeature__points li, [dir="rtl"] .aud__card li { padding-left: 0; padding-right: 26px; }
+[dir="rtl"] .nav { gap: 28px; }
+@media (min-width: 901px) {
+  /* Footer band: picture on the left, text on the right, mirrored fade */
+  [dir="rtl"] .footer__hero .parallax { left: auto; right: 46%; -webkit-mask-image: linear-gradient(270deg, transparent 0%, #000 26%); mask-image: linear-gradient(270deg, transparent 0%, #000 26%); }
+  [dir="rtl"] .footer__heroin { text-align: right; }
+  [dir="rtl"] .footer__shade { background: linear-gradient(270deg, rgba(0, 0, 0, 0.94) 0%, rgba(0, 0, 0, 0.5) 34%, rgba(0, 0, 0, 0) 56%), linear-gradient(180deg, #0d0d0f 0%, rgba(13, 13, 15, 0) 10%, rgba(13, 13, 15, 0) 78%, #0d0d0f 100%); }
+}
+@media (max-width: 900px) {
+  [dir="rtl"] .nav { align-items: flex-start; }
+}

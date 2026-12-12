@@ -25,7 +25,7 @@ export default function HeroSlides({ slides }: { slides: Slide[] }) {
   }, [slides.length]);
 
   return (
-    <div className="hslides" aria-label="Equinox Residences renders" role="group">
+    <div className="hslides" aria-label="Equinox Residences" role="group">
       {slides.map((s, i) => (
         <div key={s.src} className={`hslide ${i === on ? "is-on" : ""}`} aria-hidden={i !== on}>
           <Image

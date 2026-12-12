@@ -4,10 +4,14 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { createPortal } from "react-dom";
 import { blurFor } from "@/content/blur";
+import { usePathname } from "next/navigation";
+import { getContent, langOf } from "@/content";
+
 
 /** Image that opens full-screen on click (Esc or click anywhere to close). Used for floor plans. */
 export default function ZoomImage({ src, alt, sizes }: { src: string; alt: string; sizes: string }) {
   const [open, setOpen] = useState(false);
+  const { t } = getContent(langOf(usePathname()));
 
   useEffect(() => {
     if (!open) return;
@@ -22,7 +26,7 @@ export default function ZoomImage({ src, alt, sizes }: { src: string; alt: strin
 
   return (
     <>
-      <button type="button" className="zoomimg" onClick={() => setOpen(true)} aria-label={`View larger: ${alt}`}>
+      <button type="button" className="zoomimg" onClick={() => setOpen(true)} aria-label={`${t.gallery.viewLarger}: ${alt}`}>
         <Image src={src} alt={alt} fill quality={85} sizes={sizes} placeholder="blur" blurDataURL={blurFor(src)} />
         <span className="gallery__zoom" aria-hidden="true">+</span>
       </button>
@@ -34,7 +38,7 @@ export default function ZoomImage({ src, alt, sizes }: { src: string; alt: strin
             </div>
           </div>
           <p className="lb__cap">{alt}</p>
-          <button type="button" className="lb__close" onClick={() => setOpen(false)} aria-label="Close">×</button>
+          <button type="button" className="lb__close" onClick={() => setOpen(false)} aria-label={t.gallery.close}>×</button>
         </div>,
         document.body,
       )}

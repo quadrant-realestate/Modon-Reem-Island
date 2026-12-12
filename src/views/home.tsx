@@ -6,23 +6,26 @@ import HeroIntro from "@/components/HeroIntro";
 import { CtaBand, Words, StillGrid } from "@/components/PageParts";
 import { Section, Benefits, Process, Faq } from "@/components/Sections";
 import { KeyFacts } from "@/components/Residences";
-import { site } from "@/content/site";
+import { getContent, href, type Lang } from "@/content";
 import { blurFor } from "@/content/blur";
+import JsonLd from "@/components/JsonLd";
+import { pageMeta } from "@/lib/seo";
+import { graph, webPage, faqPage, project } from "@/lib/schema";
+
+export function metadata(lang: Lang) {
+  const { site } = getContent(lang);
+  return pageMeta({ title: site.seo.title, description: site.seo.description, path: "/", lang });
+}
 
 const delay = (s: string) => ({ "--d": s }) as React.CSSProperties;
-const ticker = ["ALMARKAZ ADGM", "EQUINOX RESIDENCES", "ABU DHABI", "FROM AED 3.1M", "40/60 PAYMENT PLAN", "HANDOVER SEP 2030"];
 
-const cards = [
-  { n: "01", href: "/residences", title: "The Residences", text: "Meridian, Solstice and Aurora: 1 and 2 bedroom residences from AED 3.1M." },
-  { n: "02", href: "/gallery", title: "Gallery", text: "Official renders of the residences, interiors and wellness amenities." },
-  { n: "03", href: "/location", title: "Location", text: "AlMarkaz ADGM: minutes to The Galleria and Louvre Abu Dhabi." },
-  { n: "04", href: "/register", title: "Register Interest", text: "Receive the brochure, floor plans, pricing and payment plan." },
-];
-
-export default function Home() {
+export default function Home({ lang }: { lang: Lang }) {
+  const { site, t, pages } = getContent(lang);
   const { hero, intro, images, masterplan } = site;
+  const h = t.home;
   return (
     <>
+      <JsonLd data={graph(webPage(lang, "/", site.seo.title, site.seo.description), project(lang), faqPage(pages.faqs.slice(0, 4), lang))} />
       <section className="hero" id="top">
         <div className="hero__media">
           <HeroSlides slides={images.heroSlides} />
@@ -36,8 +39,8 @@ export default function Home() {
           <p className="hero__sub up" style={delay("1.5s")}>{hero.subtitle}</p>
           <p className="hero__desc up" style={delay("1.62s")}>{hero.description}</p>
           <div className="hero__cta up" style={delay("1.74s")}>
-            <Link href="/register" className="btn btn--gold">{hero.primaryCta}</Link>
-            <Link href="/location" className="btn btn--outline">{hero.secondaryCta}</Link>
+            <Link href={href(lang, "/register")} className="btn btn--gold">{hero.primaryCta}</Link>
+            <Link href={href(lang, "/residences")} className="btn btn--outline">{hero.secondaryCta}</Link>
           </div>
         </div>
         <p className="hero__adgm up" style={delay("1.9s")}>ADGM</p>
@@ -48,7 +51,7 @@ export default function Home() {
         <div className="ticker__track">
           {[0, 1].map((n) => (
             <div className="ticker__set" key={n}>
-              {ticker.map((t, i) => <span key={i}>{t}<i>·</i></span>)}
+              {h.ticker.map((x, i) => <span key={i}>{x}<i>·</i></span>)}
             </div>
           ))}
         </div>
@@ -57,20 +60,20 @@ export default function Home() {
       <section className="section">
         <div className="container">
           <Reveal className="home-intro">
-            <p className="kicker">The Residences</p>
+            <p className="kicker">{h.introKicker}</p>
             <h2><Words text={intro.heading} /></h2>
             <p className="lead">{intro.paragraphs[0]}</p>
-            <Link href="/residences" className="textlink">Explore the residences</Link>
+            <Link href={href(lang, "/residences")} className="textlink">{h.exploreLink}</Link>
           </Reveal>
-          <KeyFacts />
+          <KeyFacts lang={lang} />
           <div className="cards">
-            {cards.map((c, i) => (
+            {h.cards.map((c, i) => (
               <Reveal key={c.href} delay={i * 0.12}>
-                <Link href={c.href} className="card">
-                  <b>{c.n}</b>
+                <Link href={href(lang, c.href)} className="card">
+                  <b>{String(i + 1).padStart(2, "0")}</b>
                   <h3>{c.title}</h3>
                   <p>{c.text}</p>
-                  <span aria-hidden="true">→</span>
+                  <span aria-hidden="true">{t.arrow}</span>
                 </Link>
               </Reveal>
             ))}
@@ -87,16 +90,16 @@ export default function Home() {
             </figure>
           </Reveal>
           <Reveal className="vision__text">
-            <p className="kicker">The Address</p>
-            <h2><Words text="Where Icons Meet Vitality" /></h2>
+            <p className="kicker">{h.visionKicker}</p>
+            <h2><Words text={h.visionTitle} /></h2>
             <p className="lead">{intro.paragraphs[1]}</p>
-            <p className="lead">Complete privacy and exclusive amenities, connected to Equinox Hotel Abu Dhabi with its world-class dining and flagship Equinox Health Club.</p>
-            <Link href="/register" className="btn btn--gold">REGISTER YOUR INTEREST</Link>
+            <p className="lead">{h.visionText}</p>
+            <Link href={href(lang, "/register")} className="btn btn--gold">{t.cta.register}</Link>
           </Reveal>
         </div>
       </section>
 
-      <Section kicker="The Masterplan" title="What Next Looks Like">
+      <Section kicker={h.masterKicker} title={h.masterTitle}>
         <Reveal>
           <p className="lead">{masterplan.lead}</p>
           <StillGrid items={masterplan.pages.home} cols={2} />
@@ -107,20 +110,20 @@ export default function Home() {
         </Reveal>
       </Section>
 
-      <Section kicker="Why Register" title="Why Register Your Interest" className="section--sand">
-        <Benefits />
+      <Section kicker={h.whyKicker} title={h.whyTitle} className="section--sand">
+        <Benefits lang={lang} />
       </Section>
 
-      <Section kicker="How It Works" title="From Interest to Handover">
-        <Process />
+      <Section kicker={h.howKicker} title={h.howTitle}>
+        <Process lang={lang} />
       </Section>
 
-      <Section kicker="Common Questions" title="Good to Know" className="section--sand">
-        <Faq limit={4} />
-        <p className="faq__more"><Link href="/about#faq" className="textlink">View all questions</Link></p>
+      <Section kicker={h.faqKicker} title={h.faqTitle} className="section--sand">
+        <Faq limit={4} lang={lang} />
+        <p className="faq__more"><Link href={href(lang, "/faq")} className="textlink">{h.faqMore}</Link></p>
       </Section>
 
-      <CtaBand />
+      <CtaBand lang={lang} />
     </>
   );
 }

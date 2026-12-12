@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Reveal from "./Reveal";
 import { Words } from "./PageParts";
-import { benefits, process, faqs, audiences, principles } from "@/content/pages";
+import { getContent, href, type Lang } from "@/content";
 
 type Props = { kicker: string; title: string; className?: string; children: React.ReactNode };
 
@@ -20,7 +20,8 @@ export function Section({ kicker, title, className = "", children }: Props) {
   );
 }
 
-export function Benefits() {
+export function Benefits({ lang = "en" }: { lang?: Lang }) {
+  const { benefits } = getContent(lang).pages;
   return (
     <div className="feats">
       {benefits.map((b, i) => (
@@ -36,7 +37,8 @@ export function Benefits() {
   );
 }
 
-export function Process() {
+export function Process({ lang = "en" }: { lang?: Lang }) {
+  const { process } = getContent(lang).pages;
   return (
     <ol className="timeline">
       {process.map((s, i) => (
@@ -52,7 +54,9 @@ export function Process() {
   );
 }
 
-export function Audiences() {
+export function Audiences({ lang = "en" }: { lang?: Lang }) {
+  const { pages, t } = getContent(lang);
+  const { audiences } = pages;
   return (
     <div className="aud">
       {audiences.map((a, i) => (
@@ -60,7 +64,7 @@ export function Audiences() {
           <div className="aud__card">
             <h3>{a.title}</h3>
             <ul>{a.points.map((p) => <li key={p}>{p}</li>)}</ul>
-            <Link href="/register" className="textlink">Register as {a.title.replace("For ", "").slice(0, -1).toLowerCase()}</Link>
+            <Link href={href(lang, "/register")} className="textlink">{t.about.audienceCta[i] ?? t.cta.registerShort}</Link>
           </div>
         </Reveal>
       ))}
@@ -68,7 +72,8 @@ export function Audiences() {
   );
 }
 
-export function Principles() {
+export function Principles({ lang = "en" }: { lang?: Lang }) {
+  const { principles } = getContent(lang).pages;
   return (
     <div className="feats feats--3">
       {principles.map((b, i) => (
@@ -84,7 +89,8 @@ export function Principles() {
   );
 }
 
-export function Faq({ limit }: { limit?: number }) {
+export function Faq({ limit, lang = "en" }: { limit?: number; lang?: Lang }) {
+  const { faqs } = getContent(lang).pages;
   const items = limit ? faqs.slice(0, limit) : faqs;
   return (
     <div className="faq">

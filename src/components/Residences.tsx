@@ -1,15 +1,16 @@
 import Image from "next/image";
 import Reveal from "./Reveal";
-import { site } from "@/content/site";
+import { getContent, type Lang } from "@/content";
 import { blurFor } from "@/content/blur";
 import Parallax from "./Parallax";
 import CountUp from "./CountUp";
 import ZoomImage from "./ZoomImage";
 
-const { equinox } = site;
+type P = { lang?: Lang };
 
 /** Four headline facts: bedrooms, starting price, payment plan, handover. */
-export function KeyFacts() {
+export function KeyFacts({ lang = "en" }: P) {
+  const { equinox } = getContent(lang).site;
   return (
     <div className="keyfacts">
       {equinox.keyFacts.map((f, i) => (
@@ -25,7 +26,10 @@ export function KeyFacts() {
 }
 
 /** One card per typology: a large floor plan (click to enlarge) with the key facts and room sizes below. */
-export function Typologies() {
+export function Typologies({ lang = "en" }: P) {
+  const { site, t } = getContent(lang);
+  const { equinox } = site;
+  const r = t.residences;
   return (
     <div className="units">
       {equinox.units.map((u, i) => (
@@ -41,18 +45,18 @@ export function Typologies() {
                 <p className="unit__views">{u.views}</p>
               </div>
               <dl className="unit__facts">
-                <div><dt>Average GSA</dt><dd>{u.avgGsa} sqm</dd></div>
-                <div><dt>Starting price</dt><dd>AED {u.from}</dd></div>
-                <div><dt>Levels</dt><dd>{u.levels.replace("Levels ", "")}</dd></div>
+                <div><dt>{r.avgGsa}</dt><dd>{u.avgGsa} {r.sqm}</dd></div>
+                <div><dt>{r.startingPrice}</dt><dd>{r.price(u.from)}</dd></div>
+                <div><dt>{r.levels}</dt><dd>{u.levels.replace(/^(Levels|الطوابق)\s*/, "")}</dd></div>
               </dl>
               <details className="unit__rooms">
-                <summary>Room sizes</summary>
+                <summary>{r.roomSizes}</summary>
                 <ul>
                   {u.rooms.map(([room, size]) => (
                     <li key={room}><span>{room}</span><span>{size}</span></li>
                   ))}
                 </ul>
-                <p className="note">Plan GSA {u.planGsa} sqm. Floor plans are indicative and subject to change.</p>
+                <p className="note">{r.planNote(u.planGsa)}</p>
               </details>
             </div>
           </article>
@@ -63,12 +67,13 @@ export function Typologies() {
 }
 
 /** Large interior renders: one parallax hero image over a row of three. */
-export function Interiors() {
-  const big = { src: "/images/eq-living.jpg", alt: "Residence living room with waterfront views", caption: "Living Room" };
+export function Interiors({ lang = "en" }: P) {
+  const { rooms } = getContent(lang).t.residences;
+  const big = { src: "/images/eq-living.jpg", ...rooms.living };
   const row = [
-    { src: "/images/eq-dining.jpg", alt: "Residence dining area overlooking the water", caption: "Dining" },
-    { src: "/images/eq-bedroom.jpg", alt: "Residence master bedroom", caption: "Bedroom" },
-    { src: "/images/eq-bathroom.jpg", alt: "Residence master bathroom with freestanding bath", caption: "Bathroom" },
+    { src: "/images/eq-dining.jpg", ...rooms.dining },
+    { src: "/images/eq-bedroom.jpg", ...rooms.bedroom },
+    { src: "/images/eq-bathroom.jpg", ...rooms.bathroom },
   ];
   return (
     <div className="inter">
@@ -95,25 +100,28 @@ export function Interiors() {
 }
 
 /** Milestone table for the 40/60 payment plan. */
-export function PaymentPlan() {
-  const { rows, note } = equinox.paymentPlan;
+export function PaymentPlan({ lang = "en" }: P) {
+  const { site, t } = getContent(lang);
+  const r2 = t.residences;
+  const { rows, note } = site.equinox.paymentPlan;
+  const last = rows.length - 1;
   return (
     <div className="pay">
-      <div className="paybar" role="img" aria-label="Payment split: 40% before handover in 7 payments, 60% at handover">
-        {rows.map((r) => (
-          <div key={r.milestone} className={`paybar__seg ${r.milestone === "Handover" ? "paybar__seg--final" : ""}`} style={{ flexGrow: parseFloat(r.pct) }}>
+      <div className="paybar" role="img" aria-label={r2.payAria}>
+        {rows.map((r, i) => (
+          <div key={r.milestone} className={`paybar__seg ${i === last ? "paybar__seg--final" : ""}`} style={{ flexGrow: parseFloat(r.pct) }}>
             <span>{r.pct}</span>
           </div>
         ))}
       </div>
-      <p className="paybar__legend"><span>Before handover: 40%</span><span>At handover: 60%</span></p>
+      <p className="paybar__legend"><span>{r2.payBefore}</span><span>{r2.payAt}</span></p>
       <table>
         <thead>
-          <tr><th scope="col">Milestone</th><th scope="col">Payment</th><th scope="col">Date</th></tr>
+          <tr><th scope="col">{r2.payHeads[0]}</th><th scope="col">{r2.payHeads[1]}</th><th scope="col">{r2.payHeads[2]}</th></tr>
         </thead>
         <tbody>
-          {rows.map((r) => (
-            <tr key={r.milestone} className={r.milestone === "Handover" ? "pay__total" : undefined}>
+          {rows.map((r, i) => (
+            <tr key={r.milestone} className={i === last ? "pay__total" : undefined}>
               <th scope="row">{r.milestone}</th>
               <td>{r.pct}</td>
               <td>{r.date}</td>
@@ -127,7 +135,8 @@ export function PaymentPlan() {
 }
 
 /** Drive times from AlMarkaz ADGM. */
-export function Distances() {
+export function Distances({ lang = "en" }: P) {
+  const { equinox } = getContent(lang).site;
   return (
     <div className="dist">
       {equinox.distances.map((d, i) => (

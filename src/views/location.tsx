@@ -1,25 +1,29 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import HeroSound from "@/components/HeroSound";
 import Reveal from "@/components/Reveal";
 import { PageHero, CtaBand, StillGrid } from "@/components/PageParts";
-import { site } from "@/content/site";
+import { getContent, href, type Lang } from "@/content";
+import JsonLd from "@/components/JsonLd";
+import { pageMeta } from "@/lib/seo";
+import { graph, webPage, breadcrumb, faqPage } from "@/lib/schema";
 import { Section, Faq } from "@/components/Sections";
 import { Distances } from "@/components/Residences";
 import CountUp from "@/components/CountUp";
 import LazyVideo from "@/components/LazyVideo";
 
-export const metadata: Metadata = {
-  title: "Location | AlMarkaz ADGM, Abu Dhabi | Equinox Residences",
-  description: "Equinox Residences at AlMarkaz ADGM, Abu Dhabi: 3 minutes to The Galleria, 5 minutes to Louvre Abu Dhabi, 25 minutes to Zayed International Airport.",
-  alternates: { canonical: "/location" },
-};
+export function metadata(lang: Lang) {
+  return pageMeta({ ...getContent(lang).meta.location, path: "/location", lang });
+}
 
-export default function Location() {
+export default function Location({ lang }: { lang: Lang }) {
+  const { site, t, pages, meta } = getContent(lang);
   const { location, images, masterplan } = site;
+  const l = t.location;
+  const m = meta.location;
   return (
     <>
-      <PageHero kicker="Location" title={location.heading} image={images.locationHero} />
+      <JsonLd data={graph(webPage(lang, "/location", m.title, m.description), breadcrumb(lang, [{ name: t.nav.home, path: "/" }, { name: t.nav.location, path: "/location" }]), faqPage(pages.faqs.slice(0, 4), lang))} />
+      <PageHero kicker={l.kicker} title={location.heading} image={images.locationHero} />
       <section className="section">
         <div className="container location location--solo">
           <Reveal>
@@ -44,7 +48,7 @@ export default function Location() {
               <ul className="mpfeature__points">
                 {masterplan.modelVideo.points.map((pt) => <li key={pt}>{pt}</li>)}
               </ul>
-              <Link href="/register" className="btn btn--gold">REGISTER YOUR INTEREST</Link>
+              <Link href={href(lang, "/register")} className="btn btn--gold">{t.cta.register}</Link>
             </div>
             <figure className="mpvideo">
               <LazyVideo src={masterplan.modelVideo.src} poster={masterplan.modelVideo.poster} />
@@ -60,25 +64,25 @@ export default function Location() {
           <p className="note">{masterplan.note}</p>
         </Reveal>
       </Section>
-      <Section kicker="On the Map" title="AlMarkaz ADGM, Abu Dhabi" className="section--sand">
+      <Section kicker={l.mapKicker} title={l.mapTitle} className="section--sand">
         <Reveal className="mapbox">
           <iframe
-            title="Map of the AlMarkaz ADGM area, Abu Dhabi"
+            title={l.mapFrameTitle}
             src="https://www.openstreetmap.org/export/embed.html?bbox=54.375%2C24.47%2C54.435%2C24.525&layer=mapnik"
             loading="lazy"
             referrerPolicy="no-referrer"
           />
         </Reveal>
-        <p className="note">Map shows the approximate area around AlMarkaz ADGM. It does not mark the exact project site.</p>
+        <p className="note">{l.mapNote}</p>
       </Section>
-      <Section kicker="Getting Around" title="Minutes from Everything">
-        <Distances />
-        <p className="note">Travel times are approximate and taken from the Modon fact sheet.</p>
+      <Section kicker={l.aroundKicker} title={l.aroundTitle}>
+        <Distances lang={lang} />
+        <p className="note">{l.aroundNote}</p>
       </Section>
-      <Section kicker="Common Questions" title="Good to Know" className="section--sand">
-        <Faq limit={4} />
+      <Section kicker={l.faqKicker} title={l.faqTitle} className="section--sand">
+        <Faq limit={4} lang={lang} />
       </Section>
-      <CtaBand />
+      <CtaBand lang={lang} />
     </>
   );
 }

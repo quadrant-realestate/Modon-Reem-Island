@@ -2,19 +2,21 @@ import Image from "next/image";
 import Link from "next/link";
 import Parallax from "./Parallax";
 import Reveal from "./Reveal";
-import { site } from "@/content/site";
+import { getContent, href, type Lang } from "@/content";
 import { blurFor } from "@/content/blur";
 
 const links = [
-  { href: "/residences", label: "Residences" },
-  { href: "/about", label: "The Opportunity" },
-  { href: "/gallery", label: "Gallery" },
-  { href: "/location", label: "Location" },
-  { href: "/register", label: "Register Interest" },
-  { href: "/contact", label: "Contact" },
-];
+  { href: "/residences", key: "residences" },
+  { href: "/about", key: "opportunity" },
+  { href: "/gallery", key: "gallery" },
+  { href: "/location", key: "location" },
+  { href: "/faq", key: "faq" },
+  { href: "/register", key: "register" },
+  { href: "/contact", key: "contact" },
+] as const;
 
-export default function Footer() {
+export default function Footer({ lang = "en" }: { lang?: Lang }) {
+  const { site, t } = getContent(lang);
   const { legal, equinox } = site;
   const year = new Date().getFullYear();
   const [, from, split, hand] = equinox.keyFacts.map((f) => f.value);
@@ -27,38 +29,34 @@ export default function Footer() {
         </Parallax>
         <div className="footer__shade" aria-hidden="true" />
         <Reveal className="container footer__heroin">
-          <p className="kicker">Equinox Residences / AlMarkaz ADGM</p>
-          <h2>Vitality is the new currency.</h2>
-          <p className="footer__facts">From {from} · {split.replace(/ /g, "")} payment plan · Handover {hand}</p>
-          <Link href="/register" className="btn btn--gold">REGISTER YOUR INTEREST</Link>
+          <p className="kicker">{t.footer.kicker}</p>
+          <h2>{t.footer.tagline}</h2>
+          <p className="footer__facts">{t.footer.facts(from, split.replace(/ /g, ""), hand)}</p>
+          <Link href={href(lang, "/register")} className="btn btn--gold">{t.cta.register}</Link>
         </Reveal>
       </div>
 
       <div className="container footer__grid">
         <div className="footer__col">
           <p className="footer__brand">{site.shortName}</p>
-          <p className="footer__tag">ABU DHABI</p>
-          <p className="footer__tag">ALMARKAZ ADGM</p>
+          <p className="footer__tag">{t.footer.brandTag1}</p>
+          <p className="footer__tag">{t.footer.brandTag2}</p>
         </div>
-        <nav aria-label="Footer" className="footer__col footer__nav">
-          <h3>Explore</h3>
-          {links.map((l) => <Link key={l.href} href={l.href}>{l.label}</Link>)}
+        <nav aria-label={t.nav.footer} className="footer__col footer__nav">
+          <h3>{t.footer.explore}</h3>
+          {links.map((l) => <Link key={l.href} href={href(lang, l.href)}>{t.nav[l.key]}</Link>)}
         </nav>
         <div id="privacy" className="footer__col footer__privacy">
-          <h3>Privacy Notice</h3>
-          <p>
-            Details you submit are used only to respond to your enquiry and to send you information about this project. They
-            are sent securely and are not sold to third parties. You may ask us to access, correct or delete your data at any
-            time by replying to any message we send you.
-          </p>
+          <h3>{t.footer.privacyTitle}</h3>
+          <p>{t.footer.privacy}</p>
         </div>
       </div>
 
       <div className="container footer__bar">
         <p>{legal.disclaimer}</p>
         <div className="footer__meta">
-          <span>© {year} Quadrant. Modon, Equinox and AlMarkaz are referenced for project information purposes only.</span>
-          <a href="#top" className="footer__top">Back to top ↑</a>
+          <span>{t.footer.copyright(year)}</span>
+          <a href="#top" className="footer__top">{t.footer.backToTop}</a>
         </div>
       </div>
     </footer>

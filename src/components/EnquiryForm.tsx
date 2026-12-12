@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Script from "next/script";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { getContent, href, langOf } from "@/content";
 import { BUDGETS, COUNTRIES, PROFILES, UNITS, validate, type EnquiryInput, type FieldErrors } from "@/lib/enquiry";
 
 const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
@@ -13,6 +14,9 @@ type Status = "idle" | "loading" | "success" | "error";
 
 export default function EnquiryForm() {
   const router = useRouter();
+  const lang = langOf(usePathname());
+  const { t } = getContent(lang);
+  const f = t.form;
   const [values, setValues] = useState<EnquiryInput>(empty);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<Status>("idle");
@@ -55,14 +59,14 @@ export default function EnquiryForm() {
       if (res.ok && data.ok) {
         setStatus("success");
         setValues(empty);
-        router.push("/thank-you");
+        router.push(href(lang, "/thank-you"));
         return;
       }
       if (data.errors) setErrors(data.errors);
-      setServerError(data.error || "Something went wrong. Please try again.");
+      setServerError(lang === "ar" ? f.serverError : data.error || f.serverError);
       setStatus("error");
     } catch {
-      setServerError("Network error. Please check your connection and try again.");
+      setServerError(f.networkError);
       setStatus("error");
     }
   }
@@ -71,9 +75,9 @@ export default function EnquiryForm() {
     return (
       <div className="form-success" role="status" aria-live="polite">
         <div className="form-success__mark" aria-hidden="true">✓</div>
-        <h3>Thank you for registering your interest.</h3>
-        <p>Your enquiry has been received. We will be in touch shortly with the brochure, floor plans, pricing and payment plan.</p>
-        <button suppressHydrationWarning className="btn btn--ghost" onClick={() => setStatus("idle")}>Submit another enquiry</button>
+        <h3>{f.successTitle}</h3>
+        <p>{f.successText}</p>
+        <button suppressHydrationWarning className="btn btn--ghost" onClick={() => setStatus("idle")}>{f.again}</button>
       </div>
     );
   }
@@ -83,66 +87,68 @@ export default function EnquiryForm() {
     "aria-invalid": errors[id] ? true : undefined,
     "aria-describedby": errors[id] ? `e-${id}` : undefined,
   });
+  // Arabic field messages (the shared validator returns English).
+  const localError = (id: keyof EnquiryInput) => (f.errors as Record<string, string>)[id === "unit" || id === "budget" ? "option" : id] ?? "";
   const err = (id: keyof EnquiryInput) =>
-    errors[id] ? <p className="field__error" id={`e-${id}`} role="alert">{errors[id]}</p> : null;
+    errors[id] ? <p className="field__error" id={`e-${id}`} role="alert">{lang === "ar" ? localError(id) : errors[id]}</p> : null;
 
   return (
     <form className="form" onSubmit={onSubmit} noValidate>
       <div className="field">
-        <label htmlFor="f-name">Full Name</label>
+        <label htmlFor="f-name">{f.name}</label>
         <input suppressHydrationWarning {...field("name")} type="text" autoComplete="name" value={values.name} onChange={(e) => set("name", e.target.value)} />
         {err("name")}
       </div>
       <div className="form__row">
         <div className="field">
-          <label htmlFor="f-email">Email Address</label>
+          <label htmlFor="f-email">{f.email}</label>
           <input suppressHydrationWarning {...field("email")} type="email" autoComplete="email" value={values.email} onChange={(e) => set("email", e.target.value)} />
           {err("email")}
         </div>
         <div className="field">
-          <label htmlFor="f-phone">Phone Number</label>
-          <input suppressHydrationWarning {...field("phone")} type="tel" autoComplete="tel" inputMode="tel" placeholder="+971 50 000 0000" value={values.phone} onChange={(e) => set("phone", e.target.value)} />
+          <label htmlFor="f-phone">{f.phone}</label>
+          <input suppressHydrationWarning {...field("phone")} type="tel" autoComplete="tel" inputMode="tel" placeholder={f.phonePh} dir="ltr" value={values.phone} onChange={(e) => set("phone", e.target.value)} />
           {err("phone")}
         </div>
       </div>
       <div className="form__row">
         <div className="field">
-          <label htmlFor="f-country">Country</label>
+          <label htmlFor="f-country">{f.country}</label>
           <select suppressHydrationWarning {...field("country")} autoComplete="country-name" value={values.country} onChange={(e) => set("country", e.target.value)}>
-            <option value="">Select country</option>
-            {COUNTRIES.map((c) => <option key={c}>{c}</option>)}
+            <option value="">{f.selectCountry}</option>
+            {COUNTRIES.map((c) => <option key={c} value={c}>{f.countries[c] ?? c}</option>)}
           </select>
           {err("country")}
         </div>
         <div className="field">
-          <label htmlFor="f-profile">I am a</label>
+          <label htmlFor="f-profile">{f.profile}</label>
           <select suppressHydrationWarning {...field("profile")} value={values.profile} onChange={(e) => set("profile", e.target.value)}>
-            <option value="">Select</option>
-            {PROFILES.map((p) => <option key={p}>{p}</option>)}
+            <option value="">{f.select}</option>
+            {PROFILES.map((p) => <option key={p} value={p}>{f.profiles[p] ?? p}</option>)}
           </select>
           {err("profile")}
         </div>
       </div>
       <div className="form__row">
         <div className="field">
-          <label htmlFor="f-unit">Residence of interest <span className="muted">(optional)</span></label>
+          <label htmlFor="f-unit">{f.unit} <span className="muted">{f.optional}</span></label>
           <select suppressHydrationWarning {...field("unit")} value={values.unit} onChange={(e) => set("unit", e.target.value)}>
-            <option value="">Select</option>
-            {UNITS.map((u) => <option key={u}>{u}</option>)}
+            <option value="">{f.select}</option>
+            {UNITS.map((u) => <option key={u} value={u}>{f.units[u] ?? u}</option>)}
           </select>
           {err("unit")}
         </div>
         <div className="field">
-          <label htmlFor="f-budget">Budget <span className="muted">(optional)</span></label>
+          <label htmlFor="f-budget">{f.budget} <span className="muted">{f.optional}</span></label>
           <select suppressHydrationWarning {...field("budget")} value={values.budget} onChange={(e) => set("budget", e.target.value)}>
-            <option value="">Select</option>
-            {BUDGETS.map((b) => <option key={b}>{b}</option>)}
+            <option value="">{f.select}</option>
+            {BUDGETS.map((b) => <option key={b} value={b}>{f.budgets[b] ?? b}</option>)}
           </select>
           {err("budget")}
         </div>
       </div>
       <div className="field">
-        <label htmlFor="f-message">Message <span className="muted">(optional)</span></label>
+        <label htmlFor="f-message">{f.message} <span className="muted">{f.optional}</span></label>
         <textarea suppressHydrationWarning {...field("message")} rows={4} maxLength={2000} value={values.message} onChange={(e) => set("message", e.target.value)} />
         {err("message")}
       </div>
@@ -162,8 +168,8 @@ export default function EnquiryForm() {
       <div className="field field--check">
         <input suppressHydrationWarning {...field("consent")} type="checkbox" checked={values.consent} onChange={(e) => set("consent", e.target.checked)} />
         <label htmlFor="f-consent">
-          I agree to being contacted about this project and processing my details in line with the{" "}
-          <a href="#privacy">privacy notice</a>.
+          {f.consentPre}{" "}
+          <a href="#privacy">{f.consentLink}</a>.
         </label>
       </div>
       {err("consent")}
@@ -171,7 +177,7 @@ export default function EnquiryForm() {
       {status === "error" && <p className="form__error" role="alert">{serverError}</p>}
 
       <button suppressHydrationWarning type="submit" className="btn btn--gold btn--block" disabled={status === "loading"}>
-        {status === "loading" ? "SENDING…" : "SUBMIT YOUR ENQUIRY"}
+        {status === "loading" ? f.sending : f.submit}
       </button>
     </form>
   );

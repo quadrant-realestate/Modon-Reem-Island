@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Reveal from "./Reveal";
 import { blurFor } from "@/content/blur";
+import { getContent, href, type Lang } from "@/content";
 
 /** Splits a heading into words that slide up from behind a mask. */
 export function Words({ text }: { text: string }) {
@@ -46,14 +47,15 @@ export function PageHero({
 }
 
 /** Closing call-to-action shown at the bottom of pages. */
-export function CtaBand() {
+export function CtaBand({ lang = "en" }: { lang?: Lang }) {
+  const { t } = getContent(lang);
   return (
     <section className="cta">
       <Reveal className="container cta__inner">
-        <p className="kicker">Equinox Residences Enquiries</p>
-        <h2><Words text="Reserve Your Place in Abu Dhabi" /></h2>
-        <p className="lead">Register your interest today to receive the official brochure, floor plans, pricing and the 40/60 payment plan.</p>
-        <Link href="/register" className="btn btn--gold">SUBMIT YOUR ENQUIRY</Link>
+        <p className="kicker">{t.band.kicker}</p>
+        <h2><Words text={t.band.title} /></h2>
+        <p className="lead">{t.band.lead}</p>
+        <Link href={href(lang, "/register")} className="btn btn--gold">{t.cta.submit}</Link>
       </Reveal>
     </section>
   );

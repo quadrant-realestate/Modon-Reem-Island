@@ -3,19 +3,21 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { site } from "@/content/site";
+import { getContent, href, langOf, switchPath } from "@/content";
 
-export const NAV = [
-  { href: "/", label: "Home" },
-  { href: "/residences", label: "Residences" },
-  { href: "/about", label: "The Opportunity" },
-  { href: "/gallery", label: "Gallery" },
-  { href: "/location", label: "Location" },
-  { href: "/contact", label: "Contact" },
-];
+const NAV = [
+  { href: "/", key: "home" },
+  { href: "/residences", key: "residences" },
+  { href: "/about", key: "opportunity" },
+  { href: "/gallery", key: "gallery" },
+  { href: "/location", key: "location" },
+  { href: "/contact", key: "contact" },
+] as const;
 
 export default function Header() {
   const pathname = usePathname();
+  const lang = langOf(pathname);
+  const { t } = getContent(lang);
   const [open, setOpen] = useState(false);
   const [solid, setSolid] = useState(false);
 
@@ -45,17 +47,20 @@ export default function Header() {
   return (
     <header className={`header ${open ? "header--open" : solid ? "header--solid" : ""}`}>
       <div className="container header__inner">
-        <Link href="/" className="brand" aria-label={`${site.shortName} - home`}>
+        <Link href={href(lang, "/")} className="brand" aria-label={t.nav.homeAria}>
           EQUINOX <span>|</span> RESIDENCES
         </Link>
-        <nav aria-label="Primary" className={`nav ${open ? "nav--open" : ""}`} id="primary-nav">
+        <nav aria-label={t.nav.primary} className={`nav ${open ? "nav--open" : ""}`} id="primary-nav">
           {NAV.map((l) => (
-            <Link key={l.href} href={l.href} aria-current={pathname === l.href ? "page" : undefined}>
-              {l.label}
+            <Link key={l.href} href={href(lang, l.href)} aria-current={pathname === href(lang, l.href) ? "page" : undefined}>
+              {t.nav[l.key]}
             </Link>
           ))}
-          <Link href="/register" className="btn btn--gold btn--sm">
-            Register Interest
+          <Link href={href(lang, "/register")} className="btn btn--gold btn--sm">
+            {t.nav.register}
+          </Link>
+          <Link href={switchPath(pathname)} className="langswitch" hrefLang={lang === "ar" ? "en" : "ar"} lang={lang === "ar" ? "en" : "ar"} aria-label={t.switchTo.aria}>
+            {t.switchTo.label}
           </Link>
         </nav>
         <button
@@ -63,7 +68,7 @@ export default function Header() {
           className="menu-btn"
           aria-expanded={open}
           aria-controls="primary-nav"
-          aria-label={open ? "Close menu" : "Open menu"}
+          aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
           onClick={() => setOpen((o) => !o)}
         >
           <span /><span />
