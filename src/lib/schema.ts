@@ -73,9 +73,7 @@ export const project = (lang: Lang = "en"): Json => {
     name: equinox.name,
     description: PROJECT_DESC[lang],
     url: abs("/residences", lang),
-    inLanguage: lang,
     image: [abs(site.images.residencesHero.src), abs("/images/eq-tower.jpg"), abs("/images/eq-living.jpg")],
-    brand: { "@type": "Brand", name: "Equinox" },
     address: { "@type": "PostalAddress", streetAddress: "AlMarkaz ADGM", addressLocality: "Abu Dhabi", addressRegion: "Abu Dhabi", addressCountry: "AE" },
     amenityFeature: equinox.amenities.map((a) => ({ "@type": "LocationFeatureSpecification", name: a.title, value: true })),
     containsPlace: equinox.units.map((u, i) => ({
