@@ -15,9 +15,8 @@ export const site = {
   hero: {
     eyebrow: "ALMARKAZ ADGM / ABU DHABI",
     title: "EQUINOX RESIDENCES",
-    subtitle: "High Performance Living at AlMarkaz ADGM.",
-    description:
-      "Branded residences at AlMarkaz ADGM, Abu Dhabi: a new expression of performance luxury. One and two bedroom residences from AED 3.1M on a 40/60 payment plan, with handover in September 2030. Register your interest to receive the full details.",
+    subtitle: "High Performance Living.",
+    description: "One and two bedroom branded residences from AED 3.1M. 40/60 payment plan, handover September 2030.",
     primaryCta: "REGISTER YOUR INTEREST",
     secondaryCta: "VIEW THE RESIDENCES",
   },

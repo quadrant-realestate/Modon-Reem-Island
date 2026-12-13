@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Inter, Amiri, IBM_Plex_Sans_Arabic } from "next/font/google";
+import { Jost, Inter, Amiri, IBM_Plex_Sans_Arabic } from "next/font/google";
 import { site } from "@/content/site";
 import { getContent, href, type Lang } from "@/content";
 import Header from "@/components/Header";
@@ -14,7 +14,8 @@ import { graph, organization, website } from "@/lib/schema";
 import { siteName } from "@/lib/seo";
 import "@/app/globals.css";
 
-const serif = Cormorant_Garamond({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-serif", display: "swap" });
+// Headings: Jost (a simple geometric sans). The variable keeps its old name so the stylesheet is unchanged.
+const serif = Jost({ subsets: ["latin"], weight: ["300", "400", "500"], style: ["normal", "italic"], variable: "--font-serif", display: "swap" });
 const sans = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 // Arabic: a classic serif for headings and a clean sans for text. They only load on the Arabic pages.
 const serifAr = Amiri({ subsets: ["arabic"], weight: ["400", "700"], variable: "--font-serif-ar", display: "swap", preload: false });
@@ -67,7 +68,7 @@ export function Shell({ lang, children }: { lang: Lang; children: React.ReactNod
   const { t } = getContent(lang);
   const fonts = lang === "ar" ? `${serifAr.variable} ${sansAr.variable} ${serif.variable} ${sans.variable}` : `${serif.variable} ${sans.variable}`;
   return (
-    <html lang={lang} dir={t.dir} className={fonts}>
+    <html lang={lang} dir={t.dir} className={fonts} data-scroll-behavior="smooth">
       <body>
         <JsonLd data={graph(organization(), website(lang))} />
         <a href="#main" className="skip">{t.nav.skip}</a>
