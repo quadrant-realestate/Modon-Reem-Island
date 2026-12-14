@@ -9,6 +9,9 @@ export default function LazyVideo({ src, poster }: { src: string; poster?: strin
   useEffect(() => {
     const v = ref.current;
     if (!v) return;
+    // Data-saver, slow connections and "reduce motion": keep the still poster and never download the video.
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    if (conn?.saveData || /(^|-)2g|3g/.test(conn?.effectiveType ?? "") || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (typeof IntersectionObserver === "undefined") {
       v.src = src;
       v.play().catch(() => {});
@@ -23,7 +26,7 @@ export default function LazyVideo({ src, poster }: { src: string; poster?: strin
           v.pause();
         }
       },
-      { rootMargin: "300px 0px" },
+      { rootMargin: "200px 0px" },
     );
     io.observe(v);
     return () => io.disconnect();

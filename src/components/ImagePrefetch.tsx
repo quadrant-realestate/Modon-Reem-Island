@@ -7,12 +7,14 @@ const WIDTHS = [640, 828, 1080, 1280, 1600, 1920, 2560];
 
 /**
  * Once the page has finished loading and the browser is idle, quietly fetch the main picture of every page so that
- * moving to another page shows its image straight away. Skipped on data-saver and slow connections.
+ * moving to another page shows its image straight away. Skipped on phones and tablets (their data is the most
+ * expensive), on data-saver, and on slow connections.
  */
 export default function ImagePrefetch({ srcs }: { srcs: string[] }) {
   useEffect(() => {
     const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
     if (conn?.saveData || /(^|-)2g|3g/.test(conn?.effectiveType ?? "")) return;
+    if (window.matchMedia("(max-width: 999px), (hover: none)").matches) return;
 
     const need = window.innerWidth * (window.devicePixelRatio || 1);
     const w = WIDTHS.find((x) => x >= need) ?? WIDTHS[WIDTHS.length - 1];

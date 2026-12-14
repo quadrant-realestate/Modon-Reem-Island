@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { blurFor } from "@/content/blur";
 
@@ -15,17 +15,31 @@ const HOLD_MS = 6500;
  */
 export default function HeroSlides({ slides }: { slides: Slide[] }) {
   const [on, setOn] = useState(0);
+  const root = useRef<HTMLDivElement>(null);
+  const seen = useRef(true);
 
   useEffect(() => {
     if (slides.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = window.setInterval(() => {
-      if (!document.hidden) setOn((i) => (i + 1) % slides.length);
+      if (!document.hidden && seen.current) setOn((i) => (i + 1) % slides.length);
     }, HOLD_MS);
     return () => window.clearInterval(id);
   }, [slides.length]);
 
+  // Stop advancing (and pause the zoom, see .hslides.is-off) while the hero is scrolled out of view.
+  useEffect(() => {
+    const el = root.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(([e]) => {
+      seen.current = e.isIntersecting;
+      el.classList.toggle("is-off", !e.isIntersecting);
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   return (
-    <div className="hslides" aria-label="Equinox Residences" role="group">
+    <div ref={root} className="hslides" aria-label="Equinox Residences" role="group">
       {slides.map((s, i) => (
         <div key={s.src} className={`hslide ${i === on ? "is-on" : ""}`} aria-hidden={i !== on}>
           <Image

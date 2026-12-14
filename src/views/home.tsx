@@ -33,17 +33,17 @@ export default function Home({ lang }: { lang: Lang }) {
         <div className="hero__shade" />
         <HeroIntro />
         <div className="container hero__content">
-          <p className="eyebrow up" style={delay("1.05s")}><span className="dot" />{hero.eyebrow}</p>
-          <h1 className="load" style={delay("1.1s")}><Words text={hero.title} /></h1>
+          <p className="eyebrow up" style={delay("0.55s")}><span className="dot" />{hero.eyebrow}</p>
+          <h1 className="load" style={delay("0.6s")}><Words text={hero.title} /></h1>
           <div className="hero__line" />
-          <p className="hero__sub up" style={delay("1.5s")}>{hero.subtitle}</p>
-          <p className="hero__desc up" style={delay("1.62s")}>{hero.description}</p>
-          <div className="hero__cta up" style={delay("1.74s")}>
+          <p className="hero__sub up" style={delay("0.9s")}>{hero.subtitle}</p>
+          <p className="hero__desc up" style={delay("1s")}>{hero.description}</p>
+          <div className="hero__cta up" style={delay("1.1s")}>
             <Link href={href(lang, "/register")} className="btn btn--gold">{hero.primaryCta}</Link>
             <Link href={href(lang, "/residences")} className="btn btn--outline">{hero.secondaryCta}</Link>
           </div>
         </div>
-        <p className="hero__adgm up" style={delay("1.9s")}>ADGM</p>
+        <p className="hero__adgm up" style={delay("1.25s")}>ADGM</p>
         <div className="scroll-cue" aria-hidden="true"><span /></div>
       </section>
 

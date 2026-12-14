@@ -29,9 +29,23 @@ export default function GsapFx() {
     const mm = gsap.matchMedia();
 
     mm.add("(prefers-reduced-motion: no-preference)", () => {
-      // 1. Velocity-reactive ticker
+      // Mouse devices get the full set; touch devices skip the two most expensive effects (ticker boost, photo drift).
+      const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+      // Effects below the fold are built only once their element is within about a screen and a half, so a long page
+      // does not set every scroll effect up in one go (that was a long freeze right after load).
+      const ctx = gsap.context(() => {});
+      const observers: IntersectionObserver[] = [];
+      const whenNear = (el: Element, build: () => void) => {
+        if (typeof IntersectionObserver === "undefined") { ctx.add(build); return; }
+        const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); ctx.add(build); } }, { rootMargin: "150% 0px" });
+        io.observe(el);
+        observers.push(io);
+      };
+
+      // 1. Velocity-reactive ticker (mouse devices; elsewhere the plain CSS scroll keeps running)
       const track = document.querySelector<HTMLElement>(".ticker__track");
-      if (track) {
+      if (track && fine) {
         track.style.animation = "none";
         const loop = gsap.to(track, { xPercent: -50, ease: "none", duration: 34, repeat: -1 });
         ScrollTrigger.create({
@@ -50,14 +64,18 @@ export default function GsapFx() {
       }
 
       // 2. Photo drift: animates --py, which the stylesheet turns into a translate on the image.
-      gsap.utils.toArray<HTMLElement>(".mpgrid__item, .inter__item, .gallery figure, .photo").forEach((el) => {
-        el.setAttribute("data-px", "");
-        gsap.fromTo(
-          el,
-          { "--py": "-3%" },
-          { "--py": "3%", ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } },
-        );
-      });
+      if (fine) {
+        gsap.utils.toArray<HTMLElement>(".mpgrid__item, .inter__item, .gallery figure, .photo").forEach((el) => {
+          whenNear(el, () => {
+            el.setAttribute("data-px", "");
+            gsap.fromTo(
+              el,
+              { "--py": "-3%" },
+              { "--py": "3%", ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } },
+            );
+          });
+        });
+      }
 
       // 4. Home hero copy eases away on scroll
       const heroCopy = document.querySelector<HTMLElement>(".hero__content");
@@ -85,12 +103,14 @@ export default function GsapFx() {
 
       // 6. Word-by-word text reveal tied to scroll
       gsap.utils.toArray<HTMLElement>(".sec-head .lead, .home-intro .lead").forEach((el) => {
-        const split = SplitText.create(el, { type: "words" });
-        gsap.fromTo(
-          split.words,
-          { opacity: 0.4 },
-          { opacity: 1, ease: "none", stagger: 0.08, scrollTrigger: { trigger: el, start: "top 92%", end: "bottom 66%", scrub: true } },
-        );
+        whenNear(el, () => {
+          const split = SplitText.create(el, { type: "words" });
+          gsap.fromTo(
+            split.words,
+            { opacity: 0.4 },
+            { opacity: 1, ease: "none", stagger: 0.08, scrollTrigger: { trigger: el, start: "top 92%", end: "bottom 66%", scrub: true } },
+          );
+        });
       });
 
       // 7. Gold rule draws above facts, stats and distances. Starts at 0 so there is no flash of the finished line.
@@ -107,11 +127,13 @@ export default function GsapFx() {
 
       // 8a. Floor plans wipe in left to right
       gsap.utils.toArray<HTMLElement>(".unit__plan").forEach((el) => {
-        gsap.fromTo(
-          el,
-          { clipPath: "inset(0 100% 0 0)" },
-          { clipPath: "inset(0 0% 0 0)", duration: 1.5, ease: "power3.inOut", clearProps: "clipPath", scrollTrigger: { trigger: el, start: "top 84%", once: true } },
-        );
+        whenNear(el, () => {
+          gsap.fromTo(
+            el,
+            { clipPath: "inset(0 100% 0 0)" },
+            { clipPath: "inset(0 0% 0 0)", duration: 1.2, ease: "power3.inOut", clearProps: "clipPath", scrollTrigger: { trigger: el, start: "top 84%", once: true } },
+          );
+        });
       });
 
       // 8b. Payment bar: segments grow in order, then the 40/60 split reads at a glance
@@ -163,6 +185,8 @@ export default function GsapFx() {
       return () => {
         window.removeEventListener("load", refresh);
         window.clearTimeout(t);
+        observers.forEach((io) => io.disconnect());
+        ctx.revert();
         if (track) track.style.animation = "";
         if (header) gsap.set(header, { clearProps: "transform" });
         document.querySelectorAll("[data-draw]").forEach((el) => el.removeAttribute("data-draw"));
