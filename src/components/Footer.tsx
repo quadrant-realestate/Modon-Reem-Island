@@ -22,10 +22,10 @@ export default function Footer({ lang = "en" }: { lang?: Lang }) {
   const [, from, split, hand] = equinox.keyFacts.map((f) => f.value);
   return (
     <footer className="footer">
-      {/* Image band: decorative, used only here (the footer is shared by every page) */}
+      {/* Image band: used only here (the footer is shared by every page) */}
       <div className="footer__hero">
         <Parallax strength={60} className="footer__parallax">
-          <Image src="/images/eq-tower-night.jpg" alt="" fill quality={85} sizes="100vw" placeholder="blur" blurDataURL={blurFor("/images/eq-tower-night.jpg")} className="footer__img" />
+          <Image src="/images/eq-tower-night.jpg" alt={lang === "ar" ? "برج إكوينوكس ريزيدنسز في المركز ADGM ليلًا" : "Equinox Residences tower at AlMarkaz ADGM at night"} fill quality={85} sizes="100vw" placeholder="blur" blurDataURL={blurFor("/images/eq-tower-night.jpg")} className="footer__img" />
         </Parallax>
         <div className="footer__shade" aria-hidden="true" />
         <Reveal className="container footer__heroin">
