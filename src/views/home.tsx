@@ -10,7 +10,7 @@ import { getContent, href, type Lang } from "@/content";
 import { blurFor } from "@/content/blur";
 import JsonLd from "@/components/JsonLd";
 import { pageMeta } from "@/lib/seo";
-import { graph, webPage, faqPage, project } from "@/lib/schema";
+import { graph, webPage, faqPage, project, listing } from "@/lib/schema";
 
 export function metadata(lang: Lang) {
   const { site } = getContent(lang);
@@ -25,7 +25,7 @@ export default function Home({ lang }: { lang: Lang }) {
   const h = t.home;
   return (
     <>
-      <JsonLd data={graph(webPage(lang, "/", site.seo.title, site.seo.description), project(lang), faqPage(pages.faqs.slice(0, 4), lang))} />
+      <JsonLd data={graph(webPage(lang, "/", site.seo.title, site.seo.description), project(lang), listing(lang), faqPage(pages.faqs.slice(0, 4), lang))} />
       <section className="hero" id="top">
         <div className="hero__media">
           <HeroSlides slides={images.heroSlides} />
