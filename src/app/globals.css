@@ -890,3 +890,15 @@ html[lang="en"] .langswitch { font-family: var(--font-sans-ar), "Segoe UI", Taho
 .article__list li { margin-bottom: 0.55rem; padding-inline-start: 0.3rem; }
 .article__list li::marker { color: var(--gold-deep); }
 .article__related a { white-space: normal; }
+
+/* Cookie consent banner: both buttons carry the same weight so declining is as easy as accepting */
+.cookie { position: fixed; z-index: 70; left: 16px; bottom: 16px; max-width: 420px; padding: 18px 20px; background: rgba(13, 13, 15, 0.97); color: #e9e4d8; border: 1px solid rgba(201, 180, 138, 0.45); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35); font-size: 13.5px; line-height: 1.55; }
+.cookie p { margin: 0 0 14px; }
+.cookie a { color: var(--gold); }
+.cookie__actions { display: flex; gap: 10px; }
+.cookie__btn { flex: 1; font: 500 13px/1 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; padding: 12px 14px; cursor: pointer; background: transparent; color: var(--gold); border: 1px solid var(--gold); transition: background 0.3s var(--ease), color 0.3s var(--ease); }
+.cookie__btn:hover, .cookie__btn:focus-visible { background: var(--gold); color: var(--black); }
+@media (max-width: 700px) { .cookie { left: 10px; right: 10px; bottom: 10px; max-width: none; } }
+[dir="rtl"] .cookie { left: auto; right: 16px; }
+@media (max-width: 700px) { [dir="rtl"] .cookie { left: 10px; right: 10px; } }
+button.footer__top { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }

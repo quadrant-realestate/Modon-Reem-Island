@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import StickyCta from "@/components/StickyCta";
 import Analytics from "@/components/Analytics";
 import TrackEvents from "@/components/TrackEvents";
+import CookieBanner from "@/components/CookieBanner";
 import GsapLoader from "@/components/GsapLoader";
 import SlowZoom from "@/components/SlowZoom";
 import ImagePrefetch from "@/components/ImagePrefetch";
@@ -80,6 +81,7 @@ export function Shell({ lang, children }: { lang: Lang; children: React.ReactNod
         <StickyCta />
         <Analytics />
         <TrackEvents />
+        <CookieBanner copy={t.footer.cookie} />
         <GsapLoader />
         <SlowZoom />
         <ImagePrefetch srcs={heroImages} />

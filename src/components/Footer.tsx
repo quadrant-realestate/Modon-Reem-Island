@@ -4,6 +4,7 @@ import Parallax from "./Parallax";
 import Reveal from "./Reveal";
 import { getContent, href, type Lang } from "@/content";
 import { blurFor } from "@/content/blur";
+import { CookieSettingsLink } from "./CookieBanner";
 
 const links = [
   { href: "/residences", key: "residences" },
@@ -58,6 +59,7 @@ export default function Footer({ lang = "en" }: { lang?: Lang }) {
         <p>{legal.disclaimer}</p>
         <div className="footer__meta">
           <span>{t.footer.copyright(year)}</span>
+          <CookieSettingsLink label={t.footer.cookie.settings} />
           <a href="#top" className="footer__top">{t.footer.backToTop}</a>
         </div>
       </div>

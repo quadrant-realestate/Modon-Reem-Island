@@ -49,6 +49,14 @@ const en = {
       "Details you submit are used only to respond to your enquiry and to send you information about this project. They are sent securely and are not sold to third parties. You may ask us to access, correct or delete your data at any time by replying to any message we send you.",
     copyright: (year: number) => `© ${year} Quadrant. Modon, Equinox and AlMarkaz are referenced for project information purposes only.`,
     backToTop: "Back to top ↑",
+    cookie: {
+      aria: "Cookie preferences",
+      text: "We use analytics cookies to see how the site is used and improve it. If you decline, no analytics cookies are set.",
+      privacy: "Privacy notice",
+      accept: "Accept",
+      decline: "Decline",
+      settings: "Cookie settings",
+    },
     bandAria: "Equinox Residences",
   },
   band: {
@@ -307,6 +315,14 @@ const ar: Ui = {
       "نستخدم البيانات التي ترسلها للرد على استفسارك وإرسال معلومات عن هذا المشروع فقط. تُرسل البيانات بشكل آمن ولا تُباع لأي طرف ثالث. يمكنك طلب الاطلاع على بياناتك أو تصحيحها أو حذفها في أي وقت بالرد على أي رسالة نرسلها إليك.",
     copyright: (year) => `© ${year} كوادرانت. تُذكر مدن وإكوينوكس والمركز لأغراض المعلومات عن المشروع فقط.`,
     backToTop: "العودة إلى الأعلى ↑",
+    cookie: {
+      aria: "تفضيلات ملفات تعريف الارتباط",
+      text: "نستخدم ملفات تعريف الارتباط التحليلية لمعرفة كيفية استخدام الموقع وتحسينه. إذا رفضتها فلن يتم تعيين أي ملفات تحليلية.",
+      privacy: "إشعار الخصوصية",
+      accept: "قبول",
+      decline: "رفض",
+      settings: "إعدادات ملفات تعريف الارتباط",
+    },
     bandAria: "إكوينوكس ريزيدنسز",
   },
   band: {
