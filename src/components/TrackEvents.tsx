@@ -6,7 +6,7 @@ type Gtag = (...a: unknown[]) => void;
 
 /**
  * Sends small Google Analytics 4 events for the actions that show what works: waitlist button clicks (and where they were),
- * the first touch of the enquiry form, WhatsApp / phone / email taps, FAQ questions opened, language switches and
+ * the first touch of the enquiry form (named enquiry_form_start, since GA already uses form_start itself), WhatsApp / phone / email taps, FAQ questions opened, language switches and
  * clicks to the two news and guide pages. One listener on the document; does nothing when Analytics is not loaded.
  */
 export default function TrackEvents() {
@@ -35,7 +35,7 @@ export default function TrackEvents() {
     const onFocus = (e: FocusEvent) => {
       if (formStarted || !(e.target as Element | null)?.closest?.("form.form")) return;
       formStarted = true;
-      send("form_start", { language: document.documentElement.lang });
+      send("enquiry_form_start", { language: document.documentElement.lang });
     };
 
     // "toggle" does not bubble, so it is caught in the capture phase.
