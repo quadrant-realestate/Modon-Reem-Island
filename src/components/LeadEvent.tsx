@@ -8,7 +8,7 @@ type Win = Window & { gtag?: (...a: unknown[]) => void; fbq?: (...a: unknown[]) 
 export default function LeadEvent() {
   useEffect(() => {
     const w = window as Win;
-    w.gtag?.("event", "generate_lead");
+    w.gtag?.("event", "generate_lead", { language: document.documentElement.lang });
     w.fbq?.("track", "Lead");
   }, []);
   return null;
