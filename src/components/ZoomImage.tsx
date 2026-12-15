@@ -27,7 +27,7 @@ export default function ZoomImage({ src, alt, sizes }: { src: string; alt: strin
   return (
     <>
       <button type="button" className="zoomimg" onClick={() => setOpen(true)} aria-label={`${t.gallery.viewLarger}: ${alt}`}>
-        <Image src={src} alt={alt} fill quality={85} sizes={sizes} placeholder="blur" blurDataURL={blurFor(src)} />
+        <Image src={src} alt={alt} fill quality={75} sizes={sizes} placeholder="blur" blurDataURL={blurFor(src)} />
         <span className="gallery__zoom" aria-hidden="true">+</span>
       </button>
       {open && createPortal(

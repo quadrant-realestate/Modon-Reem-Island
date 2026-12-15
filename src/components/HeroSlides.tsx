@@ -47,7 +47,7 @@ export default function HeroSlides({ slides }: { slides: Slide[] }) {
             alt={s.alt}
             fill
             priority={i === 0}
-            quality={85}
+            quality={75}
             sizes="100vw"
             placeholder="blur"
             blurDataURL={blurFor(s.src)}

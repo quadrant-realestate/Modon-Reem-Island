@@ -28,7 +28,7 @@ export default function About({ lang }: { lang: Lang }) {
         <div className="container intro">
           <Reveal className="wipe">
             <figure className="photo photo--wide">
-              <Image src={images.intro.src} alt={images.intro.alt} fill placeholder="blur" blurDataURL={blurFor(images.intro.src)} quality={85} sizes="(min-width: 900px) 560px, 100vw" className="pl" />
+              <Image src={images.intro.src} alt={images.intro.alt} fill placeholder="blur" blurDataURL={blurFor(images.intro.src)} quality={75} sizes="(min-width: 900px) 560px, 100vw" className="pl" />
             </figure>
           </Reveal>
           <Reveal className="intro__body">

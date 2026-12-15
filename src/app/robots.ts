@@ -12,6 +12,5 @@ export default function robots(): MetadataRoute.Robots {
       ...AI_BOTS.map((userAgent) => ({ userAgent, allow: "/", disallow: blocked })),
     ],
     sitemap: `${site.url}/sitemap.xml`,
-    host: site.url,
   };
 }

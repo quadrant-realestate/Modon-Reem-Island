@@ -104,7 +104,7 @@ export default function GsapFx() {
       // 6. Word-by-word text reveal tied to scroll
       gsap.utils.toArray<HTMLElement>(".sec-head .lead, .home-intro .lead").forEach((el) => {
         whenNear(el, () => {
-          const split = SplitText.create(el, { type: "words" });
+          const split = SplitText.create(el, { type: "words", aria: "none" });
           gsap.fromTo(
             split.words,
             { opacity: 0.4 },

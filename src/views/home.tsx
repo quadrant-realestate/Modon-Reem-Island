@@ -34,7 +34,7 @@ export default function Home({ lang }: { lang: Lang }) {
         <HeroIntro />
         <div className="container hero__content">
           <p className="eyebrow up" style={delay("0.55s")}><span className="dot" />{hero.eyebrow}</p>
-          <h1 className="load" style={delay("0.6s")}><Words text={hero.title} /></h1>
+          <h1 className="load" style={delay("0.3s")}><Words text={hero.title} /></h1>
           <div className="hero__line" />
           <p className="hero__sub up" style={delay("0.9s")}>{hero.subtitle}</p>
           <p className="hero__desc up" style={delay("1s")}>{hero.description}</p>
@@ -104,7 +104,7 @@ export default function Home({ lang }: { lang: Lang }) {
           <p className="lead">{masterplan.lead}</p>
           <StillGrid items={masterplan.pages.home} cols={2} />
           <figure className="mpgrid__item mpgrid__item--banner mpbanner">
-            <Image src={masterplan.logo.src} alt={masterplan.logo.alt} fill quality={85} sizes="(min-width: 900px) 820px, 100vw" />
+            <Image src={masterplan.logo.src} alt={masterplan.logo.alt} fill quality={75} sizes="(min-width: 900px) 820px, 100vw" />
           </figure>
           <p className="note">{masterplan.note}</p>
         </Reveal>

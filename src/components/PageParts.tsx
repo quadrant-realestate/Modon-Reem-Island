@@ -33,7 +33,7 @@ export function PageHero({
     <section className={`pagehero ${image ? "pagehero--img" : ""}`}>
       {image && (
         <div className="pagehero__media">
-          <Image src={image.src} alt={image.alt} fill priority fetchPriority="high" quality={85} placeholder="blur" blurDataURL={blurFor(image.src)} sizes="100vw" className="kb" />
+          <Image src={image.src} alt={image.alt} fill priority fetchPriority="high" quality={75} placeholder="blur" blurDataURL={blurFor(image.src)} sizes="100vw" className="kb" />
         </div>
       )}
       <div className="container">
@@ -69,7 +69,7 @@ export function StillGrid({ items, cols = 3 }: { items: Still[]; cols?: 2 | 3 })
     <div className={`mpgrid mpgrid--${cols}`}>
       {items.map((m) => (
         <figure key={m.src} className="mpgrid__item">
-          <Image src={m.src} alt={m.alt} fill quality={85} sizes="(min-width: 900px) 600px, 100vw" />
+          <Image src={m.src} alt={m.alt} fill quality={75} sizes="(min-width: 900px) 600px, 100vw" />
           {m.caption && <figcaption>{m.caption}</figcaption>}
         </figure>
       ))}

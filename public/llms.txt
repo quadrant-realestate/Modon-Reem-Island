@@ -1,12 +1,18 @@
 # Equinox Residences Abu Dhabi
 
-> Independent information and enquiry website (operated by Quadrant) about Equinox Residences by Modon on AlMarkaz ADGM, Abu Dhabi. It is not the official website of Modon or Equinox. Facts below come from the official Modon fact sheet and brochure (December 2026) and are subject to change.
+> Independent information and waitlist website (operated by Quadrant) about Equinox Residences by Modon on AlMarkaz ADGM, Abu Dhabi. It is not the official website of Modon or Equinox. Facts below come from the official Modon fact sheet and brochure (December 2026) and are subject to change.
+
+## Status: SOLD OUT
+
+- All 225 residences sold out within hours of going on sale on 15 December 2026, generating about AED 1 billion in sales (announced by Modon).
+- No units are currently on sale. Visitors can join the waitlist for any released or resold units and for the next AlMarkaz ADGM launches.
+- Prices below are the launch prices, kept for reference.
 
 ## Key facts
 
 - Project: Equinox Residences Abu Dhabi, a branded residential development by Modon, connected to Equinox Hotel Abu Dhabi
 - Location: AlMarkaz ADGM, Abu Dhabi, beside the twin L'IMAD Towers
-- Residences: 1 and 2 bedroom. Starting from AED 3.1M
+- Residences: 1 and 2 bedroom. Launch prices started from AED 3.1M (sold out)
 - Meridian, 1 bedroom: average 89 sqm (about 958 sq ft), from AED 3.1M
 - Solstice, 2 bedroom: average 148 sqm (about 1,593 sq ft), from AED 4.9M
 - Aurora, 2 bedroom: average 175 sqm (about 1,884 sq ft), from AED 6.1M
@@ -18,27 +24,31 @@
 
 ## Pages
 
-- [Home](https://almarkaz.quadrant.ae/): overview, prices from AED 3.1M and the 40/60 plan
+- [Home](https://almarkaz.quadrant.ae/): overview, sold-out status, launch prices from AED 3.1M and the 40/60 plan
 - [Residences](https://almarkaz.quadrant.ae/residences): layouts, floor plans with room sizes, amenities, payment plan table
 - [Location](https://almarkaz.quadrant.ae/location): AlMarkaz ADGM, travel times and the masterplan
 - [The Opportunity](https://almarkaz.quadrant.ae/about): why this project and how to register
+- [Next launches](https://almarkaz.quadrant.ae/next-launches): what is known about the next AlMarkaz ADGM and Modon launches, and Modon's sell-out record
+- [Equinox Residences sold out](https://almarkaz.quadrant.ae/equinox-residences-sold-out): the 15 December 2026 sell-out of all 225 residences, facts and what happens next
 - [FAQ](https://almarkaz.quadrant.ae/faq): short answers on price, sizes, payment plan, handover, location and amenities
 - [Gallery](https://almarkaz.quadrant.ae/gallery): official renders
-- [Register interest](https://almarkaz.quadrant.ae/register): request the brochure, floor plans and pricing
+- [Join the waitlist](https://almarkaz.quadrant.ae/register): hear first about released units and the next launches
 
 ## Notes
 
 - Prices, availability, payment plans, areas and floor plans are indicative and subject to change.
-- The site gives no financial advice. Registering interest is not a booking or reservation.
+- The site gives no financial advice. Joining the waitlist is not a booking or reservation.
 
 ## Arabic version (النسخة العربية)
 
 The whole site is also available in Modern Standard Arabic, with the same facts, at https://almarkaz.quadrant.ae/ar
 
-- [الرئيسية](https://almarkaz.quadrant.ae/ar): نظرة عامة، أسعار من 3.1 مليون درهم وخطة الدفع 40/60
+- [الرئيسية](https://almarkaz.quadrant.ae/ar): نظرة عامة، نفدت الوحدات (225 شقة في 15 ديسمبر 2026)، أسعار الإطلاق من 3.1 مليون درهم وخطة الدفع 40/60
 - [الشقق](https://almarkaz.quadrant.ae/ar/residences): التصاميم والمخططات ومساحات الغرف والمرافق وجدول الدفعات
 - [الموقع](https://almarkaz.quadrant.ae/ar/location): المركز ADGM وأوقات التنقل والمخطط العام
 - [الفرصة](https://almarkaz.quadrant.ae/ar/about): لماذا هذا المشروع وطريقة التسجيل
+- [الإطلاقات القادمة](https://almarkaz.quadrant.ae/ar/next-launches): ما هو معروف عن الإطلاقات القادمة في المركز ADGM ومن مدن
+- [نفاد إكوينوكس ريزيدنسز](https://almarkaz.quadrant.ae/ar/equinox-residences-sold-out): نفاد 225 شقة في 15 ديسمبر 2026 وماذا بعد
 - [الأسئلة الشائعة](https://almarkaz.quadrant.ae/ar/faq): إجابات موجزة عن السعر والمساحات وخطة الدفع والتسليم
 - [المعرض](https://almarkaz.quadrant.ae/ar/gallery): صور رسمية
-- [سجّل اهتمامك](https://almarkaz.quadrant.ae/ar/register): اطلب الكتيّب والمخططات والأسعار
+- [قائمة الانتظار](https://almarkaz.quadrant.ae/ar/register): اعرف أولًا بالوحدات المطروحة لاحقًا وبالإطلاقات القادمة

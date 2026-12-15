@@ -11,6 +11,8 @@ const links = [
   { href: "/gallery", key: "gallery" },
   { href: "/location", key: "location" },
   { href: "/faq", key: "faq" },
+  { href: "/next-launches", key: "nextLaunches" },
+  { href: "/equinox-residences-sold-out", key: "soldOutNews" },
   { href: "/register", key: "register" },
   { href: "/contact", key: "contact" },
 ] as const;
@@ -25,7 +27,7 @@ export default function Footer({ lang = "en" }: { lang?: Lang }) {
       {/* Image band: used only here (the footer is shared by every page) */}
       <div className="footer__hero">
         <Parallax strength={60} className="footer__parallax">
-          <Image src="/images/eq-tower-night.jpg" alt={lang === "ar" ? "برج إكوينوكس ريزيدنسز في المركز ADGM ليلًا" : "Equinox Residences tower at AlMarkaz ADGM at night"} fill quality={85} sizes="100vw" placeholder="blur" blurDataURL={blurFor("/images/eq-tower-night.jpg")} className="footer__img" />
+          <Image src="/images/eq-tower-night.jpg" alt={lang === "ar" ? "برج إكوينوكس ريزيدنسز في المركز ADGM ليلًا" : "Equinox Residences tower at AlMarkaz ADGM at night"} fill quality={75} sizes="100vw" placeholder="blur" blurDataURL={blurFor("/images/eq-tower-night.jpg")} className="footer__img" />
         </Parallax>
         <div className="footer__shade" aria-hidden="true" />
         <Reveal className="container footer__heroin">

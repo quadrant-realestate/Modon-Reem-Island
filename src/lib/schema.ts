@@ -59,8 +59,8 @@ export const faqPage = (list: { q: string; a: string }[], lang: Lang = "en"): Js
 const priceNumber = (from: string) => Math.round(parseFloat(from) * 1_000_000); // "3.1" -> 3100000
 
 const PROJECT_DESC = {
-  en: "Branded 1 and 2 bedroom residences by Modon on AlMarkaz ADGM, Abu Dhabi, beside the twin L'IMAD Towers and connected to Equinox Hotel Abu Dhabi. Starting from AED 3.1M with a 40/60 payment plan and handover in September 2030.",
-  ar: "شقق بعلامة إكوينوكس بغرفة وغرفتين نوم من مدن في المركز ADGM بأبوظبي، بجوار برجي L'IMAD التوأم ومتصلة بفندق إكوينوكس أبوظبي. تبدأ من 3.1 مليون درهم بخطة دفع 40/60 والتسليم في سبتمبر 2030.",
+  en: "Branded 1 and 2 bedroom residences by Modon on AlMarkaz ADGM, Abu Dhabi, beside the twin L'IMAD Towers and connected to Equinox Hotel Abu Dhabi. Sold out at launch (225 residences, December 2026); launch prices started from AED 3.1M with a 40/60 payment plan and handover in September 2030.",
+  ar: "شقق بعلامة إكوينوكس بغرفة وغرفتين نوم من مدن في المركز ADGM بأبوظبي، بجوار برجي L'IMAD التوأم ومتصلة بفندق إكوينوكس أبوظبي. نفدت عند الإطلاق (225 شقة، ديسمبر 2026)، وبدأت أسعار الإطلاق من 3.1 مليون درهم بخطة دفع 40/60 والتسليم في سبتمبر 2030.",
 };
 
 /** The development itself, with its three layouts and amenities. */
@@ -85,7 +85,7 @@ export const project = (lang: Lang = "en"): Json => {
   };
 };
 
-/** The sales listing: starting price per layout. Availability is pre-order (off-plan, handover September 2030). */
+/** The listing: launch price per layout. All 225 units sold out at launch (15 December 2026), so availability is SoldOut. */
 export const listing = (lang: Lang = "en"): Json => {
   const { site: s } = getContent(lang);
   return {
@@ -93,7 +93,7 @@ export const listing = (lang: Lang = "en"): Json => {
     "@id": `${abs("/residences", lang)}#listing`,
     url: abs("/residences", lang),
     inLanguage: lang,
-    name: lang === "ar" ? `${siteName(lang)}: شقق بغرفة وغرفتين نوم من 3.1 مليون درهم` : `${siteName(lang)}: 1 and 2 bedroom residences from AED 3.1M`,
+    name: lang === "ar" ? `${siteName(lang)}: نفدت الوحدات، أسعار الإطلاق من 3.1 مليون درهم` : `${siteName(lang)}: sold out, launch prices from AED 3.1M`,
     about: { "@id": ids(lang).project },
     offers: s.equinox.units.map((u, i) => ({
       "@type": "Offer",
@@ -101,7 +101,7 @@ export const listing = (lang: Lang = "en"): Json => {
       url: abs("/residences", lang),
       price: priceNumber(u.from),
       priceCurrency: "AED",
-      availability: "https://schema.org/PreOrder",
+      availability: "https://schema.org/SoldOut",
       itemOffered: {
         "@type": "Apartment",
         name: u.name,
@@ -111,6 +111,22 @@ export const listing = (lang: Lang = "en"): Json => {
     })),
   };
 };
+
+/** A dated news article. Author and publisher are the Quadrant organisation, which operates this independent site. */
+export const article = (lang: Lang, path: string, headline: string, description: string, published: string, modified: string): Json => ({
+  "@type": "NewsArticle",
+  "@id": `${abs(path, lang)}#article`,
+  headline,
+  description,
+  inLanguage: lang,
+  datePublished: published,
+  dateModified: modified,
+  mainEntityOfPage: { "@id": `${abs(path, lang)}#webpage` },
+  author: { "@id": ids().org },
+  publisher: { "@id": ids().org },
+  about: { "@id": ids(lang).project },
+  image: [abs("/images/eq-tower.jpg")],
+});
 
 export const imageGallery = (lang: Lang, items: { src: string; alt: string }[]): Json => ({
   "@type": "ImageGallery",

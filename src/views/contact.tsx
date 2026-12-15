@@ -48,7 +48,7 @@ export default function Contact({ lang }: { lang: Lang }) {
         <div className="container">
           <Reveal className="formcard">
             <div className="formcard__img">
-              <Image src={images.contactForm.src} alt={images.contactForm.alt} fill placeholder="blur" blurDataURL={blurFor(images.contactForm.src)} quality={85} sizes="(min-width: 900px) 1100px, 100vw" className="pl" />
+              <Image src={images.contactForm.src} alt={images.contactForm.alt} fill placeholder="blur" blurDataURL={blurFor(images.contactForm.src)} quality={75} sizes="(min-width: 900px) 1100px, 100vw" className="pl" />
               <div className="formcard__cap">
                 <p className="kicker">{c.formKicker}</p>
                 <h2><Words text={c.formTitle} /></h2>

@@ -219,7 +219,8 @@ h2 { font-size: clamp(2.1rem, 4.6vw, 3.6rem); margin-bottom: 28px; }
 .cta .kicker { color: var(--gold); }
 .cta .lead { color: rgba(255, 255, 255, 0.75); margin: 0 auto 34px; }
 .home-intro { max-width: 640px; margin-bottom: 70px; }
-.textlink { color: var(--gold-deep); text-decoration: none; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; border-bottom: 1px solid var(--gold); padding-bottom: 4px; }
+.textlink { color: #75633a; text-decoration: none; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; border-bottom: 1px solid var(--gold); padding-bottom: 4px; }
+.section--dark .textlink, .footer .textlink { color: var(--gold); }
 .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
 .card { display: flex; flex-direction: column; height: 100%; padding: 34px 28px; border: 1px solid #d9cfba; text-decoration: none; background: var(--white); transition: transform 0.45s var(--ease), border-color 0.35s, box-shadow 0.45s var(--ease); }
 .card:hover { transform: translateY(-6px); border-color: var(--gold-deep); box-shadow: 0 26px 50px -30px rgba(0, 0, 0, 0.35); }
@@ -708,9 +709,9 @@ video, svg, iframe { max-width: 100%; }
 /* Home hero entrance: horizon line, then shutters part. Base state is "open", so reduced motion shows the finished frame. */
 .hero__intro { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
 .hero__shutter { position: absolute; left: 0; right: 0; height: 50.2%; background: var(--black); }
-.hero__shutter--t { top: 0; transform: translateY(-101%); animation: shutterT 0.95s cubic-bezier(0.76, 0, 0.24, 1) 0.3s both; }
-.hero__shutter--b { bottom: 0; transform: translateY(101%); animation: shutterB 0.95s cubic-bezier(0.76, 0, 0.24, 1) 0.3s both; }
-.hero__horizon { position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--gold); box-shadow: 0 0 22px 2px rgba(201, 180, 138, 0.55); transform-origin: left; opacity: 0; animation: horizon 1.2s var(--ease) 0s both; }
+.hero__shutter--t { top: 0; transform: translateY(-101%); animation: shutterT 0.7s cubic-bezier(0.76, 0, 0.24, 1) 0.1s both; }
+.hero__shutter--b { bottom: 0; transform: translateY(101%); animation: shutterB 0.7s cubic-bezier(0.76, 0, 0.24, 1) 0.1s both; }
+.hero__horizon { position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--gold); box-shadow: 0 0 22px 2px rgba(201, 180, 138, 0.55); transform-origin: left; opacity: 0; animation: horizon 0.9s var(--ease) 0s both; }
 @keyframes shutterT { from { transform: translateY(0); } to { transform: translateY(-101%); } }
 @keyframes shutterB { from { transform: translateY(0); } to { transform: translateY(101%); } }
 @keyframes horizon { 0% { transform: scaleX(0); opacity: 1; } 35% { transform: scaleX(1); opacity: 1; } 62% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
@@ -825,7 +826,7 @@ video, svg, iframe { max-width: 100%; }
 @media (max-width: 700px) { .mpgrid--2 .mpgrid__item { aspect-ratio: 4 / 5; } }
 
 /* ---------- Language switch (both languages) ---------- */
-.langswitch { font: 500 13px/1 var(--sans); text-decoration: none; padding: 8px 12px; border: 1px solid rgba(201, 180, 138, 0.55); color: var(--gold); letter-spacing: 0.04em; transition: background 0.3s var(--ease), color 0.3s var(--ease); white-space: nowrap; }
+.langswitch { background: rgba(13, 13, 15, 0.9); font: 500 13px/1 var(--sans); text-decoration: none; padding: 8px 12px; border: 1px solid rgba(201, 180, 138, 0.55); color: var(--gold); letter-spacing: 0.04em; transition: background 0.3s var(--ease), color 0.3s var(--ease); white-space: nowrap; }
 .langswitch:hover { background: var(--gold); color: var(--black); }
 html[lang="en"] .langswitch { font-family: var(--font-sans-ar), "Segoe UI", Tahoma, sans-serif; font-size: 15px; }
 
@@ -879,3 +880,13 @@ html[lang="en"] .langswitch { font-family: var(--font-sans-ar), "Segoe UI", Taho
 @media (max-width: 900px) {
   [dir="rtl"] .nav { align-items: flex-start; }
 }
+
+/* Long-form pages (news and guides) */
+.article { max-width: 760px; }
+.article__h { font-size: clamp(1.5rem, 3vw, 2rem); margin: 2.4rem 0 1rem; }
+.article > :first-child .article__h { margin-top: 0; }
+.article p { color: #4b4843; }
+.article__list { margin: 0 0 1.4rem; padding-inline-start: 1.2rem; color: #4b4843; }
+.article__list li { margin-bottom: 0.55rem; padding-inline-start: 0.3rem; }
+.article__list li::marker { color: var(--gold-deep); }
+.article__related a { white-space: normal; }

@@ -25,7 +25,7 @@ export default function ImagePrefetch({ srcs }: { srcs: string[] }) {
         const link = document.createElement("link");
         link.rel = "prefetch";
         link.as = "image";
-        link.href = `/_next/image?url=${encodeURIComponent(src)}&w=${w}&q=85`;
+        link.href = `/_next/image?url=${encodeURIComponent(src)}&w=${w}&q=75`;
         document.head.appendChild(link);
         links.push(link);
       });

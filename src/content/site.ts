@@ -9,15 +9,15 @@ export const site = {
   shortName: "EQUINOX RESIDENCES",
   developer: "Modon",
   locationLabel: "AlMarkaz ADGM, Abu Dhabi",
-  statusLabel: "Register Your Interest",
+  statusLabel: "Sold Out | Join the Waitlist",
   parent: { name: "Quadrant", url: "https://quadrant.ae" },
 
   hero: {
     eyebrow: "ALMARKAZ ADGM / ABU DHABI",
     title: "EQUINOX RESIDENCES",
     subtitle: "High Performance Living.",
-    description: "One and two bedroom branded residences from AED 3.1M. 40/60 payment plan, handover September 2030.",
-    primaryCta: "REGISTER YOUR INTEREST",
+    description: "All 225 residences sold out within hours of launch. Join the waitlist for any released units and the next AlMarkaz ADGM launches.",
+    primaryCta: "JOIN THE WAITLIST",
     secondaryCta: "VIEW THE RESIDENCES",
   },
 
@@ -26,7 +26,7 @@ export const site = {
     paragraphs: [
       "Equinox Residences Abu Dhabi are conceived for those who measure their success by experience, precision and personal mastery. Every detail reflects a life without compromise, defined by exceptional design and unparalleled service.",
       "Standing beside the twin silhouettes of L'IMAD Towers on AlMarkaz ADGM, the residences connect directly to the towers and to Equinox Hotel Abu Dhabi, placing resident-only sanctuaries alongside the wider Equinox world.",
-      "Register your interest to receive official availability, pricing and payment plan details, and to be among the first to hear about the next steps.",
+      "All 225 residences sold out within hours of launch on 15 December 2026. Join the waitlist to be among the first to hear about any released units and the next launches at AlMarkaz ADGM.",
     ],
   },
 
@@ -38,7 +38,7 @@ export const site = {
     lead: "A new expression of performance luxury in Abu Dhabi.",
     keyFacts: [
       { value: "1 & 2", label: "Bedroom Residences" },
-      { value: "AED 3.1M", label: "Starting From" },
+      { value: "AED 3.1M", label: "Launch Price From" },
       { value: "40 / 60", label: "Payment Plan" },
       { value: "Sep 2030", label: "Handover" },
     ],
@@ -281,9 +281,9 @@ export const site = {
   },
 
   seo: {
-    title: "Equinox Residences Abu Dhabi | From AED 3.1M | AlMarkaz ADGM",
+    title: "Equinox Residences Abu Dhabi | Sold Out | AlMarkaz ADGM",
     description:
-      "1 and 2 bedroom Equinox-branded residences on AlMarkaz ADGM, Abu Dhabi, from AED 3.1M. 40/60 payment plan, handover Sep 2030. Floor plans, prices and amenities.",
+      "Equinox Residences Abu Dhabi sold out at launch (225 homes, 15 Dec 2026). 1 and 2 bedroom branded residences, launch prices from AED 3.1M. Join the waitlist.",
     keywords: [
       "Equinox Residences Abu Dhabi",
       "Equinox Residences price",

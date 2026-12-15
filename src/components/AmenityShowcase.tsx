@@ -184,7 +184,7 @@ export default function AmenityShowcase({ items }: { items: Item[] }) {
       >
         {items.map((a, i) => (
           <figure key={a.title} data-i={i} className={`show__slide ${i === active ? "is-active" : ""}`} aria-label={t.residences.slideAria(i + 1, items.length, a.title)}>
-            <Image src={a.img} alt={a.title} fill quality={85} sizes="(min-width: 1000px) 980px, 90vw" placeholder="blur" blurDataURL={blurFor(a.img)} draggable={false} />
+            <Image src={a.img} alt={a.title} fill quality={75} sizes="(min-width: 1000px) 980px, 90vw" placeholder="blur" blurDataURL={blurFor(a.img)} draggable={false} />
             <div className="show__shade" />
             <span className="show__no" aria-hidden="true">{pad(i)}</span>
             <figcaption>

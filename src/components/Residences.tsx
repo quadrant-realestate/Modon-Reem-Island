@@ -80,7 +80,7 @@ export function Interiors({ lang = "en" }: P) {
       <Reveal className="wipe">
         <figure className="inter__hero">
           <Parallax strength={70}>
-            <Image src={big.src} alt={big.alt} fill quality={85} sizes="(min-width: 1200px) 1180px, 100vw" placeholder="blur" blurDataURL={blurFor(big.src)} />
+            <Image src={big.src} alt={big.alt} fill quality={75} sizes="(min-width: 1200px) 1180px, 100vw" placeholder="blur" blurDataURL={blurFor(big.src)} />
           </Parallax>
           <figcaption>{big.caption}</figcaption>
         </figure>
@@ -89,7 +89,7 @@ export function Interiors({ lang = "en" }: P) {
         {row.map((r, i) => (
           <Reveal key={r.src} className="wipe" delay={i * 0.12}>
             <figure className="inter__item">
-              <Image src={r.src} alt={r.alt} fill quality={85} sizes="(min-width: 900px) 390px, 100vw" placeholder="blur" blurDataURL={blurFor(r.src)} />
+              <Image src={r.src} alt={r.alt} fill quality={75} sizes="(min-width: 900px) 390px, 100vw" placeholder="blur" blurDataURL={blurFor(r.src)} />
               <figcaption>{r.caption}</figcaption>
             </figure>
           </Reveal>

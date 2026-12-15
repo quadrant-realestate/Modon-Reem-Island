@@ -4,15 +4,15 @@
  */
 
 export const benefits = [
-  { title: "Official Details", text: "Receive the official fact sheet, brochure and current availability for Equinox Residences." },
+  { title: "Official Details", text: "Receive the official fact sheet and brochure for Equinox Residences, and any availability that is released." },
   { title: "Payment Plan", text: "A clear walkthrough of the 40/60 payment plan and instalment dates." },
-  { title: "Priority Contact", text: "Be among the first to hear about new releases, availability and next steps." },
-  { title: "No Obligation", text: "Registering your interest is not a booking, reservation or commitment to purchase." },
+  { title: "Priority Contact", text: "Be among the first to hear about released units, resales and the next launches at AlMarkaz ADGM." },
+  { title: "No Obligation", text: "Joining the waitlist is not a booking, reservation or commitment to purchase." },
 ];
 
 export const process = [
-  { n: "01", title: "Register", text: "Share your details and tell us whether you are a buyer, an investor, or both." },
-  { n: "02", title: "Receive the Details", text: "We send the official brochure, floor plans, pricing and payment plan." },
+  { n: "01", title: "Join the Waitlist", text: "Share your details and tell us whether you are a buyer, an investor, or both." },
+  { n: "02", title: "Hear First", text: "We contact you about any released or resold units and the next launches." },
   { n: "03", title: "Choose Your Residence", text: "Talk through Meridian, Solstice or Aurora and the level and view that suit you." },
   { n: "04", title: "Reserve", text: "Reserve with a 5% down payment, then follow the instalment schedule to handover in September 2030." },
 ];
@@ -29,7 +29,7 @@ export const audiences = [
   {
     title: "For Investors",
     points: [
-      "Starting from AED 3.1M on a 40/60 payment plan, with handover in September 2030",
+      "Launch prices started from AED 3.1M on a 40/60 payment plan, with handover in September 2030",
       "A branded residence at AlMarkaz ADGM, a 1.3 million sqm district with 2,000+ headquarters",
       "A direct line to ask questions about pricing and the payment schedule",
     ],
@@ -44,12 +44,16 @@ export const principles = [
 
 export const faqs = [
   {
+    q: "Is Equinox Residences Abu Dhabi still available?",
+    a: "No. Modon announced on 15 December 2026 that all 225 residences sold out within hours of going on sale, generating about AED 1 billion in sales. You can join the waitlist for any units that are released or resold, and for the next launches at AlMarkaz ADGM.",
+  },
+  {
     q: "What is Equinox Residences Abu Dhabi?",
     a: "Equinox Residences Abu Dhabi is a branded residential development by Modon at AlMarkaz ADGM, Abu Dhabi. It offers 1 and 2 bedroom residences beside the twin L'IMAD Towers, connected to Equinox Hotel Abu Dhabi.",
   },
   {
     q: "How much do the residences cost?",
-    a: "Prices start from AED 3.1M. Meridian (1 bedroom, average 89 sqm or about 958 sq ft) starts from AED 3.1M, Solstice (2 bedroom, average 148 sqm or about 1,593 sq ft) from AED 4.9M, and Aurora (2 bedroom, average 175 sqm or about 1,884 sq ft) from AED 6.1M.",
+    a: "All units have sold out, so there are no current prices. At launch, prices started from AED 3.1M. Meridian (1 bedroom, average 89 sqm or about 958 sq ft) starts from AED 3.1M, Solstice (2 bedroom, average 148 sqm or about 1,593 sq ft) from AED 4.9M, and Aurora (2 bedroom, average 175 sqm or about 1,884 sq ft) from AED 6.1M.",
   },
   {
     q: "What is the payment plan?",
@@ -84,8 +88,8 @@ export const faqs = [
     a: "Residences face the Green Spine, the city or the waterfront, depending on the unit and level.",
   },
   {
-    q: "Does registering my interest commit me to anything?",
-    a: "No. Registering your interest is not a booking, reservation or commitment to purchase. It puts you in touch with us to receive the brochure, floor plans, pricing and payment plan.",
+    q: "Does joining the waitlist commit me to anything?",
+    a: "No. Joining the waitlist is not a booking, reservation or commitment to purchase. It puts you in touch with us to hear about any released or resold units and the next launches.",
   },
   {
     q: "Can I register as an investor as well as a buyer?",
@@ -104,6 +108,6 @@ export const galleryGroups = [
 ];
 
 export const enquiryTypes = [
-  { title: "Buyers", text: "Planning to purchase? Register to receive the brochure, floor plans, pricing and payment plan." },
-  { title: "Investors", text: "Assessing the opportunity? Register to receive pricing, the 40/60 payment plan and handover details." },
+  { title: "Buyers", text: "Planning to purchase? Join the waitlist to hear about released units and the next launches." },
+  { title: "Investors", text: "Assessing the opportunity? Join the waitlist to hear about released units, resales and the next launches." },
 ];

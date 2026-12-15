@@ -52,7 +52,7 @@ export default function LightboxGallery({ groups }: { groups: Group[] }) {
                 <Reveal key={it.src} className={`wipe gallery__item ${it.wide ? "gallery__item--wide" : ""}`} delay={it.wide ? 0 : (i % 3) * 0.12}>
                   <figure className={it.tall ? "is-tall" : ""}>
                     <button type="button" className="gallery__open" onClick={() => setOpen(idx)} aria-label={`${t.gallery.viewLarger}: ${it.alt}`}>
-                      <Image src={it.src} alt={it.alt} fill placeholder="blur" blurDataURL={blurFor(it.src)} quality={85} sizes={it.wide ? "(min-width: 1200px) 1180px, 100vw" : "(min-width: 1200px) 390px, (min-width: 700px) 33vw, 100vw"} className="pl" />
+                      <Image src={it.src} alt={it.alt} fill placeholder="blur" blurDataURL={blurFor(it.src)} quality={75} sizes={it.wide ? "(min-width: 1200px) 1180px, 100vw" : "(min-width: 1200px) 390px, (min-width: 700px) 33vw, 100vw"} className="pl" />
                       <span className="gallery__zoom" aria-hidden="true">+</span>
                     </button>
                     {it.caption && <figcaption>{it.caption}</figcaption>}
